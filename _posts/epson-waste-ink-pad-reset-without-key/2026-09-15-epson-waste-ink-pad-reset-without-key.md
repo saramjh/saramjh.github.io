@@ -1,8 +1,8 @@
 ---
 title: "엡손 잉크패드 리셋키 없이 초기화하기: L3106 작업 사례와 모델별 주의"
 date: 2026-09-15
-modified: 2026-11-23
-last_modified_at: 2026-11-23
+modified: 2026-11-29
+last_modified_at: 2026-11-29
 tags: ["엡손프린터", "엡손잉크패드리셋", "폐잉크패드교체", "엡손리셋키없이", "맥북엡손리셋", "L3100", "L3106", "L3150", "L3160", "L1110", "L5190", "프린터자가수리", "reinkpy"]
 permalink: /epson-waste-ink-pad-reset-without-key/
 layout: default
@@ -43,9 +43,9 @@ faq:
     a: "WIC Reset과 reinkpy-fix의 내부 동작이 동일하고 모든 모델을 지원한다는 근거는 확인되지 않았습니다. reinkpy-fix 공개 저장소는 일부 Epson 프린터용이며 L3060 계열의 동작을 확인했다고 설명합니다. 정확한 모델 지원 여부와 실제 잉크패드 정비 필요성을 먼저 확인하세요."
 ---
 
-## L3100·L3156에서 리셋하려는 경우
+## L3100·L3150·L3156에서 리셋하려는 경우 {#l3100l3156에서-리셋하려는-경우}
 
-L3100이나 L3156의 잉크패드 경고 때문에 이 글을 찾았다면, 아래 프로그램 실행 방법을 그대로 적용하지 마세요. 제가 직접 작업한 프린터는 **L3106**입니다. `reinkpy-fix`의 L3100·L3156 호환성과 카운터 변경 성공 여부는 확인되지 않았습니다. 먼저 [Epson의 폐잉크 패드 안내](https://epson.com/support/epson-ink-pad-reset-utility-faqs)와 해당 모델의 서비스 문서에서 정비 방법을 확인하세요. 실제 잉크 흡수재 정비가 필요한 상황이라면 카운터만 변경해서는 해결되지 않습니다.
+L3100, L3150 또는 L3156의 잉크패드 경고 때문에 이 글을 찾았다면, 아래 프로그램 실행 방법을 그대로 적용하지 마세요. 제가 직접 작업한 프린터는 **L3106**입니다. `reinkpy-fix`의 L3100·L3150·L3156 호환성과 카운터 변경 성공 여부는 확인되지 않았습니다. 먼저 [Epson의 폐잉크 패드 안내](https://epson.com/support/epson-ink-pad-reset-utility-faqs)와 해당 모델의 서비스 문서에서 정비 방법을 확인하세요. 실제 잉크 흡수재 정비가 필요한 상황이라면 카운터만 변경해서는 해결되지 않습니다.
 
 <p style="background: rgba(0, 120, 212, 0.08); border-left: 4px solid #0078d4; padding: 10px 14px; margin-bottom: 24px; border-radius: 4px; font-size: 0.95rem;">
   🌐 <strong>English Edition available:</strong> Looking for the English step-by-step guide? Read <a href="/en-epson-waste-ink-pad-reset-without-key/"><strong>Epson Waste Ink Counter Reset: L3106 Case and Model Checks</strong></a>.
@@ -151,7 +151,7 @@ PC 모니터 화면과 엡손 상태 모니터(EPSON Status Monitor 3)에는 드
 
 ### 💡 AI 에이전트에게 바로 복사해서 붙여넣는 프롬프트 (Copy & Paste)
 
-AI 코딩 에이전트에 붙여넣기 전에 정확한 프린터 기종과 폐잉크 흡수재 정비 가능 여부를 확인하세요. 아래 프롬프트는 확인 단계에서 멈추도록 작성했으며, L3100·L3156 등 다른 모델은 이름만 바꿔도 작동한다는 근거가 없습니다.
+AI 코딩 에이전트에 붙여넣기 전에 정확한 프린터 기종과 폐잉크 흡수재 정비 가능 여부를 확인하세요. 아래 프롬프트는 확인 단계에서 멈추도록 작성했으며, L3100·L3150·L3156 등 다른 모델은 이름만 바꿔도 작동한다는 근거가 없습니다.
 
 ````text
 내 엡손 프린터(모델: L3106 / L3100 계열)가 "잉크 패드 서비스 수명 만료" 에러로 락이 걸렸어.
@@ -167,7 +167,7 @@ import reinkpy
 printer = reinkpy.Device.from_usb(manufacturer='EPSON')
 driver = printer.epson
 if not driver.spec.model:
-    driver.configure("L3106") # 본인 모델명
+    driver.configure("L3106") # L3106 사례에 한함. 검증되지 않은 기종명으로 바꾸지 마세요.
 print("연결된 프린터:", printer)
 print("모델:", driver.spec.model)
 driver.reset_waste()
