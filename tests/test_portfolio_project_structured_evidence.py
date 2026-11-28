@@ -71,6 +71,23 @@ class ProjectStructuredEvidenceTest(unittest.TestCase):
         self.assertIn('all 17 regional catalogue pages', source)
         self.assertIn('5,464 region-taxon entries', source)
 
+    def test_koreaves_portfolio_links_korean_search_case_bilingually(self):
+        source = (ROOT / '_projects' / 'koreaves.md').read_text(encoding='utf8')
+        index = (ROOT / 'llms.txt').read_text(encoding='utf8')
+        for lang, alternate in (('en', 'ko'), ('ko', 'en')):
+            slug = f'koreaves-korean-search-identity-{lang}'
+            url = f'/{slug}/'
+            self.assertEqual(source.count(f']({url})'), 1)
+            self.assertEqual(index.count(f'https://saramjh.github.io{url}'), 1)
+            article = (ROOT / '_posts' / slug / f'2026-11-29-{slug}.md').read_text(encoding='utf8')
+            self.assertIn(f'permalink: {url}', article)
+            self.assertIn(f'lang: {lang}', article)
+            self.assertIn(f'alternate_url: /koreaves-korean-search-identity-{alternate}/', article)
+            self.assertIn('published: true', article)
+            self.assertIn('https://koreaves.com/updates/korean-search-selection/', article)
+        self.assertIn('November 26 release note', source)
+        self.assertIn('browser and input-method compatibility', source)
+
     def test_original_project_name_and_destination_are_source_bound(self):
         for slug, url, name in (
             ('koreaves', 'https://koreaves.com/', 'KoreAves'),
