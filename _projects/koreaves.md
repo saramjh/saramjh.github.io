@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-11-28
+last_modified_at: 2026-11-29
 title: "KoreAves | Project case study"
 description: "An independent source-linked reference connecting taxon identities, regional occurrence evidence, and media provenance without equating records with populations."
 slug: koreaves
@@ -44,6 +44,8 @@ On November 16, 2026, I fixed a CSS rule that kept non-matching region cards vis
 The November 26 release added English display labels for all 617 checklist taxa. Twelve subspecies use a composite of the parent species name and subspecies epithet. The [English case study](/koreaves-english-display-labels-en/) and [Korean edition](/koreaves-english-display-labels-ko/) explain how the display layer preserves taxonomic rank and source context.
 
 On November 28, I checked all 17 regional catalogue pages. The 5,464 region-taxon entries matched the regional counts, with a taxon identity, source note, media-credit slot and distinct detail link for each entry. See the [regional counts and audit method in English](/koreaves-regional-catalogue-enumeration-en/) or [Korean](/koreaves-regional-catalogue-enumeration-ko/).
+
+The November 26 release note describes search suggestions that update during Korean text composition and retain the selected taxon as results change. The [English explanation](/koreaves-korean-search-identity-en/) and [Korean edition](/koreaves-korean-search-identity-ko/) discuss the design without claiming independent verification of browser and input-method compatibility.
 
 ## Published explanations beyond the project
 
