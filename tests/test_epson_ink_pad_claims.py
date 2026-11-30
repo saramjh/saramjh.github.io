@@ -39,6 +39,14 @@ class EpsonInkPadSafetyCopyTest(unittest.TestCase):
         self.assertNotIn("가장 안전합니다", kofm)
         self.assertNotIn("by far the safest", enfm)
 
+    def test_section_three_heading_does_not_overpromise_free_or_cross_platform_reset(self):
+        self.assertIn("## 3. 소프트웨어 카운터 리셋: 무료 도구의 지원 범위와 한계", self.ko)
+        self.assertIn("## 3. Software counter reset: Open-source tool support and limits", self.en)
+        self.assertNotIn("왜 유료 키를 살 필요가 없는가?", self.ko)
+        self.assertNotIn("Reset via reinkpy-fix (Cross-Platform)", self.en)
+        self.assertIn("LAN/SNMP", self.ko)
+        self.assertIn("LAN/SNMP", self.en)
+
     def test_articles_keep_original_localized_permalink_and_source_boundaries(self):
         self.assertIn("permalink: /epson-waste-ink-pad-reset-without-key/", self.ko)
         self.assertIn("permalink: /en-epson-waste-ink-pad-reset-without-key/", self.en)
