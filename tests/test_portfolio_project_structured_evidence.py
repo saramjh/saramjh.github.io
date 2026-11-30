@@ -53,6 +53,19 @@ class ProjectStructuredEvidenceTest(unittest.TestCase):
         self.assertIn('all 617 checklist taxa', source)
         self.assertIn('Twelve subspecies use a composite', source)
 
+    def test_koreaves_label_article_distinguishes_release_snapshot_from_live_manifest(self):
+        for lang in ('en', 'ko'):
+            slug = f'koreaves-english-display-labels-{lang}'
+            article = (ROOT / '_posts' / slug / f'2026-11-28-{slug}.md').read_text(encoding='utf8')
+            self.assertIn('evidence-v1-3cf525699943', article)
+            self.assertIn('evidence-v1-009cc43f69a4', article)
+            self.assertIn('https://koreaves.com/data/koreaves-evidence-release.json', article)
+            for taxon_slug in ('ardea-alba', 'ardea-alba-alba'):
+                self.assertIn(f'https://koreaves.com/species/{taxon_slug}/', article)
+            self.assertIn('Great Egret (alba)', article)
+            self.assertIn('597', article)
+            self.assertIn('20', article)
+
     def test_koreaves_portfolio_links_regional_catalogue_audit_bilingually(self):
         source = (ROOT / '_projects' / 'koreaves.md').read_text(encoding='utf8')
         index = (ROOT / 'llms.txt').read_text(encoding='utf8')

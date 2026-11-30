@@ -48,9 +48,11 @@ The distinction is clearest for the twelve composite subspecies labels. Each com
 
 Treating every displayed string as an independently accepted common name would say more than the data supports. The display field helps readers find the taxon. Its rank and source context remain part of the interpretation.
 
+For example, [Great Egret (*Ardea alba*)](https://koreaves.com/species/ardea-alba/) has the English label `Great Egret` and is recorded as a species. The related subspecies [*Ardea alba alba*](https://koreaves.com/species/ardea-alba-alba/) is displayed as `Great Egret (alba)`. The parenthesized `alba` follows the composite-label convention; the label alone does not establish a separately standardized subspecies common name. I checked both public profiles and their corresponding ranks and labels in the dataset on November 30.
+
 ## What the public manifest confirms
 
-The November 2026 public dataset is version `evidence-v1-3cf525699943`. I checked its 617 unique taxon records and found a non-empty `identity.english_name` value for every one.
+The manifest checked for the November 26 release was version `evidence-v1-3cf525699943`. All 617 taxon records had a non-empty `identity.english_name` field. On November 30, I checked the [current public manifest](https://koreaves.com/data/koreaves-evidence-release.json), then at version `evidence-v1-009cc43f69a4`. It still contained 597 species and 20 subspecies, each with an English display value.
 
 That is a field-coverage check. It confirms that the display value is present across the adopted checklist. It does not prove that every label is used by every national authority or birding community, and it is not an independent linguistic review of all 617 names.
 
