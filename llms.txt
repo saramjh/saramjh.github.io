@@ -33,6 +33,9 @@
 - [Spoonie: intent-based RSC prefetch and retired schedules (English)](https://saramjh.github.io/spoonie-rsc-prefetch-20261119-en/): Original PRs #48–#50 document hover/keyboard-focus prefetch, touch-scroll request prevention and retirement of legacy Netlify schedules. Monthly Functions savings were not measured.
 - [Spoonie RSC 사전 요청·기존 예약 함수 정리 (한국어)](https://saramjh.github.io/spoonie-rsc-prefetch-20261119-ko/): PR #48~#50에서 선택 의도에 따른 사전 요청, 터치 스크롤 요청 방지, 구형 Netlify 예약 함수 종료를 검증한 사례. 월간 Functions 절감 효과는 확인되지 않았다.
 
+- [ScratchLottery closed-game tracker repair (English)](https://saramjh.github.io/scratch-lottery-closed-games-tracker-en/): A November 30 source fix distinguishes games no longer on sale from valid historical prize-claim records. The next scheduled refresh had not run when this case was published.
+- [ScratchLottery 판매 종료 게임의 청구 기록 보존 (한국어)](https://saramjh.github.io/scratch-lottery-closed-games-tracker-ko/): 11월 30일 수정에서 게임의 판매 종료 여부와 과거 당첨금 청구 기록을 구분한 개발 사례. 글 작성 당시 다음 정기 갱신 결과는 확인되지 않았다.
+
 ## Hardware & macOS Troubleshooting Guides
 - [Epson Waste Ink Pad Reset Without Key (Korean)](https://saramjh.github.io/epson-waste-ink-pad-reset-without-key/): A first-hand record of L3106 waste-ink-pad maintenance and an open-source counter-reset attempt. Compatibility with the other listed printer models is unverified, and a counter reset does not replace physical pad servicing.
 - [How to Reset Epson Waste Ink Counter Free on Mac/Linux/Win (English)](https://saramjh.github.io/en-epson-waste-ink-pad-reset-without-key/): English companion to the L3106 maintenance case, including model-specific compatibility checks and physical waste-ink-pad servicing cautions.

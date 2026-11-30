@@ -34,6 +34,8 @@ EXPECTED = {
     "/spoonie-pwa-search-state-recovery-ko/": ROOT / "_posts/spoonie-pwa-search-state-recovery-ko/2026-11-16-spoonie-pwa-search-state-recovery-ko.md",
     "/spoonie-rsc-prefetch-20261119-en/": ROOT / "_posts/spoonie-rsc-prefetch-20261119-en/2026-11-19-spoonie-rsc-prefetch-20261119-en.md",
     "/spoonie-rsc-prefetch-20261119-ko/": ROOT / "_posts/spoonie-rsc-prefetch-20261119-ko/2026-11-19-spoonie-rsc-prefetch-20261119-ko.md",
+    "/scratch-lottery-closed-games-tracker-en/": ROOT / "_posts/scratch-lottery-closed-games-tracker-en/2026-11-30-scratch-lottery-closed-games-tracker-en.md",
+    "/scratch-lottery-closed-games-tracker-ko/": ROOT / "_posts/scratch-lottery-closed-games-tracker-ko/2026-11-30-scratch-lottery-closed-games-tracker-ko.md",
 }
 
 
@@ -62,6 +64,21 @@ class LLMsPortfolioEvidenceIndexTest(unittest.TestCase):
             self.assertIn(f"alternate_url: {other}\n", body)
             self.assertIn("https://bou.org.uk/blog-oh-when-records-become-maps/", body)
             self.assertIn(f"https://saramjh.github.io{path}", SECTION)
+
+    def test_scratchlottery_closed_game_pair_has_reciprocal_original_sources(self):
+        for lang, alternate in (("en", "ko"), ("ko", "en")):
+            route = f"/scratch-lottery-closed-games-tracker-{lang}/"
+            source = EXPECTED[route].read_text(encoding="utf-8")
+            self.assertIn(f"lang: {lang}\n", source)
+            self.assertIn(
+                f"alternate_url: /scratch-lottery-closed-games-tracker-{alternate}/\n",
+                source,
+            )
+            self.assertIn("https://github.com/saramjh/scratchLottery/pull/1", source)
+            self.assertIn(f"https://saramjh.github.io{route}", SECTION)
+            self.assertEqual(SECTION.count(f"https://saramjh.github.io{route}"), 1)
+        self.assertIn("The next scheduled refresh had not run", SECTION)
+        self.assertIn("다음 정기 갱신 결과는 확인되지 않았다.", SECTION)
 
     def test_index_describes_source_categories_without_claiming_adoption(self):
         self.assertIn("External writing, resource listings and catalogue records", SECTION)
