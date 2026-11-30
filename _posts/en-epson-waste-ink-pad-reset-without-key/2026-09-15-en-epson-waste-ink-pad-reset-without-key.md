@@ -1,8 +1,8 @@
 ---
 title: "Epson Waste Ink Counter Reset Without a Key: L3106 Case and Model Checks"
 date: 2026-09-15
-modified: 2026-11-29
-last_modified_at: 2026-11-29
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
 permalink: /en-epson-waste-ink-pad-reset-without-key/
 layout: default
@@ -129,7 +129,7 @@ The disassembly sequence below records the author's L3106 case, not a validated 
 
 ---
 
-## 3. Software Counter Reset via reinkpy-fix (Cross-Platform)
+## 3. Software counter reset: Open-source tool support and limits
 
 Physical waste pads collect real discarded ink, while software counters provide service information. Resetting a counter does **not** inspect, empty, replace, or establish the safety of the pads. Even after appropriate physical servicing, any counter adjustment depends on the printer's exact model and supported service procedure. See [Epson's ink-pad service explanation](https://epson.com/support/epson-ink-pad-reset-utility-faqs).
 
