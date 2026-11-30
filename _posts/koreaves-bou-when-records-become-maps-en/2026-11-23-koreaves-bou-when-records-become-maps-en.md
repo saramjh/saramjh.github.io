@@ -2,8 +2,8 @@
 title: "My KoreAves article is on the British Ornithologists’ Union blog"
 description: "The British Ornithologists’ Union published When Records Become Maps under my byline. I explain the data-provenance engineering behind KoreAves and link to the original article."
 date: 2026-11-23
-modified: 2026-11-23
-last_modified_at: 2026-11-23
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["KoreAves", "British Ornithologists' Union", "Bird Records", "Data Provenance", "GIS", "Developer Writing"]
 permalink: /koreaves-bou-when-records-become-maps-en/
 layout: default
@@ -22,6 +22,8 @@ seo:
 > 한국어판: [British Ornithologists’ Union에 게재된 KoreAves 지도·출처 기고](/koreaves-bou-when-records-become-maps-ko/)
 
 On **November 23, 2026**, the **[British Ornithologists’ Union (BOU) published *When Records Become Maps*](https://bou.org.uk/blog-oh-when-records-become-maps/)** with **Jihun Oh** credited as the author. The publisher's page links to [KoreAves](https://koreaves.com/), its [methodology](https://koreaves.com/methodology/) and [source records](https://koreaves.com/sources/). The original page is the evidence for this byline and publication, rather than a draft or an accepted pitch.
+
+The BOU also [announced the article on its official Bluesky account](https://bsky.app/profile/bou.org.uk/post/3n2xuoekrpc2t) on November 23, naming Jihun Oh as its author.
 
 The article grew from building an evidence atlas where a reader can start with a bird name, examine records for a region and trace the display back to a source. Making that trail visible was a software-design problem long before it became an essay.
 

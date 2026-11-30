@@ -41,7 +41,7 @@ class OriginalBOUBylineReleaseTests(unittest.TestCase):
             self.assertIn("alternate_url: "+other,s)
             self.assertIn("permalink: /koreaves-bou-when-records-become-maps-"+lang+"/",s)
             self.assertIn("date: 2026-11-23",s)
-            self.assertIn("last_modified_at: 2026-11-23",s)
+            self.assertIn("last_modified_at: 2026-11-30",s)
             self.assertIn("seo:",s)
             self.assertIn(URL,s)
             self.assertIn(IMAGE,s)
@@ -52,6 +52,21 @@ class OriginalBOUBylineReleaseTests(unittest.TestCase):
             self.assertNotIn("\ufffd",s)
             self.assertNotIn("????",s)
             self.assertGreater(len(s),2500)
+    def test_original_bou_bluesky_announcement_is_source_bound(self):
+        post = "https://bsky.app/profile/bou.org.uk/post/3n2xuoekrpc2t"
+        english = EN.read_text("utf8")
+        korean = KO.read_text("utf8")
+        for text in (english, korean):
+            self.assertEqual(text.count(post), 1)
+            self.assertIn("Jihun Oh", text)
+            self.assertIn("https://bou.org.uk/blog-oh-when-records-become-maps/", text)
+            self.assertNotIn("bluesky.bsky.social", text)
+            self.assertNotIn("\ufffd", text)
+        self.assertIn("announced the article on its official Bluesky account", english)
+        self.assertIn("공식 Bluesky 계정에도 기고문을 소개", korean)
+        self.assertIn("date: 2026-11-23", english)
+        self.assertIn("date: 2026-11-23", korean)
+
     def test_public_first_party_og_asset_not_publisher_media(self):
         self.assertTrue((ROOT / IMAGE.lstrip("/")).is_file())
         for p in [EN,KO]:
