@@ -2,8 +2,8 @@
 title: "영국 조류학회 BOU 블로그에 KoreAves 지도·출처 기고 게재"
 description: "British Ornithologists’ Union에 Jihun Oh 명의의 When Records Become Maps가 게재됐다. KoreAves에서 조류 기록을 지도와 원본 근거로 연결한 개발 작업을 소개한다."
 date: 2026-11-23
-modified: 2026-11-23
-last_modified_at: 2026-11-23
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["KoreAves", "British Ornithologists' Union", "영국 조류학회", "조류 관찰 기록", "GIS", "데이터 출처", "개발자 기고"]
 permalink: /koreaves-bou-when-records-become-maps-ko/
 layout: default
@@ -22,6 +22,8 @@ seo:
 > English version: [My KoreAves article is on the British Ornithologists’ Union blog](/koreaves-bou-when-records-become-maps-en/)
 
 **2026년 11월 23일, 영국 조류학회(British Ornithologists’ Union, BOU)의 공식 블로그에 [*When Records Become Maps*](https://bou.org.uk/blog-oh-when-records-become-maps/)가 게재됐다.** 원문에는 작성자로 **Jihun Oh**가 표시돼 있고, [KoreAves](https://koreaves.com/), [데이터 표현 기준](https://koreaves.com/methodology/), [출처 자료](https://koreaves.com/sources/)로 이어지는 링크가 있다.
+
+BOU는 같은 날 [공식 Bluesky 계정에도 기고문을 소개하면서](https://bsky.app/profile/bou.org.uk/post/3n2xuoekrpc2t) 글쓴이 Jihun Oh의 이름을 명시했다.
 
 기고의 출발점은 새 이름을 검색하는 화면과 지역별 기록 지도를 만들면서 생긴 질문이었다. 지도에 표시된 영역이 어떤 관찰 자료를 근거로 하는지, 그 자료를 어떻게 다시 찾게 할지 결정해야 했다.
 
