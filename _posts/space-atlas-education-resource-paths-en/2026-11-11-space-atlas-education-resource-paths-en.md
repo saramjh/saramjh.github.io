@@ -2,6 +2,8 @@
 title: "Space Atlas reached two educator resources: NCASE and Share My Lesson"
 description: "NCASE lists Space Atlas's interactive astronomy models, while my Grades 4–8 Moon-phases lesson is publicly hosted on Share My Lesson. Here is the build work behind both records."
 date: 2026-11-11
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["Space Atlas", "Moon Phases", "Science Education", "NCASE", "Share My Lesson", "Lesson Planning", "Software Development"]
 permalink: /space-atlas-education-resource-paths-en/
 layout: default
@@ -25,7 +27,7 @@ Space Atlas now appears in the [NCASE Programs directory](https://ncase.org/prog
 
 When I built the [Moon Phase Simulator](https://spaceatlasedu.org/moon/phases/), I needed learners to see both the side of the Moon illuminated by the Sun and the portion that appears bright from Earth. Moving the Moon between New, First Quarter, Full and Last Quarter lets someone test whether those two views agree.
 
-A working simulator, however, does not tell a teacher what to ask first. I turned those controls into *Moon Phases: Predict, Test, Explain*, a 20–25 minute sequence: predict the appearance, test four positions, then explain the observation. The Share My Lesson resource describes a two-page worksheet with a student investigation table, a suggested teacher sequence and answer guidance. The page names Jihun Oh as the original creator. Its downloadable file is dated **October 19, 2026**.
+A working simulator, however, does not tell a teacher what to ask first. I turned those controls into *Moon Phases: Predict, Test, Explain*, a 20–25 minute sequence: predict the appearance, test four positions, then explain the observation. The Share My Lesson resource describes a two-page worksheet with a student investigation table, a suggested teacher sequence and answer guidance. The page names Jihun Oh as the original creator. Its downloadable file is dated **October 19, 2026**. The public description can be read without signing in; the PDF download was labeled **“Log in to Download”** when I checked on November 30.
 
 <figure>
   <img src="/space-atlas-student/space-atlas-hero.png" width="1280" height="820" loading="lazy" alt="Previously published first-party Space Atlas interface illustrating the interactive astronomy learning model" style="width:100%;height:auto;">

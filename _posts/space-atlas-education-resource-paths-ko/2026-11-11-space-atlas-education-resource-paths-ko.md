@@ -2,6 +2,8 @@
 title: "Space Atlas 수업 자료가 NCASE 목록과 Share My Lesson에 공개됐다"
 description: "Space Atlas의 달 위상 시뮬레이터를 교사용 활동으로 확장했다. NCASE 교육 자료 목록 등재와 Share My Lesson에 직접 게시한 4~8학년 활동지를 원문으로 확인한다."
 date: 2026-11-11
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["Space Atlas", "달 위상", "과학교육", "NCASE", "Share My Lesson", "수업 자료", "개발 기록"]
 permalink: /space-atlas-education-resource-paths-ko/
 layout: default
@@ -25,7 +27,7 @@ seo:
 
 [Space Atlas 달 위상 시뮬레이터](https://spaceatlasedu.org/moon/phases/)에서는 달이 지구를 도는 위치를 바꿔가며 태양이 비추는 면과 지구에서 밝게 보이는 면을 함께 살필 수 있다. 달이 삭, 상현, 보름, 하현에 있을 때 학생이 무엇을 관찰하는지가 이 모델의 중심이다.
 
-Share My Lesson에 공개한 *Moon Phases: Predict, Test, Explain*은 이 기능을 **예측 → 네 위치에서 실험 → 관찰한 내용을 설명**하는 20~25분짜리 활동으로 묶었다. 공개 자료 페이지에 따르면 학생용 표와 질문, 교사용 진행 순서와 해설이 담긴 두 쪽의 PDF이며, 자료 작성자는 Jihun Oh로 명시돼 있다. 다운로드 파일 옆의 날짜는 **2026년 10월 19일**이다. 이것을 교실에서 실제로 사용했다는 근거로 해석하지는 않는다.
+Share My Lesson에 공개한 *Moon Phases: Predict, Test, Explain*은 이 기능을 **예측 → 네 위치에서 실험 → 관찰한 내용을 설명**하는 20~25분짜리 활동으로 묶었다. 공개 자료 페이지에 따르면 학생용 표와 질문, 교사용 진행 순서와 해설이 담긴 두 쪽의 PDF이며, 자료 작성자는 Jihun Oh로 명시돼 있다. 다운로드 파일 옆의 날짜는 **2026년 10월 19일**이다. 11월 30일 확인한 페이지에서는 자료 설명을 공개하고 있지만 PDF 다운로드에 **“Log in to Download”** 안내가 표시된다. 이것을 교실에서 실제로 사용했다는 근거로 해석하지는 않는다.
 
 <figure>
   <img src="/space-atlas-student/space-atlas-hero.png" width="1280" height="820" loading="lazy" alt="Space Atlas의 기존 달 위상과 천문학 학습 모델을 보여 주는 자체 제작 화면 이미지" style="width:100%;height:auto;">

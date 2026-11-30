@@ -2,8 +2,8 @@
 title: "From Space Atlas simulator to a classroom worksheet on Share My Lesson"
 description: "My Moon Phases predict-test-explain activity was published on Share My Lesson. Here is how I connected an interactive astronomy model to a practical Grades 4–8 investigation."
 date: 2026-11-10
-modified: 2026-11-19
-last_modified_at: 2026-11-19
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["Space Atlas", "Share My Lesson", "STEM Education", "Moon Phases", "Education Software"]
 permalink: /space-atlas-share-my-lesson-en/
 layout: default
@@ -40,7 +40,7 @@ The activity asks learners to make predictions for New, First Quarter, Full and 
 
 ## What I developed for teachers
 
-I authored the student investigation table and explanation prompts, along with a suggested teaching sequence and answer guidance. The original resource includes an explanation of how the Sun–Earth–Moon geometry produces phases. Teachers can open the source page, inspect the downloadable worksheet and decide whether it fits their lesson.
+I authored the student investigation table and explanation prompts, along with a suggested teaching sequence and answer guidance. The original resource includes an explanation of how the Sun–Earth–Moon geometry produces phases. Teachers can open the public lesson description and decide whether it fits their class. As checked on November 30, 2026, the PDF download on Share My Lesson is marked **“Log in to Download”**, so educators should expect a sign-in step to obtain the file.
 
 The change in my work was methodological. A simulator responds to input, but a lesson needs a clear reason for the input and a way to discuss the result. Turning the model into a worksheet pushed me to design for both: predictable controls in the browser and questions that follow what students can actually observe on screen.
 
