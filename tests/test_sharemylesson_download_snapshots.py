@@ -23,8 +23,8 @@ class ShareMyLessonDownloadSnapshotTests(unittest.TestCase):
                 )
                 text = source.read_text(encoding="utf8")
                 self.assertIn("date: 2026-11-10", text)
-                self.assertIn("modified: 2026-11-19", text)
-                self.assertIn("last_modified_at: 2026-11-19", text)
+                self.assertIn("modified: 2026-11-30", text)
+                self.assertIn("last_modified_at: 2026-11-30", text)
                 self.assertIn(SOURCE_URL, text)
                 self.assertIn(f"permalink: /space-atlas-share-my-lesson-{lang}/", text)
                 self.assertIn(f"lang: {lang}", text)
@@ -49,6 +49,27 @@ class ShareMyLessonDownloadSnapshotTests(unittest.TestCase):
                     self.assertIn("**다운로드 9회**", text)
                     self.assertIn("서로 다른 이용자 수나 실제 수업 활용 건수를 입증하지 않는다", text)
                     self.assertGreater(len(re.findall(r"[가-힣]", text)), 150)
+
+    def test_bilingual_resource_guides_show_current_pdf_sign_in_step(self):
+        for lang in ("en", "ko"):
+            for slug, published_date in (
+                ("space-atlas-share-my-lesson", "2026-11-10"),
+                ("space-atlas-education-resource-paths", "2026-11-11"),
+            ):
+                with self.subTest(slug=slug, lang=lang):
+                    name = f"{slug}-{lang}"
+                    file = ROOT / "_posts" / name / f"{published_date}-{name}.md"
+                    article = file.read_text(encoding="utf8")
+                    self.assertIn(SOURCE_URL, article)
+                    self.assertIn('“Log in to Download”', article)
+                    self.assertIn("November 30" if lang == "en" else "11월 30일", article)
+                    self.assertIn("modified: 2026-11-30", article)
+                    self.assertIn("last_modified_at: 2026-11-30", article)
+                    self.assertIn(f"date: {published_date}", article)
+                    self.assertIn(f"lang: {lang}", article)
+                    self.assertIn("CC BY-NC-ND", article)
+                    self.assertNotIn("\ufffd", article)
+                    self.assertNotIn("???", article)
 
 
 if __name__ == "__main__":

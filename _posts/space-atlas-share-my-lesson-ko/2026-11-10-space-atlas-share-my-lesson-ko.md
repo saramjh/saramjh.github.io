@@ -2,8 +2,8 @@
 title: "Space Atlas 달 위상 활동지, Share My Lesson에 공개"
 description: "직접 만든 달 위상 시뮬레이터를 4~8학년 대상 예측·실험·설명 활동으로 구성해 Share My Lesson에 공개했다. 웹 학습 도구를 실제 수업 자료로 확장한 개발 과정을 정리한다."
 date: 2026-11-10
-modified: 2026-11-19
-last_modified_at: 2026-11-19
+modified: 2026-11-30
+last_modified_at: 2026-11-30
 tags: ["Space Atlas", "Share My Lesson", "달의 위상", "교육용 웹 개발", "STEM 교육"]
 permalink: /space-atlas-share-my-lesson-ko/
 layout: default
@@ -40,7 +40,7 @@ seo:
 
 ## 개발자가 만든 학습 활동의 구성
 
-학생이 기록할 관찰표, 설명 질문, 수업 진행 순서와 교사용 답안 안내를 직접 작성했다. 태양빛을 받는 달의 절반과 지구에서 실제로 보이는 밝은 부분이 어떻게 연결되는지도 다뤘다. 자료를 살펴보는 교사는 [Share My Lesson 원문](https://sharemylesson.com/teaching-resource/moon-phases-predict-test-explain-interactive-grades-4-8-lesson-412086)에서 활동지를 확인하고 자신의 수업에 맞는지 판단할 수 있다.
+학생이 기록할 관찰표, 설명 질문, 수업 진행 순서와 교사용 답안 안내를 직접 작성했다. 태양빛을 받는 달의 절반과 지구에서 실제로 보이는 밝은 부분이 어떻게 연결되는지도 다뤘다. 교사는 [Share My Lesson 원문](https://sharemylesson.com/teaching-resource/moon-phases-predict-test-explain-interactive-grades-4-8-lesson-412086)의 공개 설명을 보고 수업에 적합한지 판단할 수 있다. 2026년 11월 30일 기준 PDF 다운로드에는 **“Log in to Download”**가 표시돼 있어, 파일을 받으려면 로그인 안내를 확인해야 한다.
 
 교육용 소프트웨어를 만드는 방식도 한 걸음 넓어졌다. 시뮬레이터는 사용자의 조작에 반응하면 되지만, 수업 활동에는 왜 그 조작을 해야 하는지, 결과를 어떻게 비교할지에 대한 질문이 필요하다. 모델의 움직임과 활동지의 질문이 이어지도록 설계한 경험은 이후 학습 도구를 개선할 때도 활용할 수 있다.
 
