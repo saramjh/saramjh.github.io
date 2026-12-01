@@ -11,6 +11,8 @@ title: "10,000 Birds에 기고문 두 편이 실렸다: 사진의 출처에서 �
 description: "2026년 10월 6일과 30일 해외 조류 매체 10,000 Birds에 게재된 두 글을 원문 작성자 표기와 함께 확인하고, 개발자로서 배운 점을 기록했다."
 kicker: "KoreAves / 해외 기고"
 image: /assets/images/portfolio/koreaves-gis.jpg
+image_width: 1440
+image_height: 900
 image_alt: "KoreAves 지역별 조류 기록 탐색 화면 캡처"
 image_caption: "KoreAves의 자체 프로젝트 화면. 10,000 Birds에서 제공한 사진이 아닙니다."
 project_id: koreaves
