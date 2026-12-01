@@ -14,10 +14,10 @@ class RichcheckerPublicForumReadingTest(unittest.TestCase):
             with self.subTest(path=path.name):
                 text=path.read_text(encoding='utf8')
                 self.assertEqual(text.count(LINK),1)
-                self.assertIn('2026-11-23',text)
+                self.assertIn('2026-12-02',text)
                 self.assertIn('38%',text)
-                self.assertIn('modified: 2026-11-23',text)
-                self.assertIn('last_modified_at: 2026-11-23',text)
+                self.assertIn('modified: 2026-12-02',text)
+                self.assertIn('last_modified_at: 2026-12-02',text)
                 self.assertNotIn('<img',text[text.find(LINK):text.find(LINK)+1000])
                 self.assertNotIn('gall.dcinside.com/viewimage',text)
     def test_source_truth_bounded_no_personal_data_or_unverified_impact(self):

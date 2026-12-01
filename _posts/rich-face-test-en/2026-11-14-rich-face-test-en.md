@@ -2,8 +2,8 @@
 title: "Richchecker KR: face matching and photo recovery"
 description: "A browser-only face comparison with a 47-person Korean reference sample, and practical guidance when Android photos are mislabeled."
 date: 2026-11-14
-modified: 2026-11-23
-last_modified_at: 2026-11-23
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Richchecker", "Browser Engineering", "Image Processing"]
 permalink: /rich-face-test-en/
 layout: default
@@ -45,6 +45,10 @@ The change does not add another image decoder, copy the full photo or send photo
 [PR #3](https://github.com/saramjh/richChecker/pull/3) reports 24 browser checks covering formats, mislabeled HEIC/TIFF signatures, unavailable file providers and error cleanup. The earlier [Android upload investigation](https://github.com/saramjh/richChecker/blob/main/docs/ANDROID_UPLOAD_READ_FAILURE_20261113.md) recorded `file_read` errors, not these `image_decode` failures. Their cause on affected physical devices remains unknown. The deployed change improves recovery instructions; it has not established better real-device upload success rates.
 
 If a photo still fails, save it locally as JPG or PNG, then select the converted copy in [Richchecker KR](https://saramjh.github.io/richChecker/). The [Global Billionaire Face Match](https://saramjh.github.io/richChecker-us/) is a separate English-language version using a different reference sample.
+
+## Recorded result completions
+
+The [five-day first-party measurement](/richchecker-organic-completion-en/) reports 12 completed-result events and 7 GA4 active users on that event for November 25–29, 2026. Those are browser events; they do not establish 12 distinct people or a conversion rate.
 
 ## Sources and related reading
 

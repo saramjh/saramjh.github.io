@@ -5,6 +5,8 @@ seo:
   title: "300 Google Search clicks to independent tools in 37 days"
   description: "First-party Search Console figures: 300 clicks and 3,601 impressions in 37 days, with page-level results for Scratch Lottery, Epson and RichChecker."
 date: 2026-11-23
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Google Search Console", "Independent Software", "Search Discovery", "Scratch Lottery", "Epson", "RichChecker", "Measuring Outcomes"]
 permalink: /independent-tools-google-search-results-en/
 layout: default
@@ -46,6 +48,8 @@ The property also includes code and content that live under one GitHub Pages hos
 The [Korean Epson guide](/epson-waste-ink-pad-reset-without-key/) documents a real printer-maintenance problem and the model-specific limits of possible fixes. Its 88 Google-result clicks are a reason to keep the model cautions prominent, not evidence that 88 printers were repaired. I previously checked the bilingual guide's acquisition using [GA4 and Search Console over different earlier windows](/gh-pages-analytics-notes-6-search-traffic-en/); those figures cannot be added to this overlapping report.
 
 [RichChecker](/richChecker/) is a browser-based facial-feature comparison experiment. Its 73 Google-result clicks establish discovery of the page, not use of the camera, completion of an analysis or any scientific validity of the comparisons.
+
+**Later measurement (November 25–29, 2026):** A [separate first-party RichChecker result-completion report](/richchecker-organic-completion-en/) records 12 completed-result events in GA4. This is a different period and metric from the 73 Google search clicks above; the figures cannot be added or treated as a click-to-completion conversion rate.
 
 The useful engineering signal is that a focused tool or a carefully scoped guide can be found for the problem it addresses. I can evaluate each entry point against the question that brought a searcher to it, then improve the tool or the surrounding explanation instead of assuming a successful task from the click alone.
 

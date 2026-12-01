@@ -1,8 +1,8 @@
 ---
 title: "부자 관상 테스트: AI로 나와 닮은 부자 찾기"
 date: 2026-09-12
-modified: 2026-11-23
-last_modified_at: 2026-11-23
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 permalink: /rich-face-test/
 layout: default
 lang: ko
@@ -76,6 +76,10 @@ Android 파일 제공자가 사진 이름이나 형식을 JPEG로 알려줘도 �
 [Richchecker PR #3](https://github.com/saramjh/richChecker/pull/3)에서는 사진 디코딩이 실패했을 때만 파일 앞의 16바이트를 브라우저 안에서 읽어 형식 서명을 확인하도록 했다. 헤더를 읽지 못하거나 응답이 늦으면 250ms 후 기존 일반 안내로 넘어간다. 사진 전체를 다시 복사하거나 서버로 보내지는 않는다. 기존 Blob URL 사진 처리 경로와 개인정보 관련 이벤트 필드도 유지했다.
 
 [공개 서비스의 JavaScript](https://saramjh.github.io/richChecker/js/script.js)에서 수정 코드를 확인했고, PR에는 브라우저 형식·파일 제공자·정리 동작을 포함한 24개 시나리오 통과가 기록돼 있다. 다만 과거 관측된 Android의 `file_read` 실패 원인은 아직 확정되지 않았으며, 이번 변경은 별도 `image_decode` 오류에 대한 **복구 안내 개선**이다. 실제 Android 실기기의 업로드 성공률 변화는 아직 측정되지 않았다.
+
+## 결과 화면이 실제로 생성된 기록
+
+[2026년 11월 25~29일 RichChecker 분석 완료 계측 기록](/richchecker-organic-completion-ko/)에는 원본 GA4에서 관측된 결과 완료 이벤트 12건과 해당 이벤트의 활성 사용자 7명을 정리했다. 이 수치는 결과 화면이 생성된 기록이지, 서로 다른 사람 12명이 이용했다는 의미는 아니다.
 
 ## 사용 기술
 
