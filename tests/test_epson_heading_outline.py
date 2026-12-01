@@ -46,12 +46,12 @@ class EpsonHeadingOutlineTests(unittest.TestCase):
                     self.assertLessEqual(current - previous, 1)
                 self.assertTrue(any(level == 3 for level, _ in headings))
 
-    def test_modified_date_matches_semantic_heading_change(self):
+    def test_modified_date_tracks_latest_source_validated_revision(self):
         for path in PAGES:
             with self.subTest(path=path):
                 page = (ROOT / path).read_text(encoding="utf-8")
-                self.assertIn("modified: 2026-11-30\n", page)
-                self.assertIn("last_modified_at: 2026-11-30\n", page)
+                self.assertIn("modified: 2026-12-02\n", page)
+                self.assertIn("last_modified_at: 2026-12-02\n", page)
 
 
 if __name__ == "__main__":
