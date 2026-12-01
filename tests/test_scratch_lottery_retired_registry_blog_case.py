@@ -45,7 +45,12 @@ class ScratchLotteryClosedGamesArticleTests(unittest.TestCase):
                 self.assertNotIn("\ufffd", text)
                 self.assertNotIn("DflgPsYkiW4", text)
                 self.assertGreaterEqual(len(re.findall(r"^## ", body, re.MULTILINE)), 3)
-                self.assertIn("not yet run" if language == "en" else "아직 발생하지", body)
+                for run_id in ("46438721548", "46667717725"):
+                    self.assertIn(f"https://github.com/saramjh/scratchLottery/actions/runs/{run_id}", body)
+                self.assertIn("48", body)
+                self.assertIn("December 1, 2026" if language == "en" else "2026년 12월 1일", body)
+                self.assertIn("future runs" if language == "en" else "앞으로의 실행 결과", body)
+                self.assertNotIn("not yet run" if language == "en" else "아직 발생하지", body)
 
 
 if __name__ == "__main__":

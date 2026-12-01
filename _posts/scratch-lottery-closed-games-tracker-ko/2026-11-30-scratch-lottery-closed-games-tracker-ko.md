@@ -59,7 +59,7 @@ seo:
 
 [PR #1](https://github.com/saramjh/scratchLottery/pull/1)의 원격 CI와 [GitHub Pages 배포](https://github.com/saramjh/scratchLottery/actions/runs/46351842898)가 성공했다. 공개 홈페이지·JSON·사이트맵의 HTTP 200 응답을 별도로 확인했고, 판매 중 게임 1종·종료 게임 2종과 게임별 46개 이력이 반영돼 있었다.
 
-**수정 이후 첫 정기 실행은 이 글을 작성할 때 아직 발생하지 않았다.** 빌드와 현재 공개 데이터가 정상이라는 사실만으로 앞으로의 모든 자동 갱신까지 성공한다고 단정할 수 없다. 이후 결과는 기존 [GitHub Actions 기록](https://github.com/saramjh/scratchLottery/actions)으로 확인해야 한다.
+**2026년 12월 1일 추가 확인:** 수정 이후 [11월 30일 정기 실행](https://github.com/saramjh/scratchLottery/actions/runs/46438721548)과 [12월 1일 정기 실행](https://github.com/saramjh/scratchLottery/actions/runs/46667717725)이 모두 성공했다. 두 실행에서 refresh와 deploy 작업도 정상 종료됐다. [공개 데이터](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json)는 게임별 **48개 이력**과 **11월 30일 기준 공식 통계**를 담고 있다. 수정 후 첫 두 차례의 자동 갱신은 확인됐지만, 앞으로의 실행 결과까지 보장하는 것은 아니다.
 
 ## 활성 목록과 과거 기록은 다르다
 
