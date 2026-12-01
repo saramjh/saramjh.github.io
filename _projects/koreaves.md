@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-02
 title: "KoreAves | Project case study"
 description: "An independent source-linked reference connecting taxon identities, regional occurrence evidence, and media provenance without equating records with populations."
 slug: koreaves
@@ -56,6 +56,8 @@ On November 23, 2026, the [British Ornithologists’ Union (BOU) published *When
 On November 6, [Unsustainable Magazine published my essay about the limits of bird observation maps](https://www.unsustainablemagazine.com/why-a-bird-map-is-not-a-bird-count/). It builds on the same mapping decisions: a recorded observation cannot on its own establish a region's bird population. The [English article note](/koreaves-unsustainable-bird-map-en/) and [Korean edition](/koreaves-unsustainable-bird-map-ko/) link the editorial credit to the source-backed GIS implementation.
 
 Two earlier [10,000 Birds contributions](/koreaves-published-contributions-en/) covered photo permissions and a sourced profile of Suncheon Bay. The original [photo essay](https://www.10000birds.com/the-bird-photo-i-could-use-was-not-the-bird-photo-i-wanted.htm) and [Suncheon Bay article](https://www.10000birds.com/suncheon-bay-wetland-south-korea-profile-for-birders.htm) carry author credits. These publications document writing and technical explanation for outside audiences; readership and conservation outcomes have not been measured. The [Korean notes](/koreaves-published-contributions-ko/) collect both contributions.
+
+On November 29, 2026, [Ecolyst published a KoreAves Q&A](https://ecolyst.org/koreaves) about the evidence trail behind regional bird maps. The [English note](/koreaves-ecolyst-public-qa-en/) and [Korean edition](/koreaves-ecolyst-public-qa-ko/) offer a short exercise using the atlas. This is a public project profile, with no demonstrated classroom adoption.
 
 ## Where to explore
 
