@@ -1,0 +1,92 @@
+{
+  "schema": "DEV_RICHCHECKER_ORIGINAL_GA4_SEARCH_COMPLETIONS_V1",
+  "observedAtUTC": "2026-12-01T15:38:56.964915+00:00",
+  "period": {
+    "start": "2026-11-25",
+    "end": "2026-11-29",
+    "timezone": "Asia/Seoul"
+  },
+  "firstPartyApp": {
+    "url": "https://saramjh.github.io/richChecker/",
+    "repo": "saramjh/richChecker",
+    "headSha": "0dbd6b1406028da51ca062356385fad9e2db61c3"
+  },
+  "ga4": {
+    "source": "first-party connected Google Analytics Data API, read-only",
+    "property": "richTester",
+    "hostname": "saramjh.github.io",
+    "pagePath": "/richChecker/",
+    "dimensions": [
+      "eventName",
+      "pagePath",
+      "hostName"
+    ],
+    "metrics": [
+      "eventCount",
+      "activeUsers"
+    ],
+    "events": [
+      {
+        "name": "app_entry",
+        "eventCount": 19,
+        "activeUsers": 10
+      },
+      {
+        "name": "photo_picker_opened",
+        "eventCount": 18,
+        "activeUsers": 9
+      },
+      {
+        "name": "upload_started",
+        "eventCount": 16,
+        "activeUsers": 8
+      },
+      {
+        "name": "analysis_started",
+        "eventCount": 16,
+        "activeUsers": 8
+      },
+      {
+        "name": "analysis_complete",
+        "eventCount": 12,
+        "activeUsers": 7
+      },
+      {
+        "name": "analysis_error",
+        "eventCount": 4,
+        "activeUsers": 2
+      }
+    ],
+    "channelDimension": "sessionDefaultChannelGroup",
+    "channel": "Organic Search",
+    "organicChannelCheckedEvents": [
+      "app_entry",
+      "upload_started",
+      "analysis_started",
+      "analysis_complete",
+      "analysis_error"
+    ]
+  },
+  "gsc": {
+    "source": "first-party Google Search Console Search Analytics API, final web results",
+    "siteUrl": "https://saramjh.github.io/",
+    "pageUrl": "https://saramjh.github.io/richChecker/",
+    "periodStart": "2026-11-25",
+    "periodEnd": "2026-11-29",
+    "clicks": 10,
+    "impressions": 25
+  },
+  "limitations": {
+    "noRawPublicGa4Access": true,
+    "gscClicksAreNotJoinableToGa4Events": true,
+    "testTrafficNotExcluded": true,
+    "ga4ActiveUsersNotConfirmedHumans": true,
+    "noValidatedAnalysisConversionRate": true,
+    "noUploadedPhotosOrIndividualVisitorData": true
+  },
+  "codeRefs": [
+    "https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js#L935-L964",
+    "https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js#L1084-L1101"
+  ],
+  "providerWrites": 0
+}
