@@ -3,8 +3,8 @@ layout: milestone
 portfolio_ui: true
 published: true
 date: 2026-11-02
-modified: 2026-11-22
-last_modified_at: 2026-11-22
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 lang: ko
 alternate_lang: en
 alternate_url: /koreaves-external-resources-en/
@@ -61,6 +61,10 @@ Bird Album의 국가별 조류 정보 페이지는 기존 소프트웨어·지�
 [GBIF 공개 API](https://api.gbif.org/v1/literature/dc2c4f8b-062c-3eb1-8073-8a15529823b5)에서 KoreAves라는 제목의 기록을 확인할 수 있으며 자료 유형은 `WEB_PAGE`다. 즉 GBIF 자료 이용을 기록하는 체계 안에 웹페이지가 등록되어 있다는 의미이지, **학술 논문 게재나 GBIF의 공식 품질 인증을 받았다는 뜻은 아니다.**
 
 외부 성과를 기록할 때 이 구분은 중요하다. 누군가 링크를 건 것, 편집자가 기고문을 게재한 것, 기관과 실제로 공동 활동을 한 것은 서로 다른 사건이다.
+
+## 자료 목록과 별도로 공개된 Q&A
+
+2026년 11월 29일, [Ecolyst에 KoreAves 소개 Q&A](https://ecolyst.org/koreaves)가 게시됐다. 지역별 관찰 근거를 표시하는 지도를 어떻게 해석하고, 기록과 개체 수를 왜 구분해야 하는지 설명한다. 위의 열 개 자료 목록과 성격이 다른 **공개 프로젝트 소개**다. [한국어 개발 기록](/koreaves-ecolyst-public-qa-ko/)에는 실제 GIS 화면에서 출처를 확인하는 방법을 정리했다.
 
 ## 무엇을 얻었고, 아직 무엇을 모르는가
 

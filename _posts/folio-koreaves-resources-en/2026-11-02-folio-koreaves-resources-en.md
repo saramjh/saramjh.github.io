@@ -3,8 +3,8 @@ layout: milestone
 portfolio_ui: true
 published: true
 date: 2026-11-02
-modified: 2026-11-22
-last_modified_at: 2026-11-22
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 lang: en
 alternate_lang: ko
 alternate_url: /koreaves-external-resources-ko/
@@ -63,6 +63,10 @@ I suggested a beginner's guide to Suncheon Bay and reviewed the Korean draft, se
 The [GBIF Literature API record](https://api.gbif.org/v1/literature/dc2c4f8b-062c-3eb1-8073-8a15529823b5) identifies KoreAves as a `WEB_PAGE`, with the project website as the linked resource. This is a **catalogue/data-use record**. It should not be read as a peer-reviewed publication, a quality certification, or an institutional endorsement by GBIF.
 
 That distinction matters because the words *indexed*, *listed*, *published* and *partnered* are not interchangeable.
+
+## A published project Q&A beyond the resource lists
+
+On November 29, 2026, [Ecolyst published a KoreAves Q&A](https://ecolyst.org/koreaves) about reading source-linked bird records and the limits of regional occurrence maps. It is a **public project profile**, separate from the ten resource-directory links above. The [English developer note](/koreaves-ecolyst-public-qa-en/) gives readers a way to check those explanations against the live GIS view.
 
 ## What this changes—and what it does not
 
