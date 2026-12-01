@@ -1,0 +1,60 @@
+---
+title: "RichChecker: measuring finished analyses after search discovery"
+date: 2026-12-02
+modified: 2026-12-02
+last_modified_at: 2026-12-02
+permalink: /richchecker-organic-completion-en/
+layout: default
+lang: en
+alternate_lang: ko
+alternate_url: /richchecker-organic-completion-ko/
+tags: ["RichChecker", "Google Analytics", "Product Measurement", "Browser Engineering"]
+description: "First-party RichChecker measurements for November 25-29, 2026: 12 recorded completed analyses, 7 GA4 active users on that event and a separate 10 Google Search clicks."
+image: /rich-face-test/rich-face-test-preview.png
+image_width: 472
+image_height: 900
+seo:
+  title: "RichChecker: 12 recorded analysis completions in five days"
+  description: "A first-party look at RichChecker app events from Organic Search, with 12 analysis_complete events and 10 separate Google Search clicks."
+---
+
+# RichChecker: did the app get beyond the opening screen?
+
+한국어: [RichChecker 검색 유입 후 분석 완료 기록](/richchecker-organic-completion-ko/)
+
+From **November 25–29, 2026**, [RichChecker KR](https://saramjh.github.io/richChecker/) recorded **12 `analysis_complete` events** in its first-party Google Analytics 4 property. GA4 reported **7 active users on that event** and assigned those events to the **Organic Search** channel.
+
+I had previously measured Google Search clicks to the app. Here, I checked whether its own browser code recorded completed face-comparison results.
+
+## What the original app recorded
+
+I queried the `richTester` GA4 property by event name, using the exact page path `/richChecker/` and hostname `saramjh.github.io` for the five-day period.
+
+| Event | Event count | GA4 active users on the event |
+| :--- | ---: | ---: |
+| `app_entry` | 19 | 10 |
+| `photo_picker_opened` | 18 | 9 |
+| `upload_started` | 16 | 8 |
+| `analysis_started` | 16 | 8 |
+| `analysis_complete` | **12** | **7** |
+| `analysis_error` | 4 | 2 |
+
+In the GA4 channel breakdown, app entries, uploads, analysis starts, completions and errors were all assigned to **Organic Search**. The numbers are event counts, not six successive groups of distinct people. An active-user value cannot be summed across the rows.
+
+The [first-party JavaScript](https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js#L935-L964) fires `analysis_started` when processing begins. [`analysis_complete` fires after the result UI is rendered](https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js#L1084-L1101). The code also prevents logging both completion and error for the same active attempt. This gives me a more specific signal than a page view.
+
+## What the search clicks tell me separately
+
+The same dates in my original **Google Search Console** URL-prefix property show **10 clicks and 25 impressions** for the app URL. Search Console reports clicks from Google Search. GA4 Organic Search can include other search engines, and one browser session may generate several events. I cannot match the ten clicks to twelve completion events.
+
+Nor is **12 ÷ 16** a verified completion rate. Event logging and repeated attempts do not establish a single deduplicated cohort.
+
+The [earlier 37-day report](/independent-tools-google-search-results-en/) documented search visibility for several tools. This observation adds a result-stage measurement for one application.
+
+## Developer contribution and limits
+
+I built RichChecker as a browser-based comparison of six facial proportions against a 47-person Korean reference sample. The [existing product guide](/rich-face-test-en/) explains the comparison and photo-format recovery. It is for entertainment; the result does not predict wealth or personality.
+
+For this period I can report **12 recorded result-completion events**, and explain exactly where they arise in the code. The original GA4 property is private, and I cannot rule out developer testing or automated traffic; **7 GA4 active users are not seven independently verified humans**. Repeat use, satisfaction and paid adoption were not measured.
+
+I published the [aggregate counts and report scope as JSON](/assets/data/dev-richchecker-organic-completion-20261125-29.json), with no visitor identifiers or uploaded photos. The [original instrumented code](https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js) is publicly readable.
