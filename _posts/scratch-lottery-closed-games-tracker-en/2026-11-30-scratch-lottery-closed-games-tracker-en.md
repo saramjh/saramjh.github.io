@@ -57,7 +57,7 @@ The fix added eight Python regression tests for registry classification, invalid
 
 [PR #1](https://github.com/saramjh/scratchLottery/pull/1) passed the original GitHub CI. The [main-branch Pages run](https://github.com/saramjh/scratchLottery/actions/runs/46351842898) built and deployed successfully. Independent public readbacks of the homepage, JSON data and sitemap returned HTTP 200, with one current game and two closed games.
 
-**The first scheduled refresh after the fix had not yet run when this article was prepared.** Successful deployment and the current public data are verified; uninterrupted future scheduled updates are not. The original [workflow history](https://github.com/saramjh/scratchLottery/actions) will provide that separate evidence.
+**Follow-up verified December 1, 2026:** The original [November 30 scheduled run](https://github.com/saramjh/scratchLottery/actions/runs/46438721548) and [December 1 scheduled run](https://github.com/saramjh/scratchLottery/actions/runs/46667717725) both completed successfully, including the refresh and deploy jobs. The [public tracker data](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json) now has **48 snapshots per game** and an official source-data date of **November 30**. This confirms the first two scheduled updates after the fix; it does not establish the outcome of future runs.
 
 ## Why this matters beyond a lottery tracker
 
