@@ -11,6 +11,8 @@ title: "Two contributions on 10,000 Birds: from data provenance to Suncheon Bay"
 description: "A developer's publishing notes after two authored pieces appeared on 10,000 Birds in October 2026, with dates and author credits verified against the originals."
 kicker: "KoreAves / writing beyond the project"
 image: /assets/images/portfolio/koreaves-gis.jpg
+image_width: 1440
+image_height: 900
 image_alt: "A screen capture of the KoreAves regional bird evidence interface"
 image_caption: "A screenshot of the project and its source-linked data interface; not an image supplied by 10,000 Birds."
 project_id: koreaves
