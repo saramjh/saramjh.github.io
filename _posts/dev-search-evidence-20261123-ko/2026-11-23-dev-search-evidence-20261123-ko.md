@@ -5,6 +5,8 @@ seo:
   title: "구글 검색 클릭 300회: 독립 개발 도구의 실제 유입 측정"
   description: "37일간 검색 클릭 300회와 노출 3,601회. Google Search Console의 원본 속성과 페이지별 실적을 구분해 확인한 기록."
 date: 2026-11-23
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Google Search Console", "독립 개발", "검색 유입", "스크래치 복권 시뮬레이터", "엡손 정비 안내", "RichChecker", "성과 측정"]
 permalink: /independent-tools-google-search-results-ko/
 layout: default
@@ -46,6 +48,8 @@ published: true
 [엡손 잉크 패드 정비 안내](/epson-waste-ink-pad-reset-without-key/)는 실제 프린터 문제를 다루면서 모델별 적용 가능성과 안전상 한계를 구분한 문서다. 검색 클릭 88회는 그 안내를 찾는 검색 유입이 있었다는 근거지만, 프린터 88대를 수리했다는 뜻은 아니다. 앞서 [GA4와 Search Console로 확인한 기존 엡손 검색 유입 기록](/gh-pages-analytics-notes-6-search-traffic-kr/)은 측정 기간이 겹치므로 이번 수치에 합산하지 않는다.
 
 [RichChecker](/richChecker/)는 브라우저에서 얼굴 특징을 비교하는 실험 도구다. 구글 검색 클릭 73회가 있었지만, 사진 분석 완료 수나 비교 결과의 과학적 타당성을 입증하는 지표는 아니다.
+
+**후속 측정(2026년 11월 25~29일):** [RichChecker 결과 완료 이벤트 계측 기록](/richchecker-organic-completion-ko/)에서 별도의 원본 GA4 완료 이벤트 12건을 확인했다. 여기서 기록한 37일 검색 클릭 73회와 기간·측정 기준이 다르므로 합산하거나 클릭에서 분석 완료로 이어진 비율로 계산하지 않는다.
 
 이번 확인에서 얻은 실질적인 정보는 기능과 글이 외부 검색에서 발견된다는 점이다. 어떤 질문을 가지고 그 페이지에 들어오는지 이해하고 안내 문구와 기능을 개선할 근거로 삼을 수 있다. 클릭이 발생했다는 사실만으로 사용자의 목적이 달성됐다고 판단하지는 않겠다.
 
