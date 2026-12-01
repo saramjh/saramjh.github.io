@@ -1,17 +1,17 @@
 ---
 title: "Epson Waste Ink Counter Reset Without a Key: L3106 Case and Model Checks"
 date: 2026-09-15
-modified: 2026-11-30
-last_modified_at: 2026-11-30
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
 permalink: /en-epson-waste-ink-pad-reset-without-key/
 layout: default
 legacy_asset_url: /posts/en-epson-waste-ink-pad-reset-without-key/
 description: "An L3106 waste ink pad service and open-source counter-reset account. Model compatibility is not universal; verify the exact printer and maintain the physical pads before resetting."
-excerpt: "A first-person Epson L3106 waste ink pad and counter-reset record. The reinkpy-fix project does not document confirmed operation for all 33 models listed here; check your own printer."
+excerpt: "A first-person Epson L3106 waste ink pad and counter-reset record. The reinkpy-fix project does not document confirmed operation for the 34 L-series names listed here; check your own printer."
 seo:
   title: "Epson Waste Ink Counter Reset Without a Key: L3106 Notes and Compatibility Limits"
-  description: "Epson waste ink pad maintenance and reinkpy-fix reset notes from an L3106 case. Compatibility across 33 printer models has not been verified; use Epson model-specific service guidance."
+  description: "Epson waste ink pad maintenance and reinkpy-fix reset notes from an L3106 case. Compatibility across the 34 L-series names in the article has not been verified; use Epson model-specific service guidance."
   keywords:
     - Epson waste ink pad reset
     - Epson printer reset key free
@@ -52,7 +52,7 @@ The steps below come from my L3106 work record. I have not verified that `reinkp
   🇰🇷 <strong>한국어 안내:</strong> 한국어 가이드 및 국내 호환 부품 구매 안내는 <a href="/epson-waste-ink-pad-reset-without-key/"><strong>엡손 잉크패드 리셋: L3106 작업 사례와 모델별 주의 (한국어)</strong></a> 포스팅을 참고하세요.
 </p>
 
-> **Manufacturer cross-check (15 Nov 2026):** The [reinkpy-fix repository](https://github.com/LeFZdev/reinkpy-fix) describes a tool for some Epson printers, with confirmed operation on the L3060 series and similar devices. It does not verify all 33 variants previously listed here. The L3106 sequence below is the author's original account. [Epson's official ink-pad explanation](https://epson.com/support/epson-ink-pad-reset-utility-faqs) states that physical waste pads contain ink from cleaning and printing and may require maintenance or replacement. A software counter reset cannot replace servicing the physical ink pads. Some models do not have user-replaceable waste pads; consult the exact model's service guidance.
+> **Manufacturer cross-check (15 Nov 2026):** The [reinkpy-fix repository](https://github.com/LeFZdev/reinkpy-fix) describes a tool for some Epson printers, with confirmed operation on the L3060 series and similar devices. It does not verify all 34 L-series names listed here. The L3106 sequence below is the author's original account. [Epson's official ink-pad explanation](https://epson.com/support/epson-ink-pad-reset-utility-faqs) states that physical waste pads contain ink from cleaning and printing and may require maintenance or replacement. A software counter reset cannot replace servicing the physical ink pads. Some models do not have user-replaceable waste pads; consult the exact model's service guidance.
 
 ## Epson Korea support for L3106 owners
 
@@ -268,9 +268,9 @@ If the waste ink counter action appears successful but the alert remains, avoid 
 
 ## Epson model names to check individually (not a verified compatibility list)
 
-The following printer names are a reference list from the earlier version of this guide. **They are not a verified list of models supported by reinkpy-fix.** The public fork describes confirmed work on the L3060 series and similar printers; it does not establish all the variants below.
+The earlier guide lists **34 L-series model names** below. All 34 names appear in the fork’s [model configuration](https://github.com/LeFZdev/reinkpy-fix/blob/588e2fb47fe4375ac2c258113ee6e5a801b9a02c/reinkpy/epson.toml), but those entries are **not 34 hardware-verified successful resets**. The maintainer documents confirmed work on the L3060 series and similar printers, so check actual support and Epson service instructions for the exact device.
 
-### 1) Asian / domestic L-series examples (verify each model)
+### 1) L-series configuration entries (34 names; verify each model)
 - **L3100 Models**: L3100, L3101, L3104, L3105, L3106, L3107, L3108, L3109
 - **L3110 Models**: L3110, L3111, L3114, L3115, L3116, L3117, L3118, L3119
 - **L3150 Models (Wi-Fi)**: L3150, L3151, L3152, L3153, L3156, L3158
@@ -280,9 +280,9 @@ The following printer names are a reference list from the earlier version of thi
 
 ### 2) North American & European Models (EcoTank / ET Series)
 EcoTank model names or similarities do not verify identical EEPROM layouts, firmware behavior, or counter-reset support. Check the model-specific information before attempting any writes.
-- **ET-1110 ~ ET-1118** (Global equivalent of L1110)
-- **ET-2710 ~ ET-2728** (Global equivalent of L3110 / L3150)
-- **ET-4700** (Global equivalent of L5190 Fax All-in-One)
+- **ET-1110, ET-1118** (both names appear in the source model table)
+- **ET-2710, ET-2728** (both names appear in the source model table)
+- **ET-4700** (listed in the same source table)
 
 > **Configuration warning:** Replacing `driver.configure("L3106")` with another model name in `main.py` does not prove the driver will target the correct memory register. Do not attempt the write before verifying that the tool actually supports that model.
 
