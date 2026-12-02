@@ -74,11 +74,18 @@ with sync_playwright() as playwright:
     copy_pages = (
         ("/koajs-attw-security-repair-ko/", "ko", "복사", "코드 복사", "복사됨!", "선택됨:"),
         ("/koajs-attw-security-repair-en/", "en", "Copy", "Copy code", "Copied!", "Selected:"),
+        ("/epson-waste-ink-pad-reset-without-key/", "ko", "복사", "코드 복사", "복사됨!", "선택됨:"),
+        ("/en-epson-waste-ink-pad-reset-without-key/", "en", "Copy", "Copy code", "Copied!", "Selected:"),
     )
     for copy_page, locale, ready, action, copied, selected in copy_pages:
         for clipboard_case in ("allowed", "denied", "unavailable"):
             for width in (320, 1440):
-                page = browser.new_page(viewport={"width": width, "height": 844})
+                touch_pointer = width == 320
+                page = browser.new_page(
+                    viewport={"width": width, "height": 844},
+                    is_mobile=touch_pointer,
+                    has_touch=touch_pointer,
+                )
                 page.route("**/*", lambda route: route.continue_()
                            if route.request.url.startswith(BASE + "/") else route.abort())
                 page.add_init_script("""(() => {
@@ -98,6 +105,7 @@ with sync_playwright() as playwright:
                                      timeout=20000)
                 assert response is not None and response.status == 200
                 assert page.locator("html").get_attribute("lang") == locale
+                assert page.evaluate("matchMedia('(pointer: coarse)').matches") == touch_pointer
                 btn = page.locator(".highlighter-rouge .code-copy-btn").first
                 source = page.locator(".highlighter-rouge pre code").first
                 assert btn.count() == 1 and source.count() == 1, (
@@ -121,7 +129,14 @@ with sync_playwright() as playwright:
                     assert "copied" not in (btn.get_attribute("class") or "")
                     assert page.evaluate("window.getSelection().toString()").strip() == original_text, (
                         copy_page, clipboard_case, width, "fallback did not select source")
-                    assert "Ctrl+C" in label.inner_text() and "⌘C" in label.inner_text()
+                    if touch_pointer:
+                        assert label.inner_text() == (
+                            "선택됨: 길게 눌러 복사" if locale == "ko"
+                            else "Selected: hold to copy"
+                        )
+                        assert "Ctrl+C" not in label.inner_text()
+                    else:
+                        assert "Ctrl+C" in label.inner_text() and "⌘C" in label.inner_text()
                     assert btn.get_attribute("aria-label") == label.inner_text()
                     assert label.evaluate("el => getComputedStyle(el).visibility") == "visible"
                 assert not page.evaluate(
