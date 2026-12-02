@@ -14,8 +14,8 @@ IMAGE = "/assets/images/portfolio/koreaves-gis.jpg"
 class OriginalBOUBylineReleaseTests(unittest.TestCase):
     def test_exact_one_original_bou_publication_source(self):
         blocks = re.split(r"(?m)^- id: ", LEDGER.read_text("utf8"))[1:]
-        self.assertEqual(len(blocks), 32)
-        self.assertEqual(len({b.splitlines()[0] for b in blocks}), 32)
+        self.assertEqual(len(blocks), 33)
+        self.assertEqual(len({b.splitlines()[0] for b in blocks}), 33)
         single = [b for b in blocks if b.startswith(SOURCE_ID + "\n")]
         self.assertEqual(len(single),1)
         row=single[0]
@@ -82,7 +82,7 @@ class OriginalBOUBylineReleaseTests(unittest.TestCase):
         self.assertIn("글과 서비스를 나란히 보여줄 수 있다",ko)
     def test_original_31_source_ids_preserved(self):
         rows=re.findall(r"(?m)^- id: ([a-z0-9-]+)$",LEDGER.read_text("utf8"))
-        self.assertEqual(len(rows),32)
+        self.assertEqual(len(rows),33)
         self.assertIn("daily-korea-suncheon-koreaves-citation",rows)
         self.assertIn("one-earth-koreaves-feature",rows)
         self.assertIn("unsustainable-koreaves-bird-map",rows)

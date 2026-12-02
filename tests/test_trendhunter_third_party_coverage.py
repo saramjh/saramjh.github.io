@@ -53,9 +53,9 @@ class TrendHunterCoverageTest(unittest.TestCase):
         self.assertIn("{% when 'coverage' %}Third-party feature", INCLUDE)
         self.assertIn("{% when 'coverage' %}External article", INCLUDE)
         self.assertIn('not a developer byline or evidence of adoption', ARCHIVE)
-        self.assertEqual(len(re.findall(r'(?m)^- id: ', LEDGER)), 32)
+        self.assertEqual(len(re.findall(r'(?m)^- id: ', LEDGER)), 33)
         self.assertEqual(len(re.findall(r'(?m)^  type: publication$', LEDGER)), 8)
-        self.assertEqual(len(re.findall(r'(?m)^  type: coverage$', LEDGER)), 1)
+        self.assertEqual(len(re.findall(r'(?m)^  type: coverage$', LEDGER)), 2)
 
 
 if __name__ == '__main__':
