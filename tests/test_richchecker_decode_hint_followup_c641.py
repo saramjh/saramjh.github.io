@@ -1,4 +1,4 @@
-"""First-party bilingual article regression for RichChecker photo recovery updates through Nov 17.
+"""First-party bilingual article regression for the original RichChecker photo recovery history.
 
 This test reads only original author posts; no image, personal data, provider,
 analytics service or separate product repository is accessed or modified.
@@ -60,8 +60,8 @@ class OriginalRichCheckerDecodeHintFollowup(unittest.TestCase):
         for lang, source in self.parts.items():
             with self.subTest(lang=lang):
                 self.assertIn("date: 2026-11-14", source)
-                self.assertIn("modified: 2026-11-17", source)
-                self.assertIn("last_modified_at: 2026-11-17", source)
+                self.assertIn("modified: 2026-12-02", source)
+                self.assertIn("last_modified_at: 2026-12-02", source)
                 for link in pull_requests + deployments:
                     self.assertIn(link, source)
                 self.assertIn("https://saramjh.github.io/richChecker/", source)
