@@ -45,6 +45,8 @@ The November 26 release added English display labels for all 617 checklist taxa.
 
 On November 28, I checked all 17 regional catalogue pages. The 5,464 region-taxon entries matched the regional counts, with a taxon identity, source note, media-credit slot and distinct detail link for each entry. See the [regional counts and audit method in English](/koreaves-regional-catalogue-enumeration-en/) or [Korean](/koreaves-regional-catalogue-enumeration-ko/).
 
+On November 29, KoreAves published 6,120 source-qualified knowledge fields in 612 public taxon profiles. The field categories distinguish reported measurements, source-native limits and comparative estimates, while 50 fields for five taxonomic concepts remain withheld for review. I explain the data definitions using an example in [English](/koreaves-trait-evidence-types-en/) and [Korean](/koreaves-trait-evidence-types-ko/).
+
 The November 26 release note describes search suggestions that update during Korean text composition and retain the selected taxon as results change. The [English explanation](/koreaves-korean-search-identity-en/) and [Korean edition](/koreaves-korean-search-identity-ko/) discuss the design without claiming independent verification of browser and input-method compatibility.
 
 ## Published explanations beyond the project
