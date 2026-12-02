@@ -404,7 +404,7 @@ with sync_playwright() as p:
                 assert page.locator('.folio-evidence-item:visible').count() == len(EVIDENCE)
                 page.locator('[data-filter="coverage"]').click()
                 assert page.url.endswith('/portfolio/recognition/#coverage')
-                assert page.locator('.folio-evidence-item:visible').count() == 1
+                assert page.locator('.folio-evidence-item:visible').count() == sum(item['type'] == 'coverage' for item in EVIDENCE)
                 page.locator('[data-filter="publication"]').click()
                 pub_count = sum(item['type'] == 'publication' for item in EVIDENCE)
                 assert page.url.endswith('/portfolio/recognition/#publication')
