@@ -1,0 +1,56 @@
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUG = "gsc-shared-host-sitemap-ownership"
+FILE_EN = ROOT / "_posts" / f"{SLUG}-en" / f"2026-12-02-{SLUG}-en.md"
+FILE_KO = ROOT / "_posts" / f"{SLUG}-ko" / f"2026-12-02-{SLUG}-ko.md"
+
+class SharedHostSearchConsoleOwnerScope(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.en = FILE_EN.read_text(encoding="utf-8")
+        cls.ko = FILE_KO.read_text(encoding="utf-8")
+
+    def test_native_bilingual_permalink_and_reciprocity(self):
+        for locale, text, target in (
+            ("en", self.en, "ko"), ("ko", self.ko, "en")
+        ):
+            self.assertTrue(text.startswith("---\n"))
+            self.assertRegex(text, rf"(?m)^date: 2026-12-02$")
+            self.assertRegex(text, rf"(?m)^lang: {locale}$")
+            self.assertRegex(text, rf"(?m)^permalink: /{SLUG}-{locale}/$")
+            self.assertRegex(text, rf"(?m)^alternate_lang: {target}$")
+            self.assertRegex(text, rf"(?m)^alternate_url: /{SLUG}-{target}/$")
+            self.assertIn(f"/{SLUG}-{target}/", text)
+            self.assertIn("seo:", text)
+
+    def test_exact_original_two_period_metrics(self):
+        for text in (self.en, self.ko):
+            for number in ("514", "583", "219", "181", "295", "403", "584", "222"):
+                self.assertIn(number, text, number)
+            self.assertIn("https://support.google.com/webmasters/answer/17011364", text)
+            self.assertIn("https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data", text)
+            self.assertIn("/scratchLottery/", text)
+            self.assertIn("/richChecker/", text)
+
+    def test_no_false_attribution_or_private_data(self):
+        for text in (self.en, self.ko):
+            self.assertNotIn("\ufffd", text)
+            self.assertNotIn("????????", text)
+            self.assertNotIn("verified unique visitors", text)
+            self.assertNotIn("proved SEO growth", text)
+            self.assertNotIn("SEO 성장을 입증", text)
+            self.assertNotRegex(text, r"(?i)(password|access_token|private_key)\s*[:=]")
+
+    def test_relevant_native_reader_routes(self):
+        for text,old in (
+            (self.en,"/gh-pages-analytics-notes-5-followup-en/"),
+            (self.ko,"/gh-pages-analytics-notes-5-followup-kr/"),
+        ):
+            self.assertIn(old,text)
+            self.assertIn("/portfolio/",text)
+
+if __name__=="__main__":
+    unittest.main()
