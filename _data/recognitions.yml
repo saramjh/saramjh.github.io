@@ -15,6 +15,19 @@
   case_en: "/scratch-lottery-simulation/"
   url: "https://www.trendhunter.com/trends/scratch-lottery-simulation-program"
   verified_at: "2026-11-23"
+- id: ecolyst-koreaves-project-qa
+  project: koreaves
+  type: coverage
+  status: confirmed
+  date: 2026-11-29
+  source: "Ecolyst"
+  title: "KoreAves – Find a Korean bird and follow the evidence"
+  detail: "Ecolyst published a November 29 project Q&A about KoreAves, including how readers can trace evidence behind bird names and regional maps. The article does not report audience or product-use figures."
+  detail_ko: "Ecolyst가 2026년 11월 29일 KoreAves를 소개한 질의응답입니다. 한국 조류 기록의 출처를 확인하고 지역별 지도를 해석하는 방법을 다룹니다. 독자 수나 실제 이용 실적은 제시하지 않았습니다."
+  case_ko: "/koreaves-ecolyst-public-qa-ko/"
+  case_en: "/koreaves-ecolyst-public-qa-en/"
+  url: "https://ecolyst.org/koreaves"
+  verified_at: "2026-12-02"
 - id: birds-photo-10000
   project: koreaves
   type: publication
