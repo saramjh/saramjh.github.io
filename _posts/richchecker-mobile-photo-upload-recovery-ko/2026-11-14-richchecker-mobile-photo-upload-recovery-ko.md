@@ -2,8 +2,8 @@
 title: "Richchecker KR·US: Android 사진 업로드 복구"
 description: "Android Chrome의 사진 읽기·디코딩 오류를 계기로 Richchecker KR·US에 HEIC·TIFF 브라우저 내부 복구와 취소 처리를 배포한 개발 기록. 테스트 범위와 실기기 검증 한계를 함께 설명한다."
 date: 2026-11-14
-modified: 2026-11-17
-last_modified_at: 2026-11-17
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Richchecker", "Frontend", "Android Chrome", "HEIC", "TIFF", "Debugging"]
 permalink: /richchecker-mobile-photo-upload-recovery-ko/
 layout: default
@@ -115,5 +115,13 @@ TIFF는 취소할 수 있는 Web Worker에서 브라우저 내부로 변환한�
 최종 배포 이후의 짧은 GA4 구간도 다시 조회했다. KR은 11월 16일 23:45 KST부터 11월 17일 01:25 KST까지, US는 11월 16일 06:45부터 08:25까지(로스앤젤레스 속성 시간) Android 모바일의 `upload_started`, `upload_error`, `analysis_started`, `analysis_complete`, `upload_decode_recovered`, `photo_picker_opened` 이벤트를 조회했다. 두 속성 모두 일치하는 행이 없었다. 이전 조회의 19:57 KST와 02:59 PST 이벤트는 이 두 배포보다 먼저 발생했으므로 새 코드의 결과로 계산하지 않았다. 짧은 조회 구간에서 행이 없었다는 사실만으로 사용자 활동이나 오류가 없었다고 판단할 수 없다.
 
 실제 영향을 받은 Android 기기와 사진 제공자, 원본 사진은 여전히 확인하지 못했다. 테스트는 TIFF 처리와 취소 경로가 구현됐다는 점을 확인했으며, 해당 기기에서 업로드가 복구됐다는 증거는 없다. 운영 P0는 계속 열린 상태다.
+
+## 12월 2일: SIMD 미지원 환경의 모델 로딩 경로 복구
+
+사진 디코딩 문제와 별도로 얼굴 분석 모델의 초기화 경로를 점검하다가 Richchecker KR에 빠진 파일 두 개를 확인했다. MediaPipe의 `FilesetResolver.forVisionTasks()`는 브라우저의 WebAssembly SIMD 지원 검사에 실패하면 `vision_wasm_nosimd_internal.js`와 `vision_wasm_nosimd_internal.wasm`을 선택한다. 기존 배포 디렉터리에는 두 파일이 없었다. SIMD 지원 검사를 강제로 실패시키자 누락 경로가 실제로 선택되는 것도 재현했다.
+
+[KR PR #7](https://github.com/saramjh/richChecker/pull/7)에 Apache 2.0 라이선스의 `@mediapipe/tasks-vision@1.0.0` 폴백 파일 두 개를 추가했다. npm 원본 무결성 해시와 배포 회귀 검사도 함께 기록했다. 기존 SIMD 파일과 얼굴 인식 모델, 분석 화면은 그대로 유지했다. 데스크톱 Chromium에서 일반 SIMD 환경과 SIMD를 강제로 끈 환경 모두 실제 얼굴 검출 테스트를 통과했다. [12월 2일 GitHub Pages 배포](https://github.com/saramjh/richChecker/actions/runs/46798907659)도 성공했다. 이후 [운영 중인 KR 앱](https://saramjh.github.io/richChecker/)에서 비-SIMD 경로를 강제로 실행해 두 파일의 HTTP 200 응답과 얼굴 검출, 페이지 오류 0건을 확인했다.
+
+11월 17일~12월 1일 KR 전용 GA4에는 `image_decode` 5회, `model_load` 2회, `face_not_detected` 3회가 기록됐다. `model_load`는 11월 25일 iOS Safari에서, 이미지 디코딩 오류는 Android Chrome과 Whale에서 발생했다. 이 기록만으로 당시 브라우저의 SIMD 지원 여부나 원본 사진을 확인할 수는 없다. 이번 복구는 시험한 Chromium 환경에서 검증됐으며, **기존 문제가 발생한 Android·iOS 실기기에서 해결됐는지는 아직 확인되지 않았다.** 오류 이벤트 수를 고유 사용자 실패율로 계산하지 않는다.
 
 원본: [Richchecker KR 소스와 테스트](https://github.com/saramjh/richChecker) · [Richchecker US 소스](https://github.com/saramjh/richChecker-us) · [같은 호스트의 서비스별 분석 범위 구분](/gh-pages-analytics-notes-5-followup-kr/) · [KR PR #6](https://github.com/saramjh/richChecker/pull/6) · [US PR #3](https://github.com/saramjh/richChecker-us/pull/3) · [KR 배포](https://github.com/saramjh/richChecker/actions/runs/43888945586) · [US 배포](https://github.com/saramjh/richChecker-us/actions/runs/43888946580)

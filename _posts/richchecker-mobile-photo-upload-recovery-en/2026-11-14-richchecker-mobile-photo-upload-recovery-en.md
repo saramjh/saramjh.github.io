@@ -2,8 +2,8 @@
 title: "Richchecker KR and US: Android photo upload recovery"
 description: "Both Richchecker editions now recover HEIC and TIFF photos in the browser and cancel stale processing. Verification on the affected physical Android device remains open."
 date: 2026-11-14
-modified: 2026-11-17
-last_modified_at: 2026-11-17
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Richchecker", "Frontend", "Android Chrome", "HEIC", "TIFF", "Debugging"]
 permalink: /richchecker-mobile-photo-upload-recovery-en/
 layout: default
@@ -110,5 +110,13 @@ The [KR deployment run](https://github.com/saramjh/richChecker/actions/runs/4388
 I queried a short post-deployment window in each product's own GA4 property. For KR, the window ran from 23:45 KST on November 16 to 01:25 KST on November 17. For US, it ran from 06:45 to 08:25 on November 16 in the Los Angeles property timezone. The query covered Android mobile `upload_started`, `upload_error`, `analysis_started`, `analysis_complete`, `upload_decode_recovered` and `photo_picker_opened` events. No matching rows were returned. The 19:57 KST and 02:59 PST events in the earlier readback occurred before these deployments and are not evidence for the new code. A zero-row result over this short interval does not establish that there were no users or errors.
 
 The affected Android device, photo provider and original photo remain unknown. The test results cover the TIFF and cancellation paths. They do not establish recovery on the affected device, so the production P0 remains open.
+
+## December 2: checking the model's non-SIMD fallback
+
+While reviewing a separate model-loading failure, I found a missing path in Richchecker KR's self-hosted MediaPipe files. The app's `FilesetResolver.forVisionTasks()` selects `vision_wasm_nosimd_internal.js` and `vision_wasm_nosimd_internal.wasm` when a browser's WebAssembly SIMD feature check fails. Neither file was present in the deployed directory. I reproduced the missing-file selection by forcing that check to fail.
+
+In [KR PR #7](https://github.com/saramjh/richChecker/pull/7), I added the two Apache-2.0-licensed fallback files from `@mediapipe/tasks-vision@1.0.0`, recorded their package integrity hashes and added a deployment regression check. The existing SIMD files, face model and analysis UI were left unchanged. The new pair was checked with the existing runtime: a real face-detection test passed in desktop Chromium both with normal SIMD and with SIMD deliberately disabled. The [December 2 GitHub Pages build and deployment](https://github.com/saramjh/richChecker/actions/runs/46798907659) succeeded. I then loaded the [public KR app](https://saramjh.github.io/richChecker/) with the same forced non-SIMD condition: both files returned HTTP 200 and the model detected a face without a page error.
+
+The November 17–December 1 KR GA4 history still contains five `image_decode`, two `model_load` and three `face_not_detected` events. The `model_load` events were recorded on iOS Safari on November 25; the image-decoding events were on Android Chrome and Whale. GA4 does not record whether those visits lacked SIMD support or which original photos were selected. The deployed fallback is verified in the tested Chromium environment. **Recovery on the originally affected Android or iOS devices remains unverified**, and the observed event counts are not unique-user failure rates.
 
 Sources: [Richchecker KR repository](https://github.com/saramjh/richChecker) · [Richchecker US repository](https://github.com/saramjh/richChecker-us) · [Separating app and blog analytics on a shared host](/gh-pages-analytics-notes-5-followup-en/) · [KR PR #6](https://github.com/saramjh/richChecker/pull/6) · [US PR #3](https://github.com/saramjh/richChecker-us/pull/3) · [KR deployment](https://github.com/saramjh/richChecker/actions/runs/43888945586) · [US deployment](https://github.com/saramjh/richChecker-us/actions/runs/43888946580)
