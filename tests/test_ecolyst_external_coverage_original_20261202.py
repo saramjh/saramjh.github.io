@@ -56,6 +56,14 @@ class EcolystCoverageRecord(unittest.TestCase):
         self.assertIn("record.case_ko", include)
         self.assertIn("record.case_en", include)
 
+    def test_korean_live_archive_count_is_derived_from_source(self):
+        browser = (ROOT / "tests" / "portfolio_layout_smoke.py").read_text(encoding="utf8")
+        self.assertIn(
+            "f'출처 확인 기록 {len(EVIDENCE)}건 표시'",
+            browser,
+        )
+        self.assertNotIn("'출처 확인 기록 32건 표시'", browser)
+
     def test_no_media_rights_reuse_or_duplicate_entry(self):
         item = self.record()
         self.assertNotIn("image:", item)

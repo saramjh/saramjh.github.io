@@ -893,7 +893,7 @@ with sync_playwright() as p:
         assert all((page.locator('.folio-evidence-permalink').nth(i).get_attribute('href')
                     == '/portfolio/recognition/ko/#evidence-' + source_ids[i])
                    for i in range(33)), (viewport, 'Korean share links incorrect')
-        assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 32건 표시'
+        assert page.locator('#folio-filter-count').inner_text() == f'출처 확인 기록 {len(EVIDENCE)}건 표시'
         page.locator('.folio-filter[data-filter="citation"]').click()
         assert page.url.endswith('/portfolio/recognition/ko/#citation')
         citation = page.locator('#folio-records .folio-evidence-item:visible')
