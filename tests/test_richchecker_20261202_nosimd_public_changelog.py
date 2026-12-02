@@ -13,6 +13,8 @@ class RichCheckerNoSIMDChangelog(unittest.TestCase):
             self.assertIn('last_modified_at: 2026-12-02', text)
             self.assertIn('modified: 2026-12-02', text)
             self.assertEqual(text.count('https://github.com/saramjh/richChecker/pull/7'), 1)
+            self.assertEqual(text.count('https://github.com/saramjh/richChecker-us/pull/4'), 1)
+            self.assertEqual(text.count('https://github.com/saramjh/richChecker-us/actions/runs/46803224881'), 1)
             self.assertEqual(text.count('https://github.com/saramjh/richChecker/actions/runs/46798907659'), 1)
             self.assertIn('vision_wasm_nosimd_internal.js', text)
             self.assertIn('vision_wasm_nosimd_internal.wasm', text)
