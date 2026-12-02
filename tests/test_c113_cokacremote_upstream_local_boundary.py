@@ -16,7 +16,7 @@ class LocalVsUpstreamDistinctionTest(unittest.TestCase):
                 self.assertIn('https://github.com/kstost/cokacremote', text)
                 for tool in ('project_context_bootstrap','project_context_checkpoint','project_context_recall'):
                     self.assertIn(tool, text)
-                self.assertIn('2026-11-23' if lang == 'ko' else 'November 23, 2026', text)
+                self.assertIn('2026년 11월 23일' if lang == 'ko' else 'November 23, 2026', text)
                 self.assertIn('로컬에서 덧붙인' if lang == 'ko' else 'belong to my local project-context extension', text)
                 self.assertIn('그대로 설치해도 제공되지 않습니다' if lang == 'ko' else 'does not install them', text)
 
@@ -25,8 +25,8 @@ class LocalVsUpstreamDistinctionTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 text = file.read_text(encoding='utf8')
                 self.assertIn('date: 2026-10-05',text)
-                self.assertIn('modified: 2026-11-23',text)
-                self.assertIn('last_modified_at: 2026-11-23',text)
+                self.assertIn('modified: 2026-12-02',text)
+                self.assertIn('last_modified_at: 2026-12-02',text)
                 self.assertIn('lang: ' + lang,text)
                 self.assertIn('alternate_url: /'+('en-' if lang=='ko' else '')+'ai-coding-context-continuity-cokacremote/',text)
                 self.assertIn('permalink: /'+('en-' if lang=='en' else '')+'ai-coding-context-continuity-cokacremote/',text)

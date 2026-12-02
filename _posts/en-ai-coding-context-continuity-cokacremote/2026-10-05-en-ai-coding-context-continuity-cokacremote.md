@@ -1,8 +1,8 @@
 ---
 title: "Keep AI Coding Context Across Sessions with cokacremote"
 date: 2026-10-05
-modified: 2026-11-23
-last_modified_at: 2026-11-23
+modified: 2026-12-02
+last_modified_at: 2026-12-02
 tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI coding", "context continuity", "coding agent memory", "project memory"]
 permalink: /en-ai-coding-context-continuity-cokacremote/
 layout: default
@@ -46,7 +46,9 @@ My separate [cokacremote Desktop Manager](https://github.com/saramjh/cokacremote
 
 **The public server and my local extension are different.** As checked on November 23, 2026, the public `kstost/cokacremote` repository provides an MCP server for remote commands and file operations. The `project_context_bootstrap`, `project_context_checkpoint` and `project_context_recall` tools below belong to my local project-context extension; cloning the public repository alone does not install them. Without that extension, use the [portable handoff note](#a-portable-checkpoint-for-the-next-coding-agent) below and verify Git state and prior decisions manually at the next session.
 
-If you searched for `AI coding agent memory`, `persistent memory`, `keep context across coding sessions`, or `context engineering`, start by separating three different things:
+When I resume a coding task in a fresh agent session, I start with `git status --short` and `git rev-parse HEAD`. I read the repository instructions and the latest checkpoint or [portable handoff note](#a-portable-checkpoint-for-the-next-coding-agent) before editing. That note needs to identify the last accepted decision, anything still unconfirmed, and the next test or source to check. If the previous session never saved a decision, the repository alone cannot recover it.
+
+This sequence involves three different kinds of context:
 
 | Layer | What it provides | Does it survive a fresh session? |
 |---|---|---|
