@@ -17,8 +17,9 @@ class CopyFeedbackTest(unittest.TestCase):
     def test_failure_selects_original_code_and_reports_a_visible_action(self):
         self.assertIn('range.selectNodeContents(codeEl || pre);', FOOTER)
         self.assertIn('selection.addRange(range);', FOOTER)
-        self.assertIn('selected: "Selected: Ctrl+C / ⌘C"', FOOTER)
-        self.assertIn('selected: "선택됨: Ctrl+C / ⌘C"', FOOTER)
+        self.assertIn('window.matchMedia("(pointer: coarse)")', FOOTER)
+        self.assertIn('selected: isTouchPointer ? "Selected: hold to copy" : "Selected: Ctrl+C / ⌘C"', FOOTER)
+        self.assertIn('selected: isTouchPointer ? "선택됨: 길게 눌러 복사" : "선택됨: Ctrl+C / ⌘C"', FOOTER)
         self.assertIn('showCopyStatus(selected ?', FOOTER)
         self.assertIn('unavailable: "Copy unavailable"', FOOTER)
         self.assertIn('unavailable: "복사할 수 없음"', FOOTER)
