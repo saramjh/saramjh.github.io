@@ -153,9 +153,13 @@
     render();
   });
   moreArticles.addEventListener('click', function () {
+    const firstNewArticleIndex = articleList.children.length;
     visibleArticles += MAX_ARTICLES;
     rememberEntrySearch();
     render();
+    // The button can disappear on the last batch. Leave focus on a new link.
+    const nextLink = articleList.children[firstNewArticleIndex]?.firstElementChild;
+    if (nextLink && typeof nextLink.focus === 'function') nextLink.focus();
   });
   if (typeof window === 'object' && window &&
       typeof window.addEventListener === 'function') {
