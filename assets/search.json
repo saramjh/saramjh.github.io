@@ -9,6 +9,7 @@ layout: none
     {{ search_separator }}
     {
       "title"    : {{ post.title | jsonify }},
+      "lang"     : {{ post.lang | default: site.lang | jsonify }},
       "description" : {{ post.description | jsonify }},
       "tags"     : {{ post.tags | join: ', ' | jsonify }},
       "url"      : "{{ site.baseurl }}{{ post.url }}",
