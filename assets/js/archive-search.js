@@ -84,6 +84,7 @@
       const link = document.createElement('a');
       link.href = item.url;
       link.textContent = readable(item.title);
+      if (item.lang === 'ko' || item.lang === 'en') link.lang = item.lang;
       link.title = readable(item.description);
       li.appendChild(link);
       fragment.appendChild(li);

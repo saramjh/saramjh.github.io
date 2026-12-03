@@ -62,6 +62,10 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_c98_korean_navigation_labels.py'
         env:
           DEV_C98_SITE_DIR: _site
+      - name: Verify mixed-language post title accessibility in rendered lists and search
+        run: python3 -m unittest discover -s tests -p 'test_c99_mixed_language_post_links.py'
+        env:
+          DEV_C99_SITE_DIR: _site
       - name: Check images and sitemap
         run: bundle exec ruby scripts/check_site.rb
       - name: Check rendered article product-link measurement coverage
