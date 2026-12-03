@@ -1,5 +1,6 @@
 ---
 title: "Share MEMO via URL easily"
+description: "A browser-based memo tool that puts Base64-encoded notes into shareable URLs. Base64 encoding does not protect sensitive information."
 date: 2024-09-03
 tags: ["Memo", "Note", "Share", "Util", "via URL"]
 permalink: /memo-via-url/

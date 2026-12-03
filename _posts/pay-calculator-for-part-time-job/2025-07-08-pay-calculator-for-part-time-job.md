@@ -1,5 +1,6 @@
 ---
 title: "💰 시급이요 - 아르바이트 시급/근무/수입 계산기"
+description: "시급이요(Sigub)의 시급·근무 기록·급여 계산 화면과 과거 시급 적용 기능을 소개한 2025년 프로젝트 글입니다."
 date: 2025-07-08
 tags: ["wage", "시급", "아르바이트", "급여계산기"]
 permalink: /pay-calculator-for-part-time-job/

@@ -1,5 +1,6 @@
 ---
 title: "Amazon ASIN CODE Links Generator"
+description: "Generate Amazon product-page links from ASIN codes and export an XLSX link list, as documented in the original 2024 tool guide."
 date: 2024-09-03
 tags: ["AMAZON", "ASIN"]
 permalink: /asin-code-link-generator/

@@ -1,5 +1,6 @@
 ---
 title: "How to Fix Logi Options+ Infinite Loading Issue (Apple Devices)"
+description: "Logitech’s January 2026 patch for the Logi Options+ macOS loading issue, with official links and installation precautions."
 date: 2026-01-07
 tags: ["Logi Options+", "Apple", "Infinite Loading", "Fix", "Logitech"]
 permalink: /en-logi-option-infinite-loading-solution/
