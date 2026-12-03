@@ -28,6 +28,28 @@ with sync_playwright() as p:
         assert not any(row["url"] == "/rich-tester/" for row in index_response.json()), (
             "legacy redirect must not appear in article search", width
         )
+        # Actual reader flow: the last Show more button disappears. A keyboard
+        # user must continue at the first newly revealed article, not BODY.
+        field.fill("AI")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
+        )
+        batch_count = 0
+        while page.locator("#search-more-articles").is_visible():
+            prior_count = page.locator("#search-results a").count()
+            page.locator("#search-more-articles").click()
+            after_count = page.locator("#search-results a").count()
+            assert after_count > prior_count, ("no newly revealed articles", width)
+            assert page.evaluate(
+                "index => document.activeElement === document.querySelectorAll('#search-results a')[index]",
+                prior_count,
+            ), ("keyboard focus lost after Show more", width, prior_count)
+            batch_count += 1
+            assert batch_count < 50, "pagination loop"
+        assert batch_count > 0 and page.locator("#search-more-articles").is_hidden()
+        assert page.locator("#search-result-status").inner_text().endswith(
+            f"{page.locator('#search-results a').count()}."
+        ), ("final archive article count changed", width)
         field.fill("Spoonie")
         page.wait_for_function(
             "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
