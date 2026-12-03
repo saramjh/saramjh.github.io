@@ -10,7 +10,7 @@ image: /memo-via-url/memoViaURL.JPG
 legacy_asset_url: /posts/memo-via-url/
 ---
 
-This project is an online text editor that allows users to create memos, encrypt them, and easily share them in the form of a URL. Users can Base64 encode the memo they write and embed it in a URL, which can be easily shared with other users.
+This browser-based memo editor puts text into a shareable URL using Base64. Base64 is encoding, not encryption or password protection. Anyone with the link can decode the memo.
 
 ### Share MEMO via URL easily
 
@@ -18,9 +18,9 @@ This project is an online text editor that allows users to create memos, encrypt
 
 #### Needs
 
-- Who needs to share memo only via URL
-- Who wants not to store sensitive personal information in any server.
-- Who wants to share memo between any device that supports web browser.
+- Who wants to share an ordinary memo through a link.
+- Who wants to read the same non-confidential note from another browser.
+- Who understands that the link contains the memo text in a reversible encoding.
 
 #### Usage
 
@@ -31,10 +31,16 @@ This project is an online text editor that allows users to create memos, encrypt
 #### Features
 
 - Create and save notes
-- Base64-encrypt notes and embed them in URLs
-- Copy URL functionality
-- Decrypt and retrieve notes from URLs
+- Base64-encode notes and embed them in URLs
+- Copy a shareable URL
+- Decode notes from a URL or a previously saved local browser copy
 - Provide user feedback via a modal window
+
+#### Privacy and storage
+
+Do not put passwords or sensitive personal information in these links. The published app code saves a Base64-encoded copy in the browser's `localStorage` as you type. The Share button copies a URL containing the encoded text in its `data=` query parameter. Anyone who receives that URL can reverse the encoding; the link may also be retained in browser history or other systems that handle full URLs. Do not assume the URL is private or confidential.
+
+Reset clears the local browser copy, but it cannot revoke links already shared.
 
 #### Technology Stack
 
