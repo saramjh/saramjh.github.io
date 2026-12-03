@@ -2,6 +2,8 @@
 title: "When a lottery game closes, its prize-claim history should not disappear"
 description: "Two Texas Lottery games left the current-sales list and broke my three-game tracker. How I restored exact state validation, archived claims, and public updates."
 date: 2026-11-30
+modified: 2026-12-03
+last_modified_at: 2026-12-03
 tags: ["ScratchLottery", "Data integrity", "Web reliability", "Texas Lottery", "GitHub Actions"]
 permalink: /scratch-lottery-closed-games-tracker-en/
 layout: default
@@ -58,6 +60,8 @@ The fix added eight Python regression tests for registry classification, invalid
 [PR #1](https://github.com/saramjh/scratchLottery/pull/1) passed the original GitHub CI. The [main-branch Pages run](https://github.com/saramjh/scratchLottery/actions/runs/46351842898) built and deployed successfully. Independent public readbacks of the homepage, JSON data and sitemap returned HTTP 200, with one current game and two closed games.
 
 **Follow-up verified December 1, 2026:** The original [November 30 scheduled run](https://github.com/saramjh/scratchLottery/actions/runs/46438721548) and [December 1 scheduled run](https://github.com/saramjh/scratchLottery/actions/runs/46667717725) both completed successfully, including the refresh and deploy jobs. The [public tracker data](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json) now has **48 snapshots per game** and an official source-data date of **November 30**. This confirms the first two scheduled updates after the fix; it does not establish the outcome of future runs.
+
+**Status checked December 3, 2026:** The [December 2 scheduled refresh](https://github.com/saramjh/scratchLottery/actions/runs/46903357027) generated updated files and passed validation, but GitHub rejected the final push to `main` with `fatal error in commit_refs_rules`. The deploy job did not run. At this check, the [public JSON](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json) still contained **48 snapshots per game**, with **November 30** as its latest official data date. The visible repository rules did not establish why the push was rejected. Check the source date shown in the tracker before using its claim totals.
 
 ## Why this matters beyond a lottery tracker
 
