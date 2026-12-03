@@ -36,6 +36,10 @@ On November 16, 2026, I fixed Spoonie's search-state restoration and Home Screen
 
 A separate [English implementation record](/spoonie-rsc-prefetch-20261119-en/) and [Korean record](/spoonie-rsc-prefetch-20261119-ko/) document three more merged changes. [PR #48](https://github.com/saramjh/spoonie/pull/48) moved recipe prefetch to hover or keyboard focus; [PR #49](https://github.com/saramjh/spoonie/pull/49) stopped touch scrolling from triggering prefetch; and [PR #50](https://github.com/saramjh/spoonie/pull/50) retired two legacy Netlify schedules. The source and browser checks establish the implementation, but monthly Functions savings and reader retention have not been measured.
 
+## Making serving adjustments readable
+
+On December 2, 2026, [PRs #54–56](https://github.com/saramjh/spoonie/pull/56) improved the way Spoonie shows scaled ingredient amounts: compact kitchen fractions, explicit approximations when rounding, and `아주 조금` for amounts too small to express meaningfully. I checked the public recipe adjustment preview at 390px and 1440px in Chrome. The calculation and stored ingredient values were not changed by these display-only fixes. The measured effect on actual cooking or repeat use is unknown. Read the [English case study](/spoonie-recipe-amount-readability-en/) or [Korean walkthrough](/spoonie-recipe-amount-readability-ko/).
+
 ## An outside directory listing
 
 On October 25, 2026, [Web Apps Directory catalogued Spoonie](https://webapps.directory/directory/spooniespoonie). The entry links to the live Korean-language service and describes recipe search, serving adjustments and cooking records. I built those features around the Recipe and Recipeed workflow so a visitor can find a dish and keep a record of cooking it. Referral traffic and repeat use from the directory have not been measured.
