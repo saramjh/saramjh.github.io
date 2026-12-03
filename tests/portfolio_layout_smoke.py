@@ -109,7 +109,7 @@ with sync_playwright() as p:
             ko.click()
             page.wait_for_url('**/portfolio/recognition/ko/')
             assert page.locator('html').get_attribute('lang') == 'ko'
-            assert page.locator('#folio-records .folio-evidence-item').count() == 33
+            assert page.locator('#folio-records .folio-evidence-item').count() == len(EVIDENCE)
         print('PASS homepage bilingual source-backed archive navigation',viewport)
         page.close()
     # Real Chrome keyboard bypass regression for the portfolio-only layout.
@@ -457,7 +457,7 @@ with sync_playwright() as p:
                 assert page.locator('.folio-evidence-item:visible').count() == 18
                 page.locator('[data-project-filter="all"]').click()
                 assert page.url.endswith('/portfolio/recognition/#all')
-                assert page.locator('.folio-evidence-item:visible').count() == 33
+                assert page.locator('.folio-evidence-item:visible').count() == len(EVIDENCE)
                 page.locator('.folio-evidence-list').scroll_into_view_if_needed()
                 page.screenshot(path=f'/tmp/folio-evidence-fixed-{viewport}.png')
                 # Each source must have a stable archive fragment that is
@@ -885,14 +885,14 @@ with sync_playwright() as p:
         assert page.locator('link[rel="alternate"][hreflang="ko"]').get_attribute('href') == (
             'https://saramjh.github.io/portfolio/recognition/ko/')
         rows = page.locator('#folio-records .folio-evidence-item')
-        assert rows.count() == len(EVIDENCE) == 33, (viewport, 'Korean records missing')
+        assert rows.count() == len(EVIDENCE) == len(EVIDENCE), (viewport, 'Korean records missing')
         source_ids = rows.evaluate_all(
             '(nodes) => nodes.map(n => n.dataset.evidenceId)')
         assert set(source_ids) == {r['id'] for r in EVIDENCE}, (viewport, 'source IDs differ')
-        assert page.locator('.folio-evidence-permalink').count() == 33
+        assert page.locator('.folio-evidence-permalink').count() == len(EVIDENCE)
         assert all((page.locator('.folio-evidence-permalink').nth(i).get_attribute('href')
                     == '/portfolio/recognition/ko/#evidence-' + source_ids[i])
-                   for i in range(33)), (viewport, 'Korean share links incorrect')
+                   for i in range(len(EVIDENCE))), (viewport, 'Korean share links incorrect')
         assert page.locator('#folio-filter-count').inner_text() == f'출처 확인 기록 {len(EVIDENCE)}건 표시'
         page.locator('.folio-filter[data-filter="citation"]').click()
         assert page.url.endswith('/portfolio/recognition/ko/#citation')
@@ -904,7 +904,7 @@ with sync_playwright() as p:
         assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 1건 표시'
         page.locator('.folio-filter[data-filter="listing"]').click()
         assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 21건 표시'
-        assert page.locator('#folio-records .folio-evidence-item:visible').count() == 21
+        assert page.locator('#folio-records .folio-evidence-item:visible').count() == sum(row['type'] == 'listing' for row in EVIDENCE)
         assert page.url.endswith('/portfolio/recognition/ko/#listing')
         page.locator('.folio-filter[data-filter="coverage"]').click()
         assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 2건 표시'
@@ -912,7 +912,7 @@ with sync_playwright() as p:
         assert page.locator('#folio-records .folio-evidence-item:visible').count() == 0
         assert page.locator('#folio-filter-empty').is_visible()
         page.locator('.folio-filter[data-filter="all"]').click()
-        assert page.locator('#folio-records .folio-evidence-item:visible').count() == 33
+        assert page.locator('#folio-records .folio-evidence-item:visible').count() == len(EVIDENCE)
         page.locator('.folio-project-filter[data-project-filter="spoonie"]').click()
         assert page.url.endswith('/portfolio/recognition/ko/#project-spoonie')
         assert page.locator('#folio-records .folio-evidence-item:visible').count() == 3
@@ -921,9 +921,9 @@ with sync_playwright() as p:
         assert page.url.endswith('/portfolio/recognition/ko/#project-spoonie--listing')
         page.locator('.folio-project-filter[data-project-filter="all"]').click()
         assert page.url.endswith('/portfolio/recognition/ko/#listing')
-        assert page.locator('#folio-records .folio-evidence-item:visible').count() == 21
+        assert page.locator('#folio-records .folio-evidence-item:visible').count() == sum(row['type'] == 'listing' for row in EVIDENCE)
         page.locator('.folio-filter[data-filter="all"]').click()
-        assert page.locator('#folio-records .folio-evidence-item:visible').count() == 33
+        assert page.locator('#folio-records .folio-evidence-item:visible').count() == len(EVIDENCE)
         assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2, (
             viewport, 'Korean mobile horizontal overflow')
         assert not errors, (viewport, 'Korean archive JavaScript errors', errors)
