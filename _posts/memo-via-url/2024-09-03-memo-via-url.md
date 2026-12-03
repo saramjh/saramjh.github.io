@@ -28,6 +28,10 @@ This browser-based memo editor puts text into a shareable URL using Base64. Base
 2. push a button for share left side one on the bottom.
 3. You can paste the memo Link onto anywhere by **Window** <kbd>Ctrl</kbd> + <kbd>V</kbd> / **Mac** <kbd>Cmd</kbd> + <kbd>V</kbd>
 
+#### Known sharing-link issue (checked December 3, 2026)
+
+The published URLmemo app can fail to open a shared link when the Base64 value in `data=` contains a literal `+`. The current URL reader changes `+` to a space, so it cannot decode the memo. To open an affected link, replace each `+` **within the `data=` value** with `%2B` and open the link again. For example, `?data=6rC+` becomes `?data=6rC%2B`. The app fix passed local tests but has not been deployed.
+
 #### Features
 
 - Create and save notes
