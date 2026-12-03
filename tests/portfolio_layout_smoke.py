@@ -885,7 +885,7 @@ with sync_playwright() as p:
         assert page.locator('link[rel="alternate"][hreflang="ko"]').get_attribute('href') == (
             'https://saramjh.github.io/portfolio/recognition/ko/')
         rows = page.locator('#folio-records .folio-evidence-item')
-        assert rows.count() == len(EVIDENCE) == len(EVIDENCE), (viewport, 'Korean records missing')
+        assert rows.count() == len(EVIDENCE), (viewport, 'Korean records missing')
         source_ids = rows.evaluate_all(
             '(nodes) => nodes.map(n => n.dataset.evidenceId)')
         assert set(source_ids) == {r['id'] for r in EVIDENCE}, (viewport, 'source IDs differ')
@@ -903,7 +903,7 @@ with sync_playwright() as p:
             'https://dailykorea.net/en/travel/suncheon-bay-first-birdwatching/')
         assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 1건 표시'
         page.locator('.folio-filter[data-filter="listing"]').click()
-        assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 21건 표시'
+        assert page.locator('#folio-filter-count').inner_text() == f'출처 확인 기록 {sum(row["type"] == "listing" for row in EVIDENCE)}건 표시'
         assert page.locator('#folio-records .folio-evidence-item:visible').count() == sum(row['type'] == 'listing' for row in EVIDENCE)
         assert page.url.endswith('/portfolio/recognition/ko/#listing')
         page.locator('.folio-filter[data-filter="coverage"]').click()
