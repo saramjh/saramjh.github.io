@@ -1,8 +1,8 @@
 ---
 title: "엡손 잉크패드 리셋키 없이 초기화하기: L3106 작업 사례와 모델별 주의"
 date: 2026-09-15
-modified: 2026-12-02
-last_modified_at: 2026-12-02
+modified: 2026-12-03
+last_modified_at: 2026-12-03
 tags: ["엡손프린터", "엡손잉크패드리셋", "폐잉크패드교체", "엡손리셋키없이", "맥북엡손리셋", "L3100", "L3106", "L3150", "L3160", "L1110", "L5190", "프린터자가수리", "reinkpy"]
 permalink: /epson-waste-ink-pad-reset-without-key/
 layout: default
@@ -47,12 +47,22 @@ faq:
 
 L3100, L3150 또는 L3156의 잉크패드 경고 때문에 이 글을 찾았다면, 아래 프로그램 실행 방법을 그대로 적용하지 마세요. 제가 직접 작업한 프린터는 **L3106**입니다. `reinkpy-fix`의 L3100·L3150·L3156 호환성과 카운터 변경 성공 여부는 확인되지 않았습니다. 먼저 [Epson의 폐잉크 패드 안내](https://epson.com/support/epson-ink-pad-reset-utility-faqs)와 해당 모델의 서비스 문서에서 정비 방법을 확인하세요. 실제 잉크 흡수재 정비가 필요한 상황이라면 카운터만 변경해서는 해결되지 않습니다.
 
+<nav class="epson-reader-routes" aria-label="프린터 모델별 안내 바로가기">
+  <p class="epson-reader-route-title">내 프린터에 해당하는 안내부터 확인</p>
+  <div class="epson-reader-route-grid">
+    <a href="#l3100l3156에서-리셋하려는-경우"><strong>L3100 · L3150 · L3156</strong><span>도구 호환성 미확인</span></a>
+    <a href="#epson-l3106-korea-service"><strong>국내 L3106</strong><span>한국엡손 공식 정비 안내</span></a>
+    <a href="#epson-l3106-historical-work"><strong>L3106 작업 기록</strong><span>정비와 지원 여부를 확인한 뒤 참고</span></a>
+  </div>
+</nav>
+
 <p style="background: rgba(0, 120, 212, 0.08); border-left: 4px solid #0078d4; padding: 10px 14px; margin-bottom: 24px; border-radius: 4px; font-size: 0.95rem;">
   🌐 <strong>English Edition available:</strong> Looking for the English step-by-step guide? Read <a href="/en-epson-waste-ink-pad-reset-without-key/"><strong>Epson Waste Ink Counter Reset: L3106 Case and Model Checks</strong></a>.
 </p>
 
 > **2026-11-15 제조사 기준 재검증:** [reinkpy-fix 공개 저장소](https://github.com/LeFZdev/reinkpy-fix)는 일부 Epson 프린터용 도구라고 설명하며, 동작 확인 기종은 L3060 계열 및 유사 모델이라고 기재합니다. 기존 글에 열거된 L시리즈 34개 모델을 모두 검증했다는 자료는 확인되지 않았습니다. 아래 L3106 과정은 작성자가 남긴 개별 작업 기록입니다. [Epson의 공식 폐잉크 패드 설명](https://epson.com/support/epson-ink-pad-reset-utility-faqs)은 패드가 인쇄되지 않은 잉크를 실제로 모으는 부품이며, 정비나 교체가 필요할 수 있음을 명시합니다. 소프트웨어 카운터 초기화는 실제 잉크 흡수재 정비를 대신하지 않습니다. 일부 기종은 사용자가 직접 교체할 수 없으므로, 정확한 기종의 서비스 문서를 먼저 확인하세요.
 
+<span class="epson-route-anchor" id="epson-l3106-korea-service"></span>
 ## 국내 L3106 사용자가 확인할 한국엡손 안내
 
 [한국엡손의 L3106 파워 클리닝 FAQ](https://www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871)는 헤드 청소 과정에서도 폐잉크가 패드에 모이고, 패드 교체가 필요하면 사용자 직접 교체가 아닌 서비스 점검을 통해 처리해야 한다고 안내합니다. **이 FAQ는 폐잉크 카운터 초기화 방법이나 다른 기종의 리셋 호환성을 보증하는 문서가 아닙니다.** 실제 잉크패드 수명 경고를 받았다면 [한국엡손 고객지원](https://www.epson.co.kr/cs)에서 해당 모델의 상담·서비스센터 정보를 먼저 확인하세요. 아래 과정은 작성자의 L3106 작업 기록입니다.
@@ -116,6 +126,7 @@ PC 모니터 화면과 엡손 상태 모니터(EPSON Status Monitor 3)에는 드
 
 ---
 
+<span class="epson-route-anchor" id="epson-l3106-historical-work"></span>
 ## 2. 하드웨어 교체 (L3106 당시 사례, 약 5분)
 
 아래 분해 단계는 작성자가 기록한 L3106 사례에 한합니다. 다른 모델의 나사 위치·폐잉크 패드 구조를 확인하지 않은 채 따라 하지 마세요. 제조사 문서에서 사용자가 교체할 수 없다고 안내한 부품은 공인 서비스에 맡기세요.

@@ -268,3 +268,58 @@
 .post-updated-at {
   font-family: "Ubuntu mono", "monospace";
 }
+
+// Source-bound Epson navigation: in-page destinations only, no new tracked outbound links.
+.page-content .epson-reader-routes {
+  margin: 20px 0 26px;
+  padding: 16px;
+  border: 1px solid rgba(125, 125, 125, 0.35);
+  border-radius: 10px;
+}
+
+.page-content .epson-reader-route-title {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.page-content .epson-reader-route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+}
+
+.page-content .epson-reader-route-grid a {
+  display: block;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid rgba(125, 125, 125, 0.4);
+  border-radius: 7px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+}
+
+.page-content .epson-reader-route-grid a strong,
+.page-content .epson-reader-route-grid a span {
+  display: block;
+}
+
+.page-content .epson-reader-route-grid a span {
+  margin-top: 4px;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.page-content .epson-reader-route-grid a:hover {
+  background: rgba(125, 125, 125, 0.08);
+}
+
+.page-content .epson-reader-route-grid a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.page-content .epson-route-anchor {
+  display: block;
+  scroll-margin-top: 90px;
+}

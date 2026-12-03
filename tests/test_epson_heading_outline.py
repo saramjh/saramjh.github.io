@@ -50,8 +50,12 @@ class EpsonHeadingOutlineTests(unittest.TestCase):
         for path in PAGES:
             with self.subTest(path=path):
                 page = (ROOT / path).read_text(encoding="utf-8")
-                self.assertIn("modified: 2026-12-02\n", page)
-                self.assertIn("last_modified_at: 2026-12-02\n", page)
+                modified = re.search(r"(?m)^modified: (\d{4}-\d{2}-\d{2})$", page)
+                updated = re.search(r"(?m)^last_modified_at: (\d{4}-\d{2}-\d{2})$", page)
+                self.assertIsNotNone(modified)
+                self.assertIsNotNone(updated)
+                self.assertEqual(modified.group(1), updated.group(1))
+                self.assertGreaterEqual(modified.group(1), "2026-12-02")
 
 
 if __name__ == "__main__":

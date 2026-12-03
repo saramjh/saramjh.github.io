@@ -115,5 +115,37 @@ with sync_playwright() as playwright:
                 lang, viewport, 'comparison keyboard focus unavailable')
             page.close()
             print('PASS accessible Epson comparison', lang, viewport)
+    # New model-first navigation uses only in-page anchors. Verify the rendered
+    # targets, mobile tap geometry and that no extra support-tracking URL fires.
+    for lang, path in ARTICLES.items():
+        for viewport in (320, 390, 1440):
+            page = browser.new_page(viewport={"width": viewport, "height": 900})
+            page.route("**/*", lambda route: route.continue_()
+                       if route.request.url.startswith(BASE + "/")
+                       else route.abort())
+            response = page.goto(BASE + path, wait_until="domcontentloaded", timeout=20000)
+            assert response and response.status == 200, (lang, viewport, "reader route")
+            nav = page.locator('main nav.epson-reader-routes')
+            assert nav.count() == 1 and nav.is_visible(), (lang, viewport, "model routes unavailable")
+            links = nav.locator('a[href^="#"]')
+            assert links.count() == 3, (lang, viewport, "model route count")
+            for index in range(3):
+                link = links.nth(index)
+                href = link.get_attribute('href')
+                target = page.locator('[id="' + href[1:] + '"]')
+                assert target.count() == 1, (lang, viewport, "broken model route", href)
+                link.scroll_into_view_if_needed()
+                box = link.bounding_box()
+                assert box and box['width'] >= 120 and box['height'] >= 48, (
+                    lang, viewport, "small reader target", index, box)
+                assert box['x'] >= -1 and box['x'] + box['width'] <= viewport + 1, (
+                    lang, viewport, "route crosses viewport", index, box)
+                link.click()
+                assert page.evaluate('decodeURIComponent(window.location.hash)') == href, (
+                    lang, viewport, "route did not select its exact anchor", href)
+            assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2, (
+                lang, viewport, "model routes widened the document")
+            page.close()
+            print('PASS Epson source-bound model routes', lang, viewport)
     browser.close()
-print("epson-official-support-browser: PASS KO/EN actual Jekyll page, mobile/desktop, no external requests")
+print("epson-official-support-browser: PASS KO/EN actual Jekyll page, mobile/desktop, model routes and original private click scope")

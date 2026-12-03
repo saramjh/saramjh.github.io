@@ -32,8 +32,10 @@ class EpsonCatalogueClaimTest(unittest.TestCase):
  def test_original_bilingual_identity_and_historical_sources_remain(self):
   for lang,other,slug in [('en','ko','en-epson-waste-ink-pad-reset-without-key'),('ko','en','epson-waste-ink-pad-reset-without-key')]:
    s=PAGES[lang].read_text(encoding='utf-8')
-   for value in ['date: 2026-09-15','modified: 2026-12-02','last_modified_at: 2026-12-02',
+   for value in ['date: 2026-09-15',
                  'permalink: /'+slug+'/','lang: '+lang,'alternate_lang: '+other,
                  'faq_schema: true','https://epson.com/support/epson-ink-pad-reset-utility-faqs']:
     self.assertIn(value,s)
+   self.assertIn('modified: 2026-12-03',s)
+   self.assertIn('last_modified_at: 2026-12-03',s)
    self.assertIn('not 34 hardware-verified successful resets' if lang=='en' else '실제로 성공했다는 의미는 아닙니다',s)

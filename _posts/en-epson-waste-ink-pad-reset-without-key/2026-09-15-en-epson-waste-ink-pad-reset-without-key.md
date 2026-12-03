@@ -1,8 +1,8 @@
 ---
 title: "Epson Waste Ink Counter Reset Without a Key: L3106 Case and Model Checks"
 date: 2026-09-15
-modified: 2026-12-02
-last_modified_at: 2026-12-02
+modified: 2026-12-03
+last_modified_at: 2026-12-03
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
 permalink: /en-epson-waste-ink-pad-reset-without-key/
 layout: default
@@ -48,12 +48,22 @@ faq:
 
 The steps below come from my L3106 work record. I have not verified that `reinkpy-fix` can reset an L3100, L3150 or L3156. Changing the model name in the sample code would be an untested counter write. Check [Epson's waste-ink-pad guidance](https://epson.com/support/epson-ink-pad-reset-utility-faqs) and the service instructions for your exact printer first. Resetting a counter cannot replace maintenance of the ink absorber.
 
+<nav class="epson-reader-routes" aria-label="Jump to model-specific Epson guidance">
+  <p class="epson-reader-route-title">Start with your exact printer model</p>
+  <div class="epson-reader-route-grid">
+    <a href="#if-your-printer-is-an-l3100-or-l3156"><strong>L3100 · L3150 · L3156</strong><span>Tool compatibility unverified</span></a>
+    <a href="#epson-l3106-korea-service"><strong>L3106 in South Korea</strong><span>Original Epson service guidance</span></a>
+    <a href="#epson-l3106-historical-work"><strong>L3106 work record</strong><span>Read only after checking service and support</span></a>
+  </div>
+</nav>
+
 <p style="background: rgba(0, 120, 212, 0.08); border-left: 4px solid #0078d4; padding: 10px 14px; margin-bottom: 24px; border-radius: 4px; font-size: 0.95rem;">
   🇰🇷 <strong>한국어 안내:</strong> 한국어 가이드 및 국내 호환 부품 구매 안내는 <a href="/epson-waste-ink-pad-reset-without-key/"><strong>엡손 잉크패드 리셋: L3106 작업 사례와 모델별 주의 (한국어)</strong></a> 포스팅을 참고하세요.
 </p>
 
 > **Manufacturer cross-check (15 Nov 2026):** The [reinkpy-fix repository](https://github.com/LeFZdev/reinkpy-fix) describes a tool for some Epson printers, with confirmed operation on the L3060 series and similar devices. It does not verify all 34 L-series names listed here. The L3106 sequence below is the author's original account. [Epson's official ink-pad explanation](https://epson.com/support/epson-ink-pad-reset-utility-faqs) states that physical waste pads contain ink from cleaning and printing and may require maintenance or replacement. A software counter reset cannot replace servicing the physical ink pads. Some models do not have user-replaceable waste pads; consult the exact model's service guidance.
 
+<span class="epson-route-anchor" id="epson-l3106-korea-service"></span>
 ## Epson Korea support for L3106 owners
 
 [Epson Korea's L3106 power-cleaning FAQ](https://www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871) explains that cleaning sends waste ink to the pads and that pads requiring replacement must be handled through service rather than direct user replacement. It is **not a counter-reset guide** and does not prove compatibility with other printer models. For service options in South Korea, use [Epson Korea customer support](https://www.epson.co.kr/cs). The steps below remain a record of the author's L3106 work, not an Epson-authorized repair procedure.
@@ -115,6 +125,7 @@ Replacement pads and access procedures differ by model. Verify whether the servi
 
 ---
 
+<span class="epson-route-anchor" id="epson-l3106-historical-work"></span>
 ## 2. Hardware Replacement (L3106 Historical Case)
 
 The disassembly sequence below records the author's L3106 case, not a validated procedure for other Epson models. Do not assume the same screws or waste-pad assembly are present. Follow model-specific service instructions; leave parts designated non-user-replaceable to authorized service providers.
