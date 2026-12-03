@@ -33,6 +33,9 @@ image: /epson-waste-ink-pad-reset-without-key/epson-printer.jpg
 lang: ko
 alternate_lang: en
 alternate_url: /en-epson-waste-ink-pad-reset-without-key/
+related_urls:
+  - /independent-tools-google-search-results-ko/
+  - /gh-pages-analytics-notes-6-search-traffic-kr/
 faq_schema: true
 faq:
   - q: "폐잉크 패드 솜(스펀지)을 물로 세척해서 말린 뒤 재사용해도 되나요?"
