@@ -47,6 +47,8 @@ class EpsonReaderModelRoutes(unittest.TestCase):
         css = (ROOT / '_sass/klise/_post.scss').read_text('utf8')
         for rule in ('.epson-reader-route-grid', '.epson-reader-route-grid a:focus-visible', 'min-height: 48px', '.epson-route-anchor'):
             self.assertIn(rule, css)
+        self.assertNotIn(".page-content .epson-reader-route-grid", css,
+                         "Epson articles use root default layout, not .page-content")
 
 
 if __name__ == '__main__':
