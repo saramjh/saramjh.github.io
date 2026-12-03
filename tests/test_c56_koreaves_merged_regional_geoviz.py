@@ -30,6 +30,11 @@ class MergedMapContributionEvidence(unittest.TestCase):
         self.assertEqual(str(entry.get('date')), '2026-11-23')
         for language, (_, path) in PAGES.items():
             self.assertEqual(entry.get('case_' + language), path)
+        # The original recognition mobile list is text-dense; keep this exact
+        # added source concise and put full context on existing bilingual pages.
+        self.assertLessEqual(len(entry.get('title', '')), 62)
+        self.assertLessEqual(len(entry.get('detail', '')), 110)
+        self.assertLessEqual(len(entry.get('detail_ko', '')), 100)
 
     def test_ko_en_existing_articles_describe_same_original_accepted_contribution(self):
         for language, (path, permalink) in PAGES.items():
