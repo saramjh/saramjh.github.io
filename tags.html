@@ -26,7 +26,7 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
   {%- capture name -%}{{ tag | first }}{%- endcapture -%}
   {%- assign tag_id = name | replace: ' ', '-' -%}
   <section class="tag-topic-group">
-    <h2 id="{{ tag_id | escape }}">{{ name | upcase }}</h2>
+    <h2 id="{{ tag_id | escape }}" tabindex="-1">{{ name | upcase }}</h2>
     {%- for post in site.tags[name] -%}
       <article class="post-item">
         <span class="post-item-date">{{ post.date | date: "%b %d, %Y" }}</span>

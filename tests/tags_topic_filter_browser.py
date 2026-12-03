@@ -40,6 +40,12 @@ with sync_playwright() as playwright:
         assert matched_groups.first.locator("h2[id]").is_visible()
         matched_links.first.click()
         assert page.evaluate("window.location.hash") != ""
+        # A native fragment link must give keyboard focus to the destination
+        # heading. A scroll-only jump otherwise leaves focus on BODY.
+        assert page.evaluate("""() => {
+            const heading = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            return heading && document.activeElement === heading && heading.tabIndex === -1;
+        }"""), ("topic deep link did not focus its heading", width)
 
         page.reload(wait_until="domcontentloaded")
         assert field.input_value() == "recipe"
