@@ -2,6 +2,8 @@
 title: "판매가 끝난 복권 게임의 기록을 지키는 방법"
 description: "텍사스 복권 2종이 판매 중 목록에서 빠지면서 공식 청구 통계 갱신이 중단됐다. 상태를 검증하고 게임별 기존 이력 45개를 보존해 복구한 과정을 정리한다."
 date: 2026-11-30
+modified: 2026-12-03
+last_modified_at: 2026-12-03
 tags: ["ScratchLottery", "데이터 무결성", "웹 서비스 안정성", "Texas Lottery", "GitHub Actions"]
 permalink: /scratch-lottery-closed-games-tracker-ko/
 layout: default
@@ -60,6 +62,8 @@ seo:
 [PR #1](https://github.com/saramjh/scratchLottery/pull/1)의 원격 CI와 [GitHub Pages 배포](https://github.com/saramjh/scratchLottery/actions/runs/46351842898)가 성공했다. 공개 홈페이지·JSON·사이트맵의 HTTP 200 응답을 별도로 확인했고, 판매 중 게임 1종·종료 게임 2종과 게임별 46개 이력이 반영돼 있었다.
 
 **2026년 12월 1일 추가 확인:** 수정 이후 [11월 30일 정기 실행](https://github.com/saramjh/scratchLottery/actions/runs/46438721548)과 [12월 1일 정기 실행](https://github.com/saramjh/scratchLottery/actions/runs/46667717725)이 모두 성공했다. 두 실행에서 refresh와 deploy 작업도 정상 종료됐다. [공개 데이터](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json)는 게임별 **48개 이력**과 **11월 30일 기준 공식 통계**를 담고 있다. 수정 후 첫 두 차례의 자동 갱신은 확인됐지만, 앞으로의 실행 결과까지 보장하는 것은 아니다.
+
+**2026년 12월 3일 운영 확인:** [12월 2일 정기 갱신](https://github.com/saramjh/scratchLottery/actions/runs/46903357027)에서 파일 생성과 검사는 성공했지만, 마지막 `main` 푸시를 GitHub가 `fatal error in commit_refs_rules`로 거부했다. 배포 작업은 실행되지 않았다. 이때 [공개 JSON](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json)에는 게임별 **48개 스냅샷**이 남아 있었고, 마지막 공식 통계 기준일은 **11월 30일**이었다. 저장소에 공개된 규칙 조회만으로는 푸시 거부의 정확한 원인을 확인할 수 없었다. 청구 통계를 읽을 때는 추적기에 표시된 자료 기준일을 함께 확인해야 한다.
 
 ## 활성 목록과 과거 기록은 다르다
 
