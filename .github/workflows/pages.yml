@@ -58,6 +58,10 @@ jobs:
         run: bundle exec jekyll build --trace
         env:
           JEKYLL_ENV: production
+      - name: Verify rendered Korean and English primary navigation
+        run: python3 -m unittest discover -s tests -p 'test_c98_korean_navigation_labels.py'
+        env:
+          DEV_C98_SITE_DIR: _site
       - name: Check images and sitemap
         run: bundle exec ruby scripts/check_site.rb
       - name: Check rendered article product-link measurement coverage
