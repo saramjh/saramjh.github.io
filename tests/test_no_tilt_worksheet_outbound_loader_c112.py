@@ -20,13 +20,15 @@ class ScopedWorksheetLinkSelectionTest(unittest.TestCase):
                 self.assertIn(f'lang: {locale}',text)
                 self.assertIn('date: 2026-11-15',text)
 
-    def test_loader_only_for_exact_four_pages_and_existing_ga_opt_out(self):
+    def test_loader_only_for_exact_five_resource_surfaces_and_existing_ga_opt_out(self):
         self.assertEqual(FOOTER.count('src="/assets/js/no-tilt-worksheet-outbound.js"'),1)
         self.assertIn("page.url == '/earth-seasons-no-tilt-experiment-ko/'",FOOTER)
         self.assertIn("page.url == '/earth-seasons-no-tilt-experiment-en/'",FOOTER)
         self.assertIn("page.url == '/space-atlas-homeschool4free-earth-seasons-ko/'",FOOTER)
         self.assertIn("page.url == '/space-atlas-homeschool4free-earth-seasons-en/'",FOOTER)
-        self.assertIn('site.google_analytics and page.tracking != false and page.date',FOOTER)
+        self.assertIn("page.url == '/portfolio/space-atlas/'",FOOTER)
+        self.assertIn('site.google_analytics and page.tracking != false',FOOTER)
+        self.assertIn("page.date or page.url == '/portfolio/space-atlas/'",FOOTER)
         self.assertNotIn('page.url contains',FOOTER)
 
     def test_two_new_real_first_party_resource_pages_have_exact_target(self):
@@ -40,12 +42,20 @@ class ScopedWorksheetLinkSelectionTest(unittest.TestCase):
                 self.assertIn('date: 2026-12-03',text)
                 self.assertNotIn('tracking: false',text)
 
+    def test_existing_project_portfolio_has_exact_first_party_worksheet_link(self):
+        project=(ROOT / '_projects/space-atlas.md').read_text('utf8')
+        self.assertEqual(project.count(TARGET),1)
+        self.assertIn('layout: project',project)
+        self.assertIn('slug: space-atlas',project)
+        self.assertNotIn('tracking: false',project)
+
     def test_click_only_private_payload_and_exact_allowlist(self):
         self.assertIn("document.querySelectorAll('main a[href]')",JS)
         self.assertIn("url.origin !== exactOrigin",JS)
         self.assertIn("url.pathname !== exactPath",JS)
         self.assertIn("link.addEventListener('click'",JS)
         self.assertIn('navigator.doNotTrack',JS)
+        self.assertIn("htmlLang === 'en-US' ? 'en' : htmlLang", JS)
         self.assertIn("window.gtag('event', 'no_tilt_worksheet_select'",JS)
         for sensitive in ('page_location:', 'link_url:', 'client_id:', 'email:', 'user_id:'):
             self.assertNotIn(sensitive,JS)

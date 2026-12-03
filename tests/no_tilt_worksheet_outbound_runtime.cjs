@@ -47,7 +47,7 @@ function fixture(lang) {
   vm.runInNewContext(source, {document, navigator, window, URL}, {timeout: 1000});
   return {calls, links, window, navigator};
 }
-for (const lang of ['ko', 'en']) {
+for (const lang of ['ko', 'en', 'en-US']) {
   const t = fixture(lang);
   assert.equal(t.calls.length, 0, 'No synthetic impression or pageview');
   assert.equal(t.links.filter(x => typeof x.onClick === 'function').length, 3,
@@ -55,7 +55,7 @@ for (const lang of ['ko', 'en']) {
   t.links.forEach(x => x.click());
   assert.deepEqual(JSON.parse(JSON.stringify(t.calls)), Array.from({length: 3}, () => [
     'event', 'no_tilt_worksheet_select',
-    {resource_id: 'space_atlas_no_tilt_worksheet', article_lang: lang}
+    {resource_id: 'space_atlas_no_tilt_worksheet', article_lang: lang === 'en-US' ? 'en' : lang}
   ]));
   for (const [o, key] of [[t.window,'doNotTrack'],[t.navigator,'doNotTrack'],[t.navigator,'msDoNotTrack']]) {
     o[key] = '1';
