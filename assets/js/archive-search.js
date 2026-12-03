@@ -7,7 +7,10 @@
   // unrelated Korean words must still match only their original index text.
   const BRAND_ALIASES = Object.freeze({
     '\uC2A4\uD478\uB2C8': ['spoonie'],
-    'spoonie': ['\uC2A4\uD478\uB2C8']
+    'spoonie': ['\uC2A4\uD478\uB2C8'],
+    // Original project is Sigub; its first-party article title uses 시급이요.
+    'sigub': ['\uC2DC\uAE09\uC774\uC694'],
+    '\uC2DC\uAE09\uC774\uC694': ['sigub']
   });
   const input = document.getElementById('search-input');
   const status = document.getElementById('search-result-status');
