@@ -49,8 +49,11 @@ jobs:
         run: node tests/mermaid_theme_runtime.cjs
       - name: Test topic search and article-group fallback
         run: node tests/tags_topic_filter_runtime.cjs
-      - name: Test archive search progressive results
-        run: node tests/archive_search_progressive_results_runtime.cjs
+      - name: Test archive search progressive results and brand aliases
+        run: |
+          for suite in tests/archive_search_*runtime.cjs; do
+            node "$suite"
+          done
       - name: Build
         run: bundle exec jekyll build --trace
         env:
