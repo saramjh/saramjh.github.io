@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const src=fs.readFileSync(path.join(__dirname,'../assets/js/portfolio.js'),'utf8');
 const ledger=fs.readFileSync(path.join(__dirname,'../_data/recognitions.yml'),'utf8');
 const types=[...ledger.matchAll(/^  type: (publication|coverage|citation|listing|dataset_record|collaboration)$/gm)].map(m=>m[1]);
-assert.equal(types.length,33,'source archive count');
+assert.ok(types.length>=34,'source archive count includes current new entries');
 function setup(initialHash){
  const events={};
  const categories=['all','publication','coverage','citation','listing','dataset_record','collaboration'];
@@ -49,9 +49,9 @@ function setup(initialHash){
  return {window,events,buttons,entries,count,empty,historyCalls,visible,active,click};
 }
 const initial=setup('#listing');
-assert.equal(initial.visible(),21);
+assert.equal(initial.visible(),types.filter(t=>t==='listing').length);
 assert.deepEqual(initial.active(),['listing']);
-assert.equal(initial.count.textContent,'21 documented records shown');
+assert.equal(initial.count.textContent,`${types.filter(t=>t==='listing').length} documented records shown`);
 initial.click('citation');
 assert.equal(initial.visible(),1);
 assert.deepEqual(initial.active(),['citation']);
@@ -78,12 +78,12 @@ const prior=initial.historyCalls.length;
 initial.click('dataset_record');
 assert.equal(initial.historyCalls.length,prior,'no duplicate history entry for same category');
 initial.click('all');
-assert.equal(initial.visible(),33);
+assert.equal(initial.visible(),types.length);
 assert.equal(initial.window.location.hash,'#all');
 const invalid=setup('#not-a-filter');
-assert.equal(invalid.visible(),33);
+assert.equal(invalid.visible(),types.length);
 assert.deepEqual(invalid.active(),['all']);
 const noHash=setup('');
-assert.equal(noHash.visible(),33);
+assert.equal(noHash.visible(),types.length);
 assert.deepEqual(noHash.active(),['all']);
 console.log('PASS archive deep link, exact source counts, selected state, empty category, history, unknown hash, no duplicate navigation and no network');

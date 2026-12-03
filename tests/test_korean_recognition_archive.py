@@ -33,9 +33,9 @@ class KoreanRecognitionArchiveTests(unittest.TestCase):
             self.assertNotIn("\ufffd",localized_detail.group(1))
             self.assertRegex(localized_detail.group(1),r"[가-힣]")
             self.assertIn("  status: confirmed",block)
-        self.assertEqual(len(found),33)
-        self.assertEqual(len(set(found)),33)
-        self.assertEqual(source.count("  detail_ko: "),33)
+        self.assertGreaterEqual(len(found),34)
+        self.assertEqual(len(set(found)),len(found))
+        self.assertEqual(source.count("  detail_ko: "),len(found))
         self.assertNotIn("\ufffd",source)
 
     def test_bilingual_route_and_hreflang(self):

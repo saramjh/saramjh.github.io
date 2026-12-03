@@ -338,6 +338,18 @@
   case_ko: "/space-atlas-worldschooling-guide-ko/"
   case_en: "/space-atlas-worldschooling-guide-en/"
   url: "https://worldlytribe.com/the-complete-guide-to-online-programs-for-homeschoolers-worldschoolers/"
+- id: learnamic-space-atlas-reference
+  project: space-atlas
+  type: listing
+  status: confirmed
+  source: "Learnamic"
+  title: "Space Atlas — interactive astronomy models, grades 4–8"
+  detail: "Learnamic lists Space Atlas as a free grades 4–8 astronomy resource and links to the original site. The directory describes interactive models and printable activities; no user reviews are shown. The listing date and actual classroom use are unverified."
+  detail_ko: "Learnamic 교육자료 목록에 Space Atlas가 4~8학년용 무료 인터랙티브 천문학 자료로 소개돼 있습니다. 원본 사이트 링크와 인쇄용 활동 자료 설명이 있으며 사용자 후기는 표시되지 않습니다. 등재 날짜와 실제 수업 사용 여부는 확인되지 않았습니다."
+  case_ko: "/space-atlas-learnamic-resource-ko/"
+  case_en: "/space-atlas-learnamic-resource-en/"
+  url: "https://www.learnamic.com/learning-resources/space-atlas"
+  verified_at: "2026-12-03"
 - id: ncase-space-atlas-programs
   project: space-atlas
   type: listing
