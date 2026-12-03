@@ -444,17 +444,22 @@ with sync_playwright() as p:
                 page.locator('[data-filter="all"]').click()
                 assert page.url.endswith('/portfolio/recognition/#all')
                 assert page.locator('.folio-evidence-item:visible').count() == len(EVIDENCE)
+                # Derive counts from the same confirmed source ledger used to
+                # render each row; adding a verified entry changes no UI contract.
+                koreaves_count = sum(x['project'] == 'koreaves' for x in EVIDENCE)
+                koreaves_listings = sum(x['project'] == 'koreaves' and x['type'] == 'listing' for x in EVIDENCE)
+                assert koreaves_count >= 19 and koreaves_listings >= 11
                 # Original source types and projects intersect without altering evidence links.
                 page.locator('[data-project-filter="koreaves"]').click()
                 assert page.url.endswith('/portfolio/recognition/#project-koreaves')
-                assert page.locator('.folio-evidence-item:visible').count() == 18
+                assert page.locator('.folio-evidence-item:visible').count() == koreaves_count
                 page.locator('[data-filter="listing"]').click()
                 assert page.url.endswith('/portfolio/recognition/#project-koreaves--listing')
-                assert page.locator('.folio-evidence-item:visible').count() == 10
+                assert page.locator('.folio-evidence-item:visible').count() == koreaves_listings
                 assert page.locator('[data-project-filter="koreaves"]').get_attribute('aria-pressed') == 'true'
                 page.go_back()
                 page.wait_for_function("document.querySelector('[data-filter=all]').getAttribute('aria-pressed') === 'true'")
-                assert page.locator('.folio-evidence-item:visible').count() == 18
+                assert page.locator('.folio-evidence-item:visible').count() == koreaves_count
                 page.locator('[data-project-filter="all"]').click()
                 assert page.url.endswith('/portfolio/recognition/#all')
                 assert page.locator('.folio-evidence-item:visible').count() == len(EVIDENCE)
