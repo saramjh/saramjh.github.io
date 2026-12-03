@@ -3,6 +3,12 @@
 (function () {
   'use strict';
   const MAX_ARTICLES = 10;
+  // The same first-party project is named in both scripts. Keep this narrow:
+  // unrelated Korean words must still match only their original index text.
+  const BRAND_ALIASES = Object.freeze({
+    '\uC2A4\uD478\uB2C8': ['spoonie'],
+    'spoonie': ['\uC2A4\uD478\uB2C8']
+  });
   const input = document.getElementById('search-input');
   const status = document.getElementById('search-result-status');
   const evidenceSection = document.getElementById('search-evidence-section');
@@ -109,7 +115,12 @@
       return;
     }
     const matched = records.filter(function (item) {
-      return words.every(function (word) { return item.searchText.includes(word); });
+      return words.every(function (word) {
+        return item.searchText.includes(word) ||
+          (BRAND_ALIASES[word] || []).some(function (alias) {
+            return item.searchText.includes(alias);
+          });
+      });
     });
     const evidenceMatches = matched.filter(isEvidence);
     const articleMatches = matched.filter(function (item) { return !isEvidence(item); });
