@@ -3,7 +3,8 @@
 
   // An article-to-worksheet click is not evidence of printing, classroom use or learning.
   // Report only the language and fixed resource key; never include URL, child or device data.
-  var lang = document.documentElement.lang;
+  var htmlLang = document.documentElement.lang;
+  var lang = htmlLang === 'en-US' ? 'en' : htmlLang;
   if (lang !== 'ko' && lang !== 'en') return;
   var exactOrigin = 'https://spaceatlasedu.org';
   var exactPath = '/assets/handouts/earth-seasons-no-tilt.html';
