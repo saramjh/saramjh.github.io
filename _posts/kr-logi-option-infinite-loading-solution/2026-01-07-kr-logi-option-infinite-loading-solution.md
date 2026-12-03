@@ -1,5 +1,6 @@
 ---
 title: "Logi Options+ 무한 로딩 문제 해결 방법 (Apple 기기)"
+description: "2026년 1월 Logi Options+ macOS 무한 로딩 문제의 로지텍 공식 패치와 설치 시 주의사항을 정리한 글입니다."
 date: 2026-01-07
 tags: ["Logi Options+", "Apple", "무한 로딩", "해결", "로지텍"]
 permalink: /kr-logi-option-infinite-loading-solution/

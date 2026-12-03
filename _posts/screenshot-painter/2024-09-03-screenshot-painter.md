@@ -1,5 +1,6 @@
 ---
 title: "Capture & Craft Studio - Screenshot Painter"
+description: "A browser-based screenshot annotation tool with brush and text controls, clipboard support, and image export options."
 date: 2024-09-03
 tags: ["Screenshot editor", "painter", "memo", "online tool"]
 permalink: /screenshot-painter/
