@@ -41,7 +41,7 @@ class EcolystResourceBridge(unittest.TestCase):
  def test_original_project_case_links_two_languages_and_retains_published_achievements(self):
   p=ROOT/"_projects/koreaves.md"
   s=p.read_text(encoding="utf8")
-  self.assertIn("last_modified_at: 2026-12-02",s)
+  self.assertIn("last_modified_at: 2026-12-03",s)
   self.assertEqual(s.count(SOURCE),1)
   self.assertEqual(s.count("/koreaves-ecolyst-public-qa-en/"),1)
   self.assertEqual(s.count("/koreaves-ecolyst-public-qa-ko/"),1)
