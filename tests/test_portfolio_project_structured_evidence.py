@@ -8,7 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class ProjectStructuredEvidenceTest(unittest.TestCase):
     def test_generated_project_schema_is_scoped_to_real_project_pages(self):
         schema = (ROOT / "_includes/seo_schema.html").read_text(encoding="utf8")
-        self.assertIn("page.layout == 'project' and page.site_url and page.slug", schema)
+        self.assertIn("{%- if page.layout == 'project' -%}", schema)
+        self.assertIn("{%- if page.site_url and page.slug -%}", schema)
+        self.assertIn("{% if page.site_url and page.slug %}", schema)
         self.assertIn('"@type": "WebApplication"', schema)
         self.assertLess(schema.index("{%- if page.layout == 'project'"), schema.index("{%- elsif page.date -%}"), "Jekyll collection pages may have synthetic page.date: project branch must run first")
         self.assertIn('"subjectOf"', schema)
