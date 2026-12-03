@@ -27,6 +27,8 @@ EXPECTED = {
     "/koreaves-regional-catalogue-enumeration-ko/": ROOT / "_posts/koreaves-regional-catalogue-enumeration-ko/2026-11-28-koreaves-regional-catalogue-enumeration-ko.md",
     "/koreaves-korean-search-identity-en/": ROOT / "_posts/koreaves-korean-search-identity-en/2026-11-29-koreaves-korean-search-identity-en.md",
     "/koreaves-korean-search-identity-ko/": ROOT / "_posts/koreaves-korean-search-identity-ko/2026-11-29-koreaves-korean-search-identity-ko.md",
+    "/koreaves-female-anatomy-guide-20261203-en/": ROOT / "_posts/koreaves-female-anatomy-guide-20261203-en/2026-12-03-koreaves-female-anatomy-guide-20261203-en.md",
+    "/koreaves-female-anatomy-guide-20261203-ko/": ROOT / "_posts/koreaves-female-anatomy-guide-20261203-ko/2026-12-03-koreaves-female-anatomy-guide-20261203-ko.md",
     "/koreaves-published-contributions-en/": ROOT / "_posts/folio-koreaves-publications-en/2026-11-02-folio-koreaves-publications-en.md",
     "/koreaves-bou-when-records-become-maps-en/": ROOT / "_posts/koreaves-bou-when-records-become-maps-en/2026-11-23-koreaves-bou-when-records-become-maps-en.md",
     "/koreaves-bou-when-records-become-maps-ko/": ROOT / "_posts/koreaves-bou-when-records-become-maps-ko/2026-11-23-koreaves-bou-when-records-become-maps-ko.md",
@@ -34,6 +36,8 @@ EXPECTED = {
     "/spoonie-pwa-search-state-recovery-ko/": ROOT / "_posts/spoonie-pwa-search-state-recovery-ko/2026-11-16-spoonie-pwa-search-state-recovery-ko.md",
     "/spoonie-rsc-prefetch-20261119-en/": ROOT / "_posts/spoonie-rsc-prefetch-20261119-en/2026-11-19-spoonie-rsc-prefetch-20261119-en.md",
     "/spoonie-rsc-prefetch-20261119-ko/": ROOT / "_posts/spoonie-rsc-prefetch-20261119-ko/2026-11-19-spoonie-rsc-prefetch-20261119-ko.md",
+    "/spoonie-public-cache-freshness-20261203-en/": ROOT / "_posts/spoonie-public-cache-freshness-20261203-en/2026-12-03-spoonie-public-cache-freshness-20261203-en.md",
+    "/spoonie-public-cache-freshness-20261203-ko/": ROOT / "_posts/spoonie-public-cache-freshness-20261203-ko/2026-12-03-spoonie-public-cache-freshness-20261203-ko.md",
     "/scratch-lottery-closed-games-tracker-en/": ROOT / "_posts/scratch-lottery-closed-games-tracker-en/2026-11-30-scratch-lottery-closed-games-tracker-en.md",
     "/scratch-lottery-closed-games-tracker-ko/": ROOT / "_posts/scratch-lottery-closed-games-tracker-ko/2026-11-30-scratch-lottery-closed-games-tracker-ko.md",
 }
@@ -79,6 +83,35 @@ class LLMsPortfolioEvidenceIndexTest(unittest.TestCase):
             self.assertEqual(SECTION.count(f"https://saramjh.github.io{route}"), 1)
         self.assertIn("The next scheduled refresh had not run", SECTION)
         self.assertIn("다음 정기 갱신 결과는 확인되지 않았다.", SECTION)
+
+    def test_legacy_spoonie_prefetch_is_dated_and_current_source_is_linked(self):
+        pr60 = "https://github.com/saramjh/spoonie/pull/60"
+        for lang,other in (("en","ko"),("ko","en")):
+            old = EXPECTED[f"/spoonie-rsc-prefetch-20261119-{lang}/"].read_text(encoding="utf-8")
+            new = EXPECTED[f"/spoonie-public-cache-freshness-20261203-{lang}/"].read_text(encoding="utf-8")
+            self.assertIn(pr60, old)
+            self.assertIn(pr60, new)
+            self.assertIn(f"/spoonie-public-cache-freshness-20261203-{lang}/", SECTION)
+            self.assertIn(f"lang: {lang}", new)
+            self.assertIn(f"alternate_url: /spoonie-public-cache-freshness-20261203-{other}/", new)
+        self.assertIn("Historical PRs #48–#50", SECTION)
+        self.assertIn("December 3 PR #60 later removed shared-link hover/focus prefetch", SECTION)
+        self.assertIn("12월 3일 PR #60에서 공용 링크의 hover·초점 사전 요청을 제거", SECTION)
+        self.assertNotIn("Original PRs #48–#50 document hover/keyboard-focus prefetch", SECTION)
+        self.assertIn("600 seconds", EXPECTED["/spoonie-public-cache-freshness-20261203-en/"].read_text(encoding="utf-8"))
+
+    def test_recent_firstparty_koreaves_art_qa_case_is_source_bound_and_bilingual(self):
+        original = "https://koreaves.com/updates/female-anatomy-and-guide/"
+        for lang,other in (("en","ko"),("ko","en")):
+            key=f"/koreaves-female-anatomy-guide-20261203-{lang}/"
+            text=EXPECTED[key].read_text(encoding="utf-8")
+            self.assertIn(original,text)
+            self.assertIn("606",text)
+            self.assertIn("617",text)
+            self.assertIn(f"alternate_url: /koreaves-female-anatomy-guide-20261203-{other}/",text)
+            self.assertEqual(SECTION.count("https://saramjh.github.io"+key),1)
+        self.assertIn("Technical image checks do not establish biological accuracy.", SECTION)
+        self.assertIn("화질 검증과 생물학적 검증을 구분", SECTION)
 
     def test_index_describes_source_categories_without_claiming_adoption(self):
         self.assertIn("External writing, resource listings and catalogue records", SECTION)
