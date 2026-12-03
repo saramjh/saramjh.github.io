@@ -20,12 +20,25 @@ class ScopedWorksheetLinkSelectionTest(unittest.TestCase):
                 self.assertIn(f'lang: {locale}',text)
                 self.assertIn('date: 2026-11-15',text)
 
-    def test_loader_only_for_exact_two_pages_and_existing_ga_opt_out(self):
+    def test_loader_only_for_exact_four_pages_and_existing_ga_opt_out(self):
         self.assertEqual(FOOTER.count('src="/assets/js/no-tilt-worksheet-outbound.js"'),1)
         self.assertIn("page.url == '/earth-seasons-no-tilt-experiment-ko/'",FOOTER)
         self.assertIn("page.url == '/earth-seasons-no-tilt-experiment-en/'",FOOTER)
+        self.assertIn("page.url == '/space-atlas-homeschool4free-earth-seasons-ko/'",FOOTER)
+        self.assertIn("page.url == '/space-atlas-homeschool4free-earth-seasons-en/'",FOOTER)
         self.assertIn('site.google_analytics and page.tracking != false and page.date',FOOTER)
         self.assertNotIn('page.url contains',FOOTER)
+
+    def test_two_new_real_first_party_resource_pages_have_exact_target(self):
+        for locale in ('ko', 'en'):
+            slug=f'space-atlas-homeschool4free-earth-seasons-{locale}'
+            file=ROOT/'_posts'/slug/f'2026-12-03-{slug}.md'
+            with self.subTest(locale=locale):
+                text=file.read_text('utf8')
+                self.assertEqual(text.count(TARGET),2)
+                self.assertIn(f'lang: {locale}',text)
+                self.assertIn('date: 2026-12-03',text)
+                self.assertNotIn('tracking: false',text)
 
     def test_click_only_private_payload_and_exact_allowlist(self):
         self.assertIn("document.querySelectorAll('main a[href]')",JS)
