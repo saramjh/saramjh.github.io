@@ -1,20 +1,25 @@
 - title: home
+  title_ko: 홈
   url: /
   external: false
 
 - title: portfolio
+  title_ko: 포트폴리오
   url: /portfolio/
   external: false
 
 - title: archive
+  title_ko: 글 모음
   url: /archive/
   external: false
 
 - title: tags
+  title_ko: 태그
   url: /tags/
   external: false
 
 - title: about
+  title_ko: 소개
   url: /about/
   external: false # set true if you using external link, see below
 

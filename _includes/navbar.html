@@ -166,9 +166,13 @@
         {%- assign url = page.url -%}
         {%- assign menus = site.data.menus -%}
         {%- if menus %}
-          {%- for menu in menus -%} 
+          {%- for menu in menus -%}
+            {%- assign menu_text = menu.title -%}
+            {%- if page.lang == 'ko' or page.lang == 'ko-KR' -%}
+              {%- assign menu_text = menu.title_ko | default: menu.title -%}
+            {%- endif -%}
             {%- if url == menu.url -%}
-              <a class="menu-link active" href="{{ menu.url }}">{{ menu.title }}</a>
+              <a class="menu-link active" href="{{ menu.url }}">{{ menu_text | escape }}</a>
             {%- else -%} 
               {%- if menu.external -%}
                 <a
@@ -176,10 +180,10 @@
                   href="{{ menu.url }}"
                   target="_blank"
                   rel="noopener"
-                  >{{ menu.title }}</a
+                  >{{ menu_text | escape }}</a
                 >
               {%- else -%}
-                <a class="menu-link" href="{{ menu.url }}">{{ menu.title }}</a>
+                <a class="menu-link" href="{{ menu.url }}">{{ menu_text | escape }}</a>
               {%- endif -%} 
             {%- endif -%} 
           {%- endfor -%}
