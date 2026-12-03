@@ -190,6 +190,32 @@ with sync_playwright() as p:
                         if coords['date']:
                             assert coords['date']['top'] >= coords['main']['bottom'], (viewport, path, 'mobile date overlap', coords)
             if path == '/portfolio/':
+                # In a screen-reader links list, five bare "Read case study"
+                # labels hide their distinct destinations. Keep the original
+                # visible copy and href, but expose the project name in the
+                # accessible name on every responsive layout.
+                cards = page.locator('.folio-project-card')
+                assert cards.count() == 5, (viewport, 'portfolio card count')
+                names, targets = [], []
+                for card in cards.all():
+                    name = card.locator('h3 a').inner_text().replace('↗', '').strip()
+                    link = card.locator('a.folio-project-detail')
+                    assert link.count() == 1, (viewport, name, 'case link missing')
+                    accessible = f'Read {name} case study'
+                    assert link.get_attribute('aria-label') == accessible, (
+                        viewport, name, 'case link does not name project')
+                    assert page.get_by_role('link', name=accessible, exact=True).count() == 1, (
+                        viewport, name, 'case link accessible name mismatch')
+                    assert re.sub(r'\s+', ' ', link.inner_text()).strip() == 'Read case study →', (
+                        viewport, name, 'visual CTA text changed')
+                    href = card.locator('h3 a').get_attribute('href')
+                    assert link.get_attribute('href') == href, (viewport, name, 'destination changed')
+                    assert link.is_visible(), (viewport, name, 'original CTA hidden')
+                    names.append(accessible)
+                    targets.append(href)
+                assert len(set(names)) == len(set(targets)) == 5, (viewport, 'duplicate destination/name')
+                assert page.get_by_role('link', name='Read case study', exact=True).count() == 0
+                print('PASS original portfolio distinct accessible case links', viewport)
                 measured=page.locator('#measured-search')
                 assert measured.count()==1, (viewport,'first-party Search Console result panel missing')
                 assert measured.locator('.folio-search-tally strong').inner_text().strip()=='300'

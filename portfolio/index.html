@@ -34,7 +34,7 @@ lang: en
           <h3><a href="{{ project.url }}">{{ project.name | escape }} <span aria-hidden="true">↗</span></a></h3>
           <p>{{ project.summary | escape }}</p>
           {% if project.stack and project.stack.size > 0 %}<p class="folio-project-stack">{% for tech in project.stack limit: 4 %}<span>{{ tech | escape }}</span>{% endfor %}</p>{% endif %}
-          <a class="folio-project-detail" href="{{ project.url }}">Read case study <span aria-hidden="true">→</span></a>
+          <a class="folio-project-detail" href="{{ project.url }}" aria-label="Read {{ project.name | escape }} case study">Read case study <span aria-hidden="true">→</span></a>
         </div>
       </article>
     {% endfor %}</div>
