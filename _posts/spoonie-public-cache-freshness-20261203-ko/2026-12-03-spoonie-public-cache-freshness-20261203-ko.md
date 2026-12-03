@@ -1,0 +1,62 @@
+---
+title: "Spoonie 공개 페이지는 재사용하고, 수정된 레시피는 갱신하기"
+description: "12월 3일 병합한 Spoonie PR #57~#61에서 공개 페이지 캐싱, 계정 화면 분리, 콘텐츠 변경 시 캐시 무효화를 함께 다룬 과정."
+date: 2026-12-03
+tags: ["Spoonie", "Next.js", "성능", "Netlify"]
+permalink: /spoonie-public-cache-freshness-20261203-ko/
+layout: default
+lang: ko
+alternate_lang: en
+alternate_url: /spoonie-public-cache-freshness-20261203-en/
+image: /assets/img/dev/spoonie-cache-freshness-20261203/spoonie-public-cache-freshness-ko.png
+image_width: 1200
+image_height: 630
+published: true
+seo:
+  title: "Spoonie: 공개 페이지 캐싱과 수정 내용 갱신을 함께 설계"
+  description: "Next.js 공개 토픽·계정 화면의 캐시 범위를 조정하고, 비공개 전환 후에도 오래된 공개 콘텐츠가 남지 않도록 캐시 무효화를 보완한 PR #57~#61 기록."
+---
+
+> English: [Cache the public page, not the reader's private state](/spoonie-public-cache-freshness-20261203-en/)
+
+레시피 사이트의 공개 페이지를 매번 서버에서 새로 렌더링할 필요는 없다. 그러나 캐시를 늘리기만 하면 작성자가 글을 수정하거나 비공개로 바꾼 뒤에도 오래된 공개 화면이 남을 수 있다. **Spoonie의 2026년 12월 3일 변경은 이 두 문제를 함께 다룬 작업**이다. 병합한 [PR #57](https://github.com/saramjh/spoonie/pull/57)부터 [PR #61](https://github.com/saramjh/spoonie/pull/61)까지 공개 화면과 사용자별 데이터의 경계를 나누고, 수정 내용이 공개 캐시에 반영될 경로를 다시 점검했다.
+
+<figure>
+  <img src="/assets/img/dev/spoonie-cache-freshness-20261203/spoonie-public-cache-freshness-ko.png" alt="Spoonie 공개 캐시 구조 설명도. 토픽·파트너 안내는 재사용 가능한 공개 HTML, 계정 진입은 공개 화면과 브라우저 세션을 분리, 작성자 수정은 캐시 무효화와 일시 장애 한 번 재시도 경로로 연결된다." width="1200" height="630" loading="lazy" style="display:block;width:100%;height:auto;">
+  <figcaption>PR #57~#61의 원본 변경 사항을 바탕으로 그린 구조 설명도. 함수 호출 절감량을 측정한 그래프는 아니다.</figcaption>
+</figure>
+
+## 실제로 반복 렌더링하던 곳
+
+12월 3일 수정 전 점검에서 공개 [토픽 화면](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D)과 [크리에이터 안내](https://spoonie.kr/partners/creators), 브랜드 안내 화면은 익명 방문자에게도 `private, no-store` 응답을 내보냈다. 토픽 페이지가 서버에서 URL 검색 매개변수를 읽고, 파트너 안내 화면은 서버의 인증 확인에 묶여 있었기 때문이다.
+
+[PR #57](https://github.com/saramjh/spoonie/pull/57)은 토픽의 첫 공개 데이터와 메타데이터를 재사용할 수 있도록 서버 렌더링 경계를 바꿨다. 토픽의 `?tab=post`, `?page=2` 이동은 기존 공개 데이터 경로를 사용하는 브라우저 쪽 동작으로 옮겼다. 파트너 안내는 공개 HTML과 로그인한 사용자에게만 필요한 상태를 분리했다. 사이트의 토픽·파트너 경로는 유지했다.
+
+계정 진입 화면도 같은 관점에서 살폈다. [PR #58](https://github.com/saramjh/spoonie/pull/58)은 `/login`, `/signup`, `/forgot-password`, `/reset-password`의 공개 첫 화면을 정적 껍데기로 분리했다. 로그인 상태와 안전한 복귀 경로의 판단은 기존 브라우저 세션 흐름을 사용한다. 비밀번호나 계정별 상태를 공개 캐시 HTML에 넣는 방식이 아니다.
+
+## 캐시 시간을 늘렸다가 되돌린 이유
+
+[PR #59](https://github.com/saramjh/spoonie/pull/59)는 공개 레시피·토픽의 ISR 재생성 대기 시간을 600초에서 1,800초로 늘리는 실험이었다. 하지만 콘텐츠 수정 뒤 오래된 결과가 더 오래 보일 수 있다는 문제가 남았다. [PR #60](https://github.com/saramjh/spoonie/pull/60)에서는 두 경로를 **600초로 되돌렸다.** 현재 원본 코드의 `src/app/recipes/[id]/page.tsx`와 `src/app/topics/[tag]/page.tsx`에서도 `revalidate = 600`을 확인했다.
+
+PR #60은 공유 탐색 링크 `IntentLink`의 hover·focus 사전 RSC 요청도 제거했다. 이에 따라 [11월 19일에 기록한 hover 중심 사전 요청 방식](/spoonie-rsc-prefetch-20261119-ko/)은 당시 구현 이력이며, 현재 공통 링크의 동작과는 다르다. 기존 클릭 이동과 키보드 접근성은 유지하는 방향으로 검사했다.
+
+## 비공개 전환 후에도 갱신 기회를 남기기
+
+속도만 생각하면 비공개 글을 저장하거나 삭제할 때 공개 캐시 무효화 호출을 생략하고 싶어진다. 그런데 이전 공개→비공개 전환에서 캐시 갱신이 일시적으로 실패했다면, 이후 비공개 수정에서도 갱신을 건너뛰는 것은 안전하지 않다.
+
+이 위험 때문에 [PR #61](https://github.com/saramjh/spoonie/pull/61)은 작성자의 저장·삭제 경로에서 무효화를 다시 시도할 기회를 복구했다. 공통 `revalidateItemPage` 경로는 네트워크 오류나 HTTP 429·5xx가 발생하면 **한 번만 추가 시도**한다. HTTP 401 같은 4xx 인증·검증 오류를 자동 재시도하지 않고, 끝내 실패한 갱신은 경고로 남긴다. 이 설계가 모든 오래된 캐시를 반드시 즉시 지운다는 뜻은 아니다.
+
+## 확인한 범위
+
+다섯 PR은 모두 원본 저장소에 병합됐고, 각 PR의 GitHub 검사와 Netlify Deploy Preview가 통과했다. PR #61은 Vitest 471개와 미사용 이미지 보호 검사 6개를 통과했다. 12월 3일 운영 [토픽](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D), [파트너 안내](https://spoonie.kr/partners/creators), [로그인](https://spoonie.kr/login) 등을 익명 HTTP 요청으로 확인했을 때 공개 캐시 헤더와 HTTP 200이 관측됐다. Chrome 390px·1440px에서도 세 공개 화면이 오류 없이 표시됐다.
+
+**실제 Netlify Functions 호출 절감량은 확인하지 못했다.** 공개 응답 캐시 헤더만으로 과금 대상 서버 실행 횟수를 계산할 수 없고, 운영 계정에서 글을 실제로 비공개로 바꾸는 동작도 수행하지 않았다. 따라서 여기서 검증한 것은 병합된 설계, 회귀 검사와 익명 공개 화면의 상태다.
+
+## 원본 변경과 연결된 작업
+
+- [PR #57: 토픽·파트너 공개 화면 캐시 분리](https://github.com/saramjh/spoonie/pull/57) · [병합 커밋](https://github.com/saramjh/spoonie/commit/ee22160d309a3f455c4b264c197f7e7f2dca6925)
+- [PR #58: 로그인 등 네 화면의 공개 껍데기](https://github.com/saramjh/spoonie/pull/58) · [병합 커밋](https://github.com/saramjh/spoonie/commit/3f61077f64c7a16b67ebc54bc0ad4d89cfc4dd64)
+- [PR #59: ISR 갱신 간격 실험](https://github.com/saramjh/spoonie/pull/59) · [병합 커밋](https://github.com/saramjh/spoonie/commit/ac19bec0da36dd56fb8bc80c415c3720a7fef582)
+- [PR #60: 간격 복구와 불필요한 사전 요청 제거](https://github.com/saramjh/spoonie/pull/60) · [병합 커밋](https://github.com/saramjh/spoonie/commit/4d8bc70f1928f4649563d9521e285ebb830a001a)
+- [PR #61: 일시 장애 캐시 갱신 재시도](https://github.com/saramjh/spoonie/pull/61) · [병합 커밋](https://github.com/saramjh/spoonie/commit/296dd4e5a0850cb025e05144efa606322ac2fce8)
+- [Spoonie 개발 사례](/portfolio/spoonie/) · [11월 탐색 요청 개선](/spoonie-rsc-prefetch-20261119-ko/) · [레시피 재료량 표시 개선](/spoonie-recipe-amount-readability-ko/)

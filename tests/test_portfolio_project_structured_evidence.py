@@ -36,7 +36,16 @@ class ProjectStructuredEvidenceTest(unittest.TestCase):
             self.assertIn('published: true', article)
         for pr_number in (48, 49, 50):
             self.assertIn(f'https://github.com/saramjh/spoonie/pull/{pr_number}', source)
-        self.assertIn('monthly Functions savings and reader retention have not been measured', source)
+        self.assertIn('Actual Netlify Functions savings and authenticated production edit outcomes remain unverified', source)
+        for lang in ('ko', 'en'):
+            slug = f'spoonie-public-cache-freshness-20261203-{lang}'
+            self.assertIn(f'/{slug}/', source)
+            target = ROOT / '_posts' / slug / f'2026-12-03-{slug}.md'
+            self.assertTrue(target.is_file())
+            article = target.read_text(encoding='utf8')
+            self.assertIn('pull/57', article)
+            self.assertIn('pull/61', article)
+            self.assertIn('600', article)
 
     def test_koreaves_portfolio_links_published_label_cases_bilingually(self):
         source = (ROOT / '_projects' / 'koreaves.md').read_text(encoding='utf8')

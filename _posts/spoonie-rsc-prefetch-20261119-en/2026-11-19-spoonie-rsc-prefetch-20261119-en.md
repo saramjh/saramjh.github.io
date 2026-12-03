@@ -1,6 +1,6 @@
 ---
 title: "I made Spoonie wait until a reader chose a recipe"
-description: "PRs #48, #49 and #50 make recipe prefetch follow mouse and keyboard intent, prevent touch-scroll requests, and retire two legacy Netlify schedules."
+description: "Historical November 2026 PRs #48–50: intent-based prefetch, no touch-scroll prefetch, and retired schedules. PR #60 later removed hover/focus prefetch."
 date: 2026-11-19
 tags: ["Spoonie", "Next.js", "Performance", "Netlify"]
 permalink: /spoonie-rsc-prefetch-20261119-en/
@@ -14,10 +14,12 @@ image_height: 630
 published: true
 seo:
   title: "Spoonie: prefetch a recipe after a reader chooses it"
-  description: "I changed Next.js RSC prefetch to follow pointer and keyboard intent, removed touch-scroll requests, and retired two legacy Netlify schedules."
+  description: "November 2026 Spoonie navigation and schedule changes, with a December 3 update on PR #60 removing later hover/focus prefetch."
 ---
 
 > 한국어판: [Spoonie가 레시피를 미리 불러오는 시점을 사용자 선택에 맞췄다](/spoonie-rsc-prefetch-20261119-ko/)
+
+> **December 3, 2026 update:** The hover and keyboard-focus prefetch described below was the November PR #48–49 behaviour. [PR #60](https://github.com/saramjh/spoonie/pull/60) later removed speculative prefetch from the shared `IntentLink` while keeping ordinary navigation. See the [new cache and freshness case](/spoonie-public-cache-freshness-20261203-en/) for the later architecture. The tests and diagram below remain records of the November implementation.
 
 Scrolling a recipe list should not request the detail page for every card a reader passes. The merged Spoonie changes disable default navigation prefetch. Hover or keyboard focus warms the selected recipe; touch scrolling does not trigger a prefetch. [PR #48](https://github.com/saramjh/spoonie/pull/48) introduced intent-based prefetch, [PR #49](https://github.com/saramjh/spoonie/pull/49) removed `touchstart` from the intent signals, and [PR #50](https://github.com/saramjh/spoonie/pull/50) retired two legacy Netlify schedules.
 
@@ -29,7 +31,7 @@ The `___netlify-server-handler` duration logs recorded about 54 executions in tw
 
 <figure>
   <img src="/assets/img/dev/spoonie-rsc-prefetch-20261119/spoonie-rsc-prefetch-en.png" alt="Before and after diagram of Spoonie's RSC prefetch behavior: ten idle requests and touch-start prefetch before the changes, then hover or keyboard-focus intent and retired scheduled endpoints." width="1200" height="630" loading="lazy" style="display:block;width:100%;height:auto;">
-  <figcaption>RSC requests before the change and the navigation behavior afterward.</figcaption>
+  <figcaption>Historical November 2026 behaviour after PRs #48–50; see the dated update above for the later PR #60 change.</figcaption>
 </figure>
 
 ## Navigation and scheduled functions
