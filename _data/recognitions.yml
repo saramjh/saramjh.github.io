@@ -253,6 +253,19 @@
   case_en: "/earth-seasons-no-tilt-experiment-en/"
   url: "https://www.thehomeeddaily.co.uk/resources/science"
 
+- id: homeschool4free-space-atlas-earth-seasons
+  project: space-atlas
+  type: listing
+  status: confirmed
+  source: "Homeschool4Free"
+  title: "Earth Seasons Activity"
+  detail: "Homeschool4Free's Earth Science/Space section links directly to the original free, adult-led Space Atlas axial-tilt worksheet. The public listing confirms resource inclusion, not family use, classroom testing or learning outcomes."
+  detail_ko: "Homeschool4Free의 지구과학·우주 교육자료 목록이 Space Atlas의 무료 자전축 기울기 비교 학습지 원본을 직접 연결합니다. 공개 자료 등재 사실이며 가정·수업 사용 실적이나 학습 성과를 뜻하지 않습니다."
+  case_ko: "/space-atlas-homeschool4free-earth-seasons-ko/"
+  case_en: "/space-atlas-homeschool4free-earth-seasons-en/"
+  url: "https://homeschool4free.com/science/"
+  verified_at: "2026-12-03"
+
 - id: awesome-homeschooling-space-atlas
   project: space-atlas
   type: listing
