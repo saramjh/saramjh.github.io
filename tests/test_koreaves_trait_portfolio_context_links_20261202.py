@@ -15,7 +15,7 @@ class KoreAvesTraitBridge(unittest.TestCase):
             self.assertTrue((ROOT / "_posts" / route / f"2026-12-02-{route}.md").is_file())
         for term in ("6,120", "612", "50", "five taxonomic concepts", "source-qualified", "November 29"):
             self.assertIn(term, body)
-        self.assertIn("last_modified_at: 2026-12-02", body)
+        self.assertIn("last_modified_at: 2026-12-03", body)
         self.assertNotIn("\ufffd", body)
 
     def test_original_source_credits_remain_present(self):
