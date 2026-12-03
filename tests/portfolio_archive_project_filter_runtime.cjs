@@ -13,7 +13,7 @@ const records=ledger.split(/(?=^- id: )/m).filter(b=>b.startsWith('- id: ')).map
   return {project,type};
 });
 assert.ok(records.length>=34);
-assert.equal(records.filter(x=>x.project==='koreaves').length,18);
+assert.equal(records.filter(x=>x.project==='koreaves').length,19); // one verified merged external regional map listing
 assert.ok(records.filter(x=>x.project==='space-atlas').length>=12);
 assert.equal(records.filter(x=>x.project==='spoonie').length,3);
 assert.equal(records.filter(x=>x.project==='scratch-lottery').length,1);
@@ -54,18 +54,18 @@ function setup(hash,ko=false){
   };
 }
 const view=setup('#project-koreaves');
-assert.equal(view.visible(),18);
+assert.equal(view.visible(),19);
 assert.deepEqual(view.category(),['all']);
 view.clickCategory('citation');
 assert.equal(view.window.location.hash,'#project-koreaves--citation');
 assert.equal(view.visible(),1);
 assert.deepEqual(view.category(),['citation']);
 view.clickCategory('all');
-assert.equal(view.visible(),18);
+assert.equal(view.visible(),19);
 assert.deepEqual(view.project(),['koreaves']);
 view.clickCategory('listing');
 assert.equal(view.window.location.hash,'#project-koreaves--listing');
-assert.equal(view.visible(),10);
+assert.equal(view.visible(),11);
 assert.deepEqual(view.category(),['listing']);
 assert.deepEqual(view.project(),['koreaves']);
 view.clickProject('spoonie');

@@ -18,8 +18,8 @@ class EcolystResourceBridge(unittest.TestCase):
    with self.subTest(lang=lang):
     s=p.read_text(encoding="utf8")
     self.assertIn("date: 2026-11-02",s)
-    self.assertIn("modified: 2026-12-02",s)
-    self.assertIn("last_modified_at: 2026-12-02",s)
+    self.assertIn("modified: 2026-12-03",s)
+    self.assertIn("last_modified_at: 2026-12-03",s)
     self.assertEqual(s.count(SOURCE),1)
     self.assertEqual(s.count(f"/koreaves-ecolyst-public-qa-{lang}/"),1)
     self.assertTrue(PUBLIC[lang].is_file())
@@ -31,10 +31,10 @@ class EcolystResourceBridge(unittest.TestCase):
  def test_resource_directory_count_not_inflated_by_different_qa_publication(self):
   ko=RESOURCE["ko"].read_text(encoding="utf8")
   en=RESOURCE["en"].read_text(encoding="utf8")
-  self.assertIn("외부에서 확인되는 열 가지 연결",ko)
-  self.assertIn("Ten public source pages link",en)
-  self.assertIn("위의 열 개 자료 목록과 성격이 다른",ko)
-  self.assertIn("separate from the ten resource-directory links above",en)
+  self.assertIn("외부에서 확인되는 열한 가지 연결",ko)
+  self.assertIn("Eleven public source pages link",en)
+  self.assertIn("위의 열한 개 자료 목록과 성격이 다른",ko)
+  self.assertIn("separate from the eleven resource-directory links above",en)
   for s in [ko,en]:
    self.assertEqual(s.count("https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201"),1)
    self.assertIn("https://koreaves.com/gis/",s)
