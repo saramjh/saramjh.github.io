@@ -1,6 +1,6 @@
 ---
 title: "Spoonie가 레시피를 미리 불러오는 시점을 사용자 선택에 맞췄다"
-description: "PR #48~#50에서 마우스·키보드 선택에 맞춘 사전 요청, 모바일 스크롤 중 불필요한 요청 제거, 기존 Netlify 예약 작업 종료를 적용했다."
+description: "2026년 11월 PR #48~#50의 탐색 요청 변경 기록. 12월 PR #60에서 공통 링크의 hover·focus 사전 요청은 추가로 제거했다."
 date: 2026-11-19
 tags: ["Spoonie", "Next.js", "성능", "Netlify"]
 permalink: /spoonie-rsc-prefetch-20261119-ko/
@@ -14,10 +14,12 @@ image_height: 630
 published: true
 seo:
   title: "Spoonie: 사용자가 고른 레시피만 미리 불러오도록 변경"
-  description: "Next.js RSC 사전 요청을 마우스·키보드 선택에 맞추고 터치 스크롤 요청을 제거했다. 기존 Netlify 예약 함수 두 개도 종료했다."
+  description: "11월 Spoonie 탐색 사전 요청·예약 함수 정리 기록과 12월 PR #60의 후속 변경 안내."
 ---
 
 > English: [I made Spoonie wait until a reader chose a recipe](/spoonie-rsc-prefetch-20261119-en/)
+
+> **2026년 12월 3일 후속 변경:** 이 글의 hover·키보드 focus 사전 요청은 11월 PR #48~#49 시점의 동작이다. 이후 [PR #60](https://github.com/saramjh/spoonie/pull/60)에서 공통 `IntentLink`의 사전 요청을 완전히 끄고 일반 탐색을 유지했다. 현재의 공개 페이지 캐시·갱신 구조는 [후속 개발 사례](/spoonie-public-cache-freshness-20261203-ko/)에 기록했다. 아래의 화면과 테스트 결과는 11월 당시의 이력으로 남긴다.
 
 레시피 목록을 스크롤할 때 지나치는 카드의 상세 페이지까지 미리 요청할 이유는 없다. 병합된 Spoonie 변경 사항은 공통 탐색 링크의 기본 사전 요청을 끈다. 마우스 hover나 키보드 focus로 선택 의도가 드러난 링크만 미리 준비하고, 터치 스크롤은 사전 요청을 발생시키지 않는다. [PR #48](https://github.com/saramjh/spoonie/pull/48)과 [PR #49](https://github.com/saramjh/spoonie/pull/49)가 탐색 동작을 바꿨고, [PR #50](https://github.com/saramjh/spoonie/pull/50)은 오래된 Netlify 예약 작업 두 개를 종료했다.
 
@@ -29,7 +31,7 @@ seo:
 
 <figure>
   <img src="/assets/img/dev/spoonie-rsc-prefetch-20261119/spoonie-rsc-prefetch-ko.png" alt="수정 전에는 입력 없이 RSC 요청 10건과 touchstart 사전 요청이 발생했고, 수정 후에는 hover·키보드 focus에 따라 목적지를 준비하며 기존 예약 함수 주소를 종료한 흐름도." width="1200" height="630" loading="lazy" style="display:block;width:100%;height:auto;">
-  <figcaption>유휴 상태에서 발생한 요청과 사용자 입력에 반응하도록 바꾼 탐색 흐름.</figcaption>
+  <figcaption>2026년 11월 PR #48~#50 당시의 탐색 흐름. 12월 PR #60의 추가 변경은 위 안내에서 확인할 수 있다.</figcaption>
 </figure>
 
 ## 탐색 링크와 예약 작업 변경
