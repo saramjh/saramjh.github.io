@@ -8,9 +8,9 @@ layout: default
 lang: ko
 alternate_lang: en
 alternate_url: /spoonie-recipe-amount-readability-en/
-image: /assets/img/dev/spoonie-amounts-20261203/spoonie-scaled-ingredients-ko.png
-image_width: 780
-image_height: 1860
+image: /assets/img/dev/spoonie-amounts-20261203/spoonie-readable-quantities-og-ko.png
+image_width: 1200
+image_height: 630
 published: true
 seo:
   title: "스푸니: 읽기 쉬운 분수와 오해 없는 재료량 표시"

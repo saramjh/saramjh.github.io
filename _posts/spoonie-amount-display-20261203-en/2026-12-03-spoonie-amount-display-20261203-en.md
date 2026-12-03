@@ -8,9 +8,9 @@ layout: default
 lang: en
 alternate_lang: ko
 alternate_url: /spoonie-recipe-amount-readability-ko/
-image: /assets/img/dev/spoonie-amounts-20261203/spoonie-scaled-ingredients-ko.png
-image_width: 780
-image_height: 1860
+image: /assets/img/dev/spoonie-amounts-20261203/spoonie-readable-quantities-og-en.png
+image_width: 1200
+image_height: 630
 published: true
 seo:
   title: "Spoonie: readable fractions and truthful scaled ingredient amounts"
