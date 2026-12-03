@@ -43,6 +43,19 @@ function query(value) {
   }
   assert.deepEqual(query('Space Atlas').articles, ['/space-moon/', '/space-teacher/'],
     'English brand name retains current behavior');
+  for (const joinedName of ['SpaceAtlas', 'spaceatlas', 'SPACEATLAS']) {
+    assert.deepEqual(query(joinedName).articles, ['/space-moon/', '/space-teacher/'],
+      joinedName + ' should find the existing Space Atlas articles');
+    assert.deepEqual(query(joinedName).evidence, ['/portfolio/recognition/#evidence-space'],
+      joinedName + ' should preserve verified external records');
+  }
+  assert.deepEqual(query('SpaceAtlas teacher').articles, ['/space-teacher/'],
+    'an additional term must still narrow a joined-brand search');
+  assert.deepEqual(query('SpaceAtlasX').articles, [],
+    'a joined brand with an arbitrary suffix must not be expanded');
+  assert.deepEqual(query('MegaSpaceAtlas').articles, [],
+    'a partial token must not be expanded into the brand');
+
   assert.deepEqual(query('스페이스 아틀라스 teacher').articles, ['/space-teacher/'],
     'additional word still narrows the result set');
   assert.deepEqual(query('스페이스아틀라스 Moon').articles, ['/space-moon/'],
