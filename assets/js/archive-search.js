@@ -93,7 +93,11 @@
   }
 
   function render() {
-    const words = input.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    // The Korean project name is a transliteration of the same existing brand.
+    // Substitute only the complete name, leaving all other AND terms intact.
+    const normalizedQuery = input.value.trim().toLocaleLowerCase()
+      .replace(/(^|\s)스페이스\s*아틀라스(?=\s|$)/g, '$1space atlas');
+    const words = normalizedQuery.split(/\s+/).filter(Boolean);
     // The dated archive is the no-query/no-JS fallback. Keep it visible if
     // the search index fails, but do not mix it with filtered results.
     archiveBrowse.hidden = words.length > 0 && !failed;
