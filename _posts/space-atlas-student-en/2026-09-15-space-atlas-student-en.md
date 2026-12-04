@@ -21,7 +21,7 @@ image_height: 820
   <strong>한국어 버전:</strong> 이 글의 한국어 원문은 <a href="/space-atlas-student/"><strong>Space Atlas: 3D 인터랙티브 우주 과학 아틀라스</strong></a>에서 확인하실 수 있습니다.
 </p>
 
-<img src="space-atlas-hero.png" alt="Space Atlas 3D Solar System Model">
+<img src="space-atlas-hero.png" width="1280" height="820" alt="Space Atlas 3D Solar System Model">
 
 > **"Why do textbook diagrams of the Solar System distort actual orbital scales?"**  
 > **"Are Earth's seasons caused by distance from the Sun, or by axial tilt?"**
@@ -50,14 +50,14 @@ Built to solve these problems, **Space Atlas (Student Reference)** is an interac
 Space Atlas organizes **27 core astronomy topics** into four primary clusters.
 
 ### 1. Moon Phases and Eclipses Interactive Lab
-<img src="space-atlas-moon-phases.png" alt="Moon Phases 3D Model">
+<img src="space-atlas-moon-phases.png" width="1280" height="820" alt="Moon Phases 3D Model">
 
 * **Synchronized System View and Earth View**:
   * Dragging the Moon's orbit in the left 3D viewport updates the right 2D canvas in real time, rendering the illuminated fraction seen from Earth (crescent, quarter, gibbous, full).
   * Students visually contrast the sunlit physical hemisphere with the apparent shape seen by an observer on Earth.
 
 ### 2. Newton's Cannonball Orbital Simulator
-<img src="space-atlas-gravity-orbits.png" alt="Newton Cannonball Gravity and Orbits Simulation">
+<img src="space-atlas-gravity-orbits.png" width="1280" height="820" alt="Newton Cannonball Gravity and Orbits Simulation">
 
 * **Real-Time 2D Canvas Physics**:
   * Addresses the question: "Why do planets not crash into the Sun?"
