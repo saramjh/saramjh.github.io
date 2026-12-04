@@ -522,6 +522,7 @@ def _page_urls_for_epson_support_js(revision):
     expected_shas = {
         "551277490fc542f2d6a9749ba5be1a7788b96f3a6ad4a9be051207918281a87a",
         "7aa880e45227a457f89c86204560904b014a2e2afaf39eb97035acc2f4a90090",
+        "270ad4add5ff75866345825f470cc93798659da022fe809ab52e43042971c2c4",
     }
     expected = {
         "_posts/epson-waste-ink-pad-reset-without-key/2026-09-15-epson-waste-ink-pad-reset-without-key.md":

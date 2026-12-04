@@ -11,6 +11,7 @@ function fixture(lang) {
     'https://epson.com/support/wa00369?utm_source=article',
     'https://epson.com/support/wa00369/',
     'https://www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871',
+    'https://www.epson.co.kr/faq/SPT_C11CG86512~EKL_FAQ_1236',
     'https://www.epson.co.kr/cs?lang=ko',
     'https://www.epson.co.kr/cs.evil',
     'https://www.epson.co.kr.evil.example/cs',
@@ -56,6 +57,7 @@ for (const lang of ['ko','en']) {
     ['event', 'epson_support_reference_select', {reference_id:'waste_ink_service', article_lang:lang}],
     ['event', 'epson_support_reference_select', {reference_id:'waste_ink_service', article_lang:lang}],
     ['event', 'epson_support_reference_select', {reference_id:'kr_l3106_maintenance', article_lang:lang}],
+    ['event', 'epson_support_reference_select', {reference_id:'kr_l3156_maintenance', article_lang:lang}],
     ['event', 'epson_support_reference_select', {reference_id:'kr_customer_support', article_lang:lang}]
   ]);
   assert.ok(h.calls.every(([, , payload]) => Object.keys(payload).sort().join(',') === 'article_lang,reference_id'),
@@ -63,11 +65,11 @@ for (const lang of ['ko','en']) {
   for (const [object,key] of [[h.window,'doNotTrack'],[h.navigator,'doNotTrack'],[h.navigator,'msDoNotTrack']]) {
     object[key]='1';
     h.links[0].click();
-    assert.equal(h.calls.length,5, key+' DNT must suppress events');
+    assert.equal(h.calls.length,6, key+' DNT must suppress events');
     object[key]='0';
   }
   h.window.gtag=undefined;
   h.links[0].click();
-  assert.equal(h.calls.length,5,'No GA4 client means no event');
+  assert.equal(h.calls.length,6,'No GA4 client means no event');
 }
 console.log('epson-official-support-click: PASS scoped link selection, private payload, DNT, no navigation blocking');

@@ -36,6 +36,10 @@ class EpsonCatalogueClaimTest(unittest.TestCase):
                  'permalink: /'+slug+'/','lang: '+lang,'alternate_lang: '+other,
                  'faq_schema: true','https://epson.com/support/epson-ink-pad-reset-utility-faqs']:
     self.assertIn(value,s)
-   self.assertIn('modified: 2026-12-03',s)
-   self.assertIn('last_modified_at: 2026-12-03',s)
+   modified = re.search(r'(?m)^modified: (\d{4}-\d{2}-\d{2})$', s)
+   last_modified = re.search(r'(?m)^last_modified_at: (\d{4}-\d{2}-\d{2})$', s)
+   self.assertIsNotNone(modified)
+   self.assertIsNotNone(last_modified)
+   self.assertEqual(modified.group(1), last_modified.group(1))
+   self.assertGreaterEqual(modified.group(1), '2026-12-03')
    self.assertIn('not 34 hardware-verified successful resets' if lang=='en' else '실제로 성공했다는 의미는 아닙니다',s)

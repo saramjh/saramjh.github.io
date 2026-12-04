@@ -1,8 +1,8 @@
 ---
 title: "Epson Waste Ink Counter Reset Without a Key: L3106 Case and Model Checks"
 date: 2026-09-15
-modified: 2026-12-03
-last_modified_at: 2026-12-03
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
 permalink: /en-epson-waste-ink-pad-reset-without-key/
 layout: default
@@ -46,7 +46,7 @@ faq:
 
 ## If your printer is an L3100, L3150 or L3156 {#if-your-printer-is-an-l3100-or-l3156}
 
-The steps below come from my L3106 work record. I have not verified that `reinkpy-fix` can reset an L3100, L3150 or L3156. Changing the model name in the sample code would be an untested counter write. Check [Epson's waste-ink-pad guidance](https://epson.com/support/epson-ink-pad-reset-utility-faqs) and the service instructions for your exact printer first. Resetting a counter cannot replace maintenance of the ink absorber.
+The steps below come from my L3106 work record. I have not verified that `reinkpy-fix` can reset an L3100, L3150 or L3156. Changing the model name in the sample code would be an untested counter write. Check [Epson's waste-ink-pad guidance](https://epson.com/support/epson-ink-pad-reset-utility-faqs) and the service instructions for your exact printer first. Resetting a counter cannot replace maintenance of the ink absorber. For the L3156, [Epson Korea's model-specific maintenance FAQ](https://www.epson.co.kr/faq/SPT_C11CG86512~EKL_FAQ_1236) says ink-pad replacement requires a service inspection rather than user replacement. It does not establish compatibility with counter-reset software.
 
 <nav class="epson-reader-routes" aria-label="Jump to model-specific Epson guidance">
   <p class="epson-reader-route-title">Start with your exact printer model</p>
