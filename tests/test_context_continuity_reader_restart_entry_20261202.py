@@ -16,8 +16,8 @@ class ContextContinuityRestartEntry(unittest.TestCase):
             with self.subTest(lang=lang):
                 text = path.read_text(encoding="utf8")
                 self.assertEqual(text.count("date: 2026-10-05"), 1)
-                self.assertEqual(text.count("modified: 2026-12-02"), 1)
-                self.assertEqual(text.count("last_modified_at: 2026-12-02"), 1)
+                self.assertEqual(text.count("modified: 2026-12-04"), 1)
+                self.assertEqual(text.count("last_modified_at: 2026-12-04"), 1)
                 self.assertEqual(len(re.findall(r"^modified:", text, re.M)), 1)
                 self.assertEqual(len(re.findall(r"^last_modified_at:", text, re.M)), 1)
                 self.assertEqual(text.count("git status --short"), 2)  # opening and existing template

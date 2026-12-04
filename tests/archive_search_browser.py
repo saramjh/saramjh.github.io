@@ -57,6 +57,23 @@ with sync_playwright() as p:
         assert browse.is_hidden(), ("full archive mixed with search", width)
         assert page.locator("#search-article-section").is_visible()
         assert page.locator("#search-results li").count() > 0
+        field.fill("cokacremote github")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
+        )
+        github_links = page.locator('#search-results a')
+        assert set(github_links.evaluate_all(
+            "elements => elements.map(el => el.getAttribute('href'))"
+        )) == {
+            '/ai-coding-context-continuity-cokacremote/',
+            '/en-ai-coding-context-continuity-cokacremote/',
+        }, ("published GitHub source guide is not discoverable", width)
+        assert set(github_links.evaluate_all(
+            "elements => elements.map(el => el.getAttribute('lang'))"
+        )) == {'ko', 'en'}, ("article language metadata lost", width)
+        assert page.locator('#evidence-search-results a').count() == 0, (
+            "original articles must not be misclassified as external evidence", width
+        )
         field.fill("zz-no-matches-999")
         page.wait_for_function(
             "() => document.querySelector('#search-result-status').textContent.includes('No matching')"
