@@ -375,6 +375,17 @@ body:not(.portfolio-body) .site-skip-link {
   }
 }
 
+// Dates belong to the existing related-reading component in both themes.
+// The inherited light background is white, so the original #888 missed
+// normal-text contrast. Use the site's light text token instead.
+.related-posts .related-post-date {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: $gray;
+}
+
 // Footer
 .footer {
   margin-top: 8em;
