@@ -1,8 +1,8 @@
 ---
 title: "RichChecker: measuring finished analyses after search discovery"
 date: 2026-12-02
-modified: 2026-12-02
-last_modified_at: 2026-12-02
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 permalink: /richchecker-organic-completion-en/
 layout: default
 lang: en
@@ -58,3 +58,11 @@ I built RichChecker as a browser-based comparison of six facial proportions agai
 For this period I can report **12 recorded result-completion events**, and explain exactly where they arise in the code. The original GA4 property is private, and I cannot rule out developer testing or automated traffic; **7 GA4 active users are not seven independently verified humans**. Repeat use, satisfaction and paid adoption were not measured.
 
 I published the [aggregate counts and report scope as JSON](/assets/data/dev-richchecker-organic-completion-20261125-29.json), with no visitor identifiers or uploaded photos. The [original instrumented code](https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js) is publicly readable.
+
+## December 5 follow-up: results after the first measurement window
+
+The original five-day report ended on November 29. I checked the same `richTester` GA4 property for **November 30–December 3, 2026**, filtering `analysis_complete` to `saramjh.github.io` and `/richChecker/`. It recorded **8 more completion events** and **5 GA4 active users on that event**. GA4 attributed **7 events to Organic Search** and **1 to Direct**.
+
+The events were recorded on November 30 (1), December 1 (5), and December 3 (2). This four-day window does not overlap the 12 events above, so the two windows contain **20 completion events in total**. That is an event count, not 20 distinct people or independently verified successful user sessions. The GA4 active-user counts for the two windows must not be added; a person could appear in both. Search-channel attribution cannot be matched one-to-one to Google Search Console clicks, and I have not separated developer tests or automated traffic from human use.
+
+The [new aggregate JSON](/assets/data/dev-richchecker-analysis-completion-20261130-1203.json) records the exact date range, property, hostname, page path and channel breakdown without visitor identifiers or uploaded photos.

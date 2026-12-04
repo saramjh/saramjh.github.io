@@ -1,0 +1,89 @@
+{
+  "schema": "DEV_RICHCHECKER_ORIGINAL_GA4_FOLLOWUP_COMPLETIONS_V1",
+  "observedAtUTC": "2026-12-04T17:29:44.195347+00:00",
+  "period": {
+    "start": "2026-11-30",
+    "end": "2026-12-03",
+    "timezone": "Asia/Seoul"
+  },
+  "firstPartyApp": {
+    "url": "https://saramjh.github.io/richChecker/",
+    "repo": "saramjh/richChecker",
+    "originalCodeRef": "https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js#L1084-L1101"
+  },
+  "ga4": {
+    "source": "existing connected owner Google Analytics Data API, read-only",
+    "account": "DevTestudinidae",
+    "property": "richTester",
+    "propertyResource": "properties/457170548",
+    "dimensionFilters": {
+      "eventName": "analysis_complete",
+      "hostName": "saramjh.github.io",
+      "pagePath": "/richChecker/"
+    },
+    "metrics": [
+      "eventCount",
+      "activeUsers"
+    ],
+    "total": {
+      "eventCount": 8,
+      "activeUsers": 5
+    },
+    "daily": [
+      {
+        "date": "2026-11-30",
+        "eventCount": 1,
+        "activeUsers": 1
+      },
+      {
+        "date": "2026-12-01",
+        "eventCount": 5,
+        "activeUsers": 3
+      },
+      {
+        "date": "2026-12-02",
+        "eventCount": 0,
+        "activeUsers": 0
+      },
+      {
+        "date": "2026-12-03",
+        "eventCount": 2,
+        "activeUsers": 1
+      }
+    ],
+    "sessionDefaultChannelGroup": [
+      {
+        "channel": "Organic Search",
+        "eventCount": 7,
+        "activeUsers": 4
+      },
+      {
+        "channel": "Direct",
+        "eventCount": 1,
+        "activeUsers": 1
+      }
+    ]
+  },
+  "priorPublishedWindow": {
+    "from": "2026-11-25",
+    "to": "2026-11-29",
+    "source": "/assets/data/dev-richchecker-organic-completion-20261125-29.json",
+    "analysisCompleteEvents": 12,
+    "activeUsersInPeriod": 7
+  },
+  "comparison": {
+    "nonOverlappingEventCountsSum": 20,
+    "combinedUniqueUserCount": null,
+    "newDataPeriodOnly": true
+  },
+  "limitations": {
+    "noUploadedPhotosOrVisitorIdentifiers": true,
+    "GA4ActiveUsersNotVerifiedHumans": true,
+    "developerTestOrBotTrafficNotExcluded": true,
+    "eventsNotUniquePeople": true,
+    "activeUsersAcrossPeriodsNotAdditive": true,
+    "organicSearchNotOneToOneGoogleSearchConsoleClicks": true,
+    "noValidatedRetentionOrRevenue": true
+  },
+  "providerWrites": 0
+}
