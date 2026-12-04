@@ -94,11 +94,20 @@ home: true
 </section>
 
 <h2 class="posts-item-note" aria-label="Recent Posts">Recent Posts</h2>
+{%- assign recent_visible_limit = 20 -%}
+{%- assign older_posts_start = recent_visible_limit | plus: 1 -%}
 {%- for post in site.posts limit: site.number_of_posts -%}
+{%- if forloop.index == older_posts_start -%}
+<details class="older-posts-disclosure">
+  <summary>Show older posts</summary>
+{%- endif -%}
 <article class="post-item">
   <span class="post-item-date">{{ post.date | date: "%b %d, %Y" }}</span>
   <h3 class="post-item-title">
     <a href="{{ post.url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</a>
   </h3>
 </article>
+{%- if forloop.last and forloop.index > recent_visible_limit -%}
+</details>
+{%- endif -%}
 {%- endfor -%}
