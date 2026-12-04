@@ -5,8 +5,8 @@ seo:
   title: "300 Google Search clicks to independent tools in 37 days"
   description: "First-party Search Console figures: 300 clicks and 3,601 impressions in 37 days, with page-level results for Scratch Lottery, Epson and RichChecker."
 date: 2026-11-23
-modified: 2026-12-02
-last_modified_at: 2026-12-02
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 tags: ["Google Search Console", "Independent Software", "Search Discovery", "Scratch Lottery", "Epson", "RichChecker", "Measuring Outcomes"]
 permalink: /independent-tools-google-search-results-en/
 layout: default
@@ -62,3 +62,20 @@ The [aggregate, non-identifying report snapshot](/assets/data/dev-c127-gsc-searc
 **The confirmed outcome is 300 Google search-result clicks to this property during the stated window.** The report does not establish 300 distinct people, product sign-ups, completed tasks or adoption. That distinction is part of how I evaluate software I have shipped.
 
 The [portfolio](/portfolio/) now separates this first-party measurement from its [external publications and resource listings](/portfolio/recognition/), which are independently sourced records rather than traffic reports.
+
+## Four later days of Google Search activity
+
+I checked a second, **non-overlapping period, November 30–December 3, 2026**, in the same original Search Console URL-prefix property, again using finalized Web search data. The **property-wide report recorded 25 Google Search clicks and 293 impressions**. The earlier 300-click report ended on November 20, so these are separate snapshots with November 21–29 not included. I have not treated them as one continuous reporting period.
+
+In a separate **page-level report**, the following first-party URLs received clicks during those four days:
+
+| Original destination | Search clicks | Search impressions |
+| :--- | ---: | ---: |
+| [Scratch Lottery simulator](/scratchLottery/) | 18 | 185 |
+| [Epson waste-ink-pad guide](/epson-waste-ink-pad-reset-without-key/) | 5 | 48 |
+| [RichChecker KR](/richChecker/) | 1 | 9 |
+| [Scratch Lottery mathematics](https://saramjh.github.io/scratchLottery/math/) | 1 | 4 |
+
+The displayed page clicks also total 25, but **page and property aggregations are not interchangeable**. The 293 property-wide impressions are not the sum of these four page rows. A search-result click says nothing by itself about whether a simulator ran or a printer problem was resolved. The RichChecker result-completion report linked above measures a different event through GA4, not a matched conversion from these Search Console clicks.
+
+I kept the [four-day query scope and aggregate figures in a separate JSON file](/assets/data/dev-gsc-four-day-nonoverlap-20261130-1203.json), without searcher identifiers or photo data.

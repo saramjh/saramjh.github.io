@@ -1,5 +1,7 @@
 from pathlib import Path
 import unittest
+import re
+from datetime import date
 
 ROOT=Path(__file__).resolve().parents[1]
 GUIDES={
@@ -21,8 +23,15 @@ class RichcheckerRelatedReaderBridgeTest(unittest.TestCase):
     lang=name.split('_')[-1]
     target=f'/richchecker-organic-completion-{lang}/'
     self.assertEqual(s.count(target),1)
-    self.assertIn('modified: 2026-12-02',s)
-    self.assertIn('last_modified_at: 2026-12-02',s)
+    if name.startswith('product'):
+     self.assertIn('modified: 2026-12-02',s)
+     self.assertIn('last_modified_at: 2026-12-02',s)
+    else:
+     modified=re.search(r'^modified: (\d{4}-\d{2}-\d{2})$',s,re.M)
+     lastmod=re.search(r'^last_modified_at: (\d{4}-\d{2}-\d{2})$',s,re.M)
+     self.assertTrue(modified and lastmod)
+     self.assertGreaterEqual(date.fromisoformat(modified.group(1)),date(2026,12,2))
+     self.assertEqual(modified.group(1),lastmod.group(1))
     self.assertIn('12',s)
     self.assertNotIn('\\ufffd',s)
     self.assertTrue(TARGETS[lang].is_file())
