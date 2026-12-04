@@ -6,6 +6,8 @@ seo:
   description: "A first-party look at 110 search-origin sessions and 73 Google clicks for bilingual Epson repair guides, with separate dates and measurement definitions."
 
 date: 2026-11-14
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["GA4", "Google Search Console", "Search Discovery", "Epson", "Technical Writing", "Data Analysis"]
 permalink: /gh-pages-analytics-notes-6-search-traffic-en/
 layout: default
@@ -63,3 +65,22 @@ This is an encouraging result for a technical document built around a real repai
 I still need a better way to learn whether a reader identified an appropriate service option for their machine. Search sessions alone cannot answer that. For now, the measured outcome is **discovery of the guide**.
 
 This follows [Analytics Notes (5)](/gh-pages-analytics-notes-5-followup-en/), where I explained why tools sharing one hostname must be separated by page path. The [aggregate source snapshot](/assets/data/dev-c622-epson-organic-search-20261114.json) records this case's report dimensions, dates and channel counts.
+
+
+## December 4 follow-up: a different acquisition mix for the Korean guide
+
+The November 14 analysis measured **organic sessions that began on either language edition**, using `landingPage`. This follow-up queries the **Korean guide's exact `pagePath`**, `/epson-waste-ink-pad-reset-without-key/`, in the same GA4 blog property. **November 10–20 and November 21–December 1, 2026** are two separate eleven-day periods. The results must not be added to, or directly compared with, the earlier 110-session landing-page report.
+
+| GA4 source / medium | Nov 10–20 | Nov 21–Dec 1 |
+| :--- | ---: | ---: |
+| `naver / organic` | 25 | 92 |
+| `m.search.naver.com / referral` | 19 | 51 |
+| `google / organic` | 25 | 20 |
+| `bing / organic` | 2 | 7 |
+| Other (Gemini first, direct second) | 1 | 1 |
+| **Total sessions** | **72** | **171** |
+| Page-view events (`screenPageViews`) | 80 | 181 |
+
+Recorded sessions on that page rose **from 72 to 171, an increase of 99**. Naver traffic classified as organic search grew from 25 to 92 sessions. GA4 separately classified `m.search.naver.com / referral` as a *referral*, so I have not counted it as organic. Google organic sessions fell from 25 to 20 over the same periods.
+
+These measurements cannot establish unique human readers, ranking improvements or successful printer repairs; automated traffic is not fully ruled out. The [original L3106 guide](/en-epson-waste-ink-pad-reset-without-key/) still describes only its documented model-specific maintenance experience. The [aggregate JSON](/assets/data/dev-c130-epson-ga4-pagepath-20261204.json) records the exact date windows, page filter and source labels.

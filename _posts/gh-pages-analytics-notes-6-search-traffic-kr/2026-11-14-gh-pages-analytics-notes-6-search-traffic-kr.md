@@ -6,6 +6,8 @@ seo:
   description: "한국어·영어 프린터 정비 안내 글의 자연 검색 유입을 GA4·Search Console로 검증하고 세션과 검색 클릭의 차이를 정리했습니다."
 
 date: 2026-11-14
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["GA4", "Google Search Console", "검색 유입", "엡손 잉크패드", "기술 문서", "데이터 분석"]
 permalink: /gh-pages-analytics-notes-6-search-traffic-kr/
 layout: default
@@ -63,3 +65,22 @@ Search Console은 Google 검색 결과에서 발생한 [클릭·노출](https://
 아직 확인하지 못한 것은 독자가 **자기 프린터에 맞는 안전한 정비 방법을 판단했는지**다. 지금 가진 방문·검색 지표만으로는 알 수 없다. 이번 결과는 안내 글의 **검색 발견과 방문**으로 범위를 한정한다.
 
 이 글은 [애널리틱스 고민 노트 5편](/gh-pages-analytics-notes-5-followup-kr/)에서 다뤘던 공유 호스트 측정 문제의 후속 사례다. 사용한 원본 기간·경로·검색엔진별 집계는 [집계 요약 JSON](/assets/data/dev-c622-epson-organic-search-20261114.json)에 남겼다.
+
+
+## 12월 4일 추가 확인: 한국어 안내 글의 검색 경로 변화
+
+11월 14일 분석은 한국어·영어판 **두 글에 처음 도착한 자연 검색 세션**을 `landingPage` 기준으로 확인한 결과였다. 이번에는 같은 GA4 블로그 속성에서 **한국어 안내 글 한 경로**(`/epson-waste-ink-pad-reset-without-key/`)의 `pagePath`를 정확히 선택했다. **2026년 11월 10~20일과 11월 21일~12월 1일**, 각각 11일의 세션과 페이지 조회 이벤트를 비교했다. 앞의 110세션과 이번 수치를 서로 합산하거나 직접 비교하지 않는다.
+
+| GA4 유입 분류 | 11월 10~20일 | 11월 21일~12월 1일 |
+| :--- | ---: | ---: |
+| `naver / organic` | 25 | 92 |
+| `m.search.naver.com / referral` | 19 | 51 |
+| `google / organic` | 25 | 20 |
+| `bing / organic` | 2 | 7 |
+| 기타(첫 기간 Gemini, 다음 기간 직접 유입) | 1 | 1 |
+| **세션 합계** | **72** | **171** |
+| 페이지 조회 이벤트(`screenPageViews`) | 80 | 181 |
+
+같은 경로의 GA4 세션은 **72건에서 171건으로 99건 증가**했다. Naver 자연 검색 분류는 25건에서 92건으로 늘었다. 다만 `m.search.naver.com / referral`은 GA4에서 *추천 유입*으로 기록됐으므로, 이 수치를 자연 검색 세션에 합산하지 않았다. Google 자연 검색은 25건에서 20건으로 줄었다.
+
+이 지표만으로 실제 고유 독자 수, 검색 순위의 변화, 프린터 정비 성공 여부는 확인할 수 없다. 자동화 유입도 완전히 제거되지 않았다. 원본 안내의 **L3106 실작업 범위와 기종별 안전상 주의**는 그대로다. 기간·페이지 경로·유입 분류를 담은 [집계 JSON](/assets/data/dev-c130-epson-ga4-pagepath-20261204.json)을 확인할 수 있다.

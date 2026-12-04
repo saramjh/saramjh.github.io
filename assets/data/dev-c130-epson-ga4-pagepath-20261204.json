@@ -1,0 +1,60 @@
+{
+  "schema": "DEV_C130_EPSON_GA4_PAGEPATH_FOLLOWUP_V1",
+  "capturedOn": "2026-12-04",
+  "site": "https://saramjh.github.io/",
+  "ga4": {
+    "source": "Original connected Google Analytics Data API, owner-authorized first-party Dev blog property, read-only",
+    "propertyName": "blog",
+    "timeZone": "Asia/Seoul",
+    "pagePathExact": "/epson-waste-ink-pad-reset-without-key/",
+    "grouping": "sessionSourceMedium",
+    "metrics": [
+      "sessions",
+      "screenPageViews"
+    ],
+    "dateRange": "two separate completed eleven-day windows",
+    "previousPeriod": {
+      "window": [
+        "2026-11-10",
+        "2026-11-20"
+      ],
+      "daysInclusive": 11,
+      "sessions": 72,
+      "screenPageViews": 80,
+      "sessionSourceMedium": {
+        "google / organic": 25,
+        "naver / organic": 25,
+        "m.search.naver.com / referral": 19,
+        "bing / organic": 2,
+        "gemini.google.com / ai-assistant": 1
+      }
+    },
+    "laterPeriod": {
+      "window": [
+        "2026-11-21",
+        "2026-12-01"
+      ],
+      "daysInclusive": 11,
+      "sessions": 171,
+      "screenPageViews": 181,
+      "sessionSourceMedium": {
+        "naver / organic": 92,
+        "m.search.naver.com / referral": 51,
+        "google / organic": 20,
+        "bing / organic": 7,
+        "(direct) / (none)": 1
+      }
+    }
+  },
+  "change": {
+    "sessionsAbsolute": 99,
+    "sessionsPercent": 137.5,
+    "screenPageViewsAbsolute": 101
+  },
+  "limits": [
+    "The previous published November 14 report counted two bilingual landingPage destinations and organic sources in October 15-November 13; these new period pagePath figures are NOT comparable or additive.",
+    "m.search.naver.com / referral is a GA4 referral label, not an organic traffic label.",
+    "GA4 sessions do not prove unique humans, safe successful printer repair or causal search ranking change; automated traffic may be present."
+  ],
+  "privacy": "Aggregated first-party source metrics only; no property/account IDs, user identifiers or event-level personal data."
+}
