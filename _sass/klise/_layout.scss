@@ -357,6 +357,24 @@ body:not(.portfolio-body) .site-skip-link {
   }
 }
 
+// Home: keep the complete bilingual post list accessible after the newest entries.
+.older-posts-disclosure {
+  margin-top: 0.6rem;
+
+  > summary {
+    cursor: pointer;
+    padding: 0.6rem 0;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+  }
+}
+
 // Footer
 .footer {
   margin-top: 8em;
