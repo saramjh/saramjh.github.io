@@ -1,0 +1,178 @@
+{
+  "schema": "DEV_C143_FIRST_PARTY_GA4_HOSTNAME_14DAY_V1",
+  "reportDate": "2026-12-04",
+  "source": "Original owner Google Analytics Data API; existing read-only account, property named blog",
+  "timeZone": "Asia/Seoul",
+  "hostName": "saramjh.github.io",
+  "periods": [
+    {
+      "id": "baseline",
+      "startDate": "2026-11-05",
+      "endDate": "2026-11-18",
+      "days": 14,
+      "sessions": 500,
+      "screenPageViews": 510,
+      "engagedSessions": 80,
+      "hostNames": [
+        {
+          "name": "saramjh.github.io",
+          "sessions": 500,
+          "screenPageViews": 510,
+          "engagedSessions": 80
+        }
+      ],
+      "sessionSourceMedium": [
+        {
+          "sourceMedium": "(direct) / (none)",
+          "sessions": 380
+        },
+        {
+          "sourceMedium": "google / organic",
+          "sessions": 44
+        },
+        {
+          "sourceMedium": "naver / organic",
+          "sessions": 17
+        },
+        {
+          "sourceMedium": "bing / organic",
+          "sessions": 16
+        },
+        {
+          "sourceMedium": "m.search.naver.com / referral",
+          "sessions": 15
+        },
+        {
+          "sourceMedium": "facebook.com / referral",
+          "sessions": 10
+        },
+        {
+          "sourceMedium": "m.facebook.com / referral",
+          "sessions": 8
+        },
+        {
+          "sourceMedium": "chatgpt.com / ai-assistant",
+          "sessions": 3
+        },
+        {
+          "sourceMedium": "aocr.org / referral",
+          "sessions": 2
+        },
+        {
+          "sourceMedium": "(not set)",
+          "sessions": 1
+        },
+        {
+          "sourceMedium": "gemini.google.com / ai-assistant",
+          "sessions": 1
+        },
+        {
+          "sourceMedium": "github.com / referral",
+          "sessions": 1
+        },
+        {
+          "sourceMedium": "perplexity.ai / ai-assistant",
+          "sessions": 1
+        },
+        {
+          "sourceMedium": "threads / social",
+          "sessions": 1
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "startDate": "2026-11-19",
+      "endDate": "2026-12-02",
+      "days": 14,
+      "sessions": 666,
+      "screenPageViews": 684,
+      "engagedSessions": 215,
+      "hostNames": [
+        {
+          "name": "saramjh.github.io",
+          "sessions": 666,
+          "screenPageViews": 684,
+          "engagedSessions": 215
+        }
+      ],
+      "sessionSourceMedium": [
+        {
+          "sourceMedium": "(direct) / (none)",
+          "sessions": 419
+        },
+        {
+          "sourceMedium": "naver / organic",
+          "sessions": 121
+        },
+        {
+          "sourceMedium": "m.search.naver.com / referral",
+          "sessions": 66
+        },
+        {
+          "sourceMedium": "bing / organic",
+          "sessions": 27
+        },
+        {
+          "sourceMedium": "google / organic",
+          "sessions": 24
+        },
+        {
+          "sourceMedium": "chatgpt.com / ai-assistant",
+          "sessions": 3
+        },
+        {
+          "sourceMedium": "threads / social",
+          "sessions": 3
+        },
+        {
+          "sourceMedium": "duckduckgo / organic",
+          "sessions": 1
+        },
+        {
+          "sourceMedium": "l.meta.ai / referral",
+          "sessions": 1
+        },
+        {
+          "sourceMedium": "yahoo / organic",
+          "sessions": 1
+        }
+      ]
+    }
+  ],
+  "latestEpsonKoreanPage": {
+    "path": "/epson-waste-ink-pad-reset-without-key/",
+    "sessions": 218,
+    "screenPageViews": 232
+  },
+  "comparisons": {
+    "sessionsIncrease": 166,
+    "sessionsIncreasePct": 33.2,
+    "naverOrganic": [
+      17,
+      121
+    ],
+    "googleOrganic": [
+      44,
+      24
+    ],
+    "mobileNaverReferral": [
+      15,
+      66
+    ],
+    "directNone": [
+      380,
+      419
+    ],
+    "laterDirectPercent": 62.9
+  },
+  "limitations": [
+    "hostName includes the blog and separately developed GitHub Pages paths sharing the hostname",
+    "GA4 sessions are not independently verified human readers and automation was not excluded",
+    "Direct/none does not prove manually typed addresses",
+    "m.search.naver.com / referral is separate from naver / organic",
+    "Page-level sessions are not additive to hostname-level sessions",
+    "No causal SEO uplift, confirmed repair, product adoption or human growth",
+    "This public JSON is a transcription of owner GA4 aggregate tool responses, not original raw API bytes"
+  ]
+}
