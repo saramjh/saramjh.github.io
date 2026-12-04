@@ -338,3 +338,8 @@ body[data-theme="dark"] {
     }
   }
 }
+
+// Related-reading metadata needs the original dark palette, not light gray.
+body[data-theme="dark"] .related-posts .related-post-date {
+  color: $dark-gray;
+}
