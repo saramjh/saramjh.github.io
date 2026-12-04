@@ -236,12 +236,13 @@
     text-decoration: none;
     box-sizing: border-box;
 
-    &:nth-child(odd) {
+    &.post-nav-prev {
       padding-left: 0;
       padding-right: 20px;
     }
 
-    &:nth-child(even) {
+    &.post-nav-next {
+      margin-left: auto;
       text-align: right;
       padding-right: 0;
       padding-left: 20px;
@@ -257,10 +258,11 @@
       width: 100%;
     }
 
-    .post-nav-item:nth-child(even) {
+    .post-nav-item.post-nav-next {
       border-left: 0;
       padding-left: 0;
-      border-top: 1px solid $light;
+
+      &:not(:first-child) { border-top: 1px solid $light; }
     }
   }
 }

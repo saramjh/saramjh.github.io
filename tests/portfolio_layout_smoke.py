@@ -81,6 +81,41 @@ with sync_playwright() as p:
             assert page.evaluate("window.location.hash") == '#main-content'
             page.close()
             print('PASS original blog keyboard bypass', viewport, route)
+    # C115: the existing post-nav component must be genuinely reachable on
+    # standard first-party posts without changing locale or widening mobile.
+    for viewport in (390, 1440):
+        for route, language in (('/calendar-sharing-via-URL/', 'ko'),
+                                ('/koreaves-bird-evidence-atlas-en/', 'en')):
+            page = browser.new_page(viewport={'width': viewport, 'height': 900})
+            page.route('https://www.googletagmanager.com/**', lambda route: route.abort())
+            page.route('https://www.clarity.ms/**', lambda route: route.abort())
+            response = page.goto(BASE + route, wait_until='domcontentloaded', timeout=20000)
+            assert response.status == 200, (viewport, route, 'source post missing')
+            assert page.locator('html').get_attribute('lang') == language
+            nav = page.locator('nav.post-nav')
+            assert nav.count() == 1, (viewport, route, 'original post navigation not wired')
+            assert nav.get_attribute('aria-label') == ('이전 글과 다음 글' if language == 'ko'
+                                                        else 'Previous and next articles')
+            anchors = nav.locator('a.post-nav-item')
+            assert 1 <= anchors.count() <= 2
+            for link in anchors.all():
+                href = link.get_attribute('href')
+                assert href.startswith('/') and href.endswith('/') and href != route
+                assert link.get_attribute('lang') == language
+                link.scroll_into_view_if_needed()
+                bounds = link.bounding_box()
+                assert bounds and bounds['height'] >= 30 and bounds['width'] >= 120
+                assert bounds['x'] >= -2 and bounds['x'] + bounds['width'] <= viewport + 2
+            assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
+            if viewport == 390:
+                first = anchors.first
+                target = first.get_attribute('href')
+                first.click()
+                page.wait_for_url('**' + target)
+                assert page.locator('html').get_attribute('lang') == language
+                assert page.locator('nav.post-nav a.post-nav-item').count() >= 1
+            page.close()
+            print('PASS first-party same-language chronological post navigation',viewport,route)
     # Both original-source archive languages must be reachable from the actual
     # homepage. This uses local pages only; analytics/network calls are blocked.
     for viewport in (390, 768, 1440):
