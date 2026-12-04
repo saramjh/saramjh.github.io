@@ -23,6 +23,29 @@
   if (!input || !status || !evidenceSection || !articleSection ||
       !evidenceList || !articleList || !moreArticles || !archiveBrowse) return;
 
+  // The original archive URL and index serve both article languages.
+  // Translate search controls, not source-authored article/evidence records.
+  // Browser language is read-only: no storage, query guessing or redirect.
+  const koreanUI = typeof navigator !== 'undefined' &&
+    /^ko(?:-|$)/i.test(navigator.language || '');
+  if (koreanUI) {
+    input.placeholder = '글과 외부 기록 검색';
+    input.setAttribute('aria-label', input.placeholder);
+    input.setAttribute('lang', 'ko');
+    status.setAttribute('lang', 'ko');
+    moreArticles.setAttribute('lang', 'ko');
+    const evidenceHeading = document.getElementById('search-evidence-heading');
+    const articleHeading = document.getElementById('search-article-heading');
+    if (evidenceHeading) {
+      evidenceHeading.textContent = '확인된 외부 기록';
+      evidenceHeading.setAttribute('lang', 'ko');
+    }
+    if (articleHeading) {
+      articleHeading.textContent = '글';
+      articleHeading.setAttribute('lang', 'ko');
+    }
+  }
+
   const EVIDENCE_PREFIX = '/portfolio/recognition/#evidence-';
   let records = null;
   let failed = false;
@@ -131,11 +154,14 @@
       return;
     }
     if (failed) {
-      status.textContent = 'Search is currently unavailable. Browse the dated articles below.';
+      status.textContent = koreanUI
+        ? '검색을 사용할 수 없습니다. 아래 날짜별 글 목록을 확인해 주세요.'
+        : 'Search is currently unavailable. Browse the dated articles below.';
       return;
     }
     if (!records) {
-      status.textContent = 'Loading search results…';
+      status.textContent = koreanUI
+        ? '검색 결과를 불러오는 중…' : 'Loading search results…';
       return;
     }
     const matched = records.filter(function (item) {
@@ -152,16 +178,23 @@
     const shownArticles = Math.min(articleMatches.length, visibleArticles);
     renderList(articleList, articleMatches.slice(0, shownArticles));
     moreArticles.hidden = shownArticles === articleMatches.length;
-    moreArticles.textContent = 'Show ' + Math.min(MAX_ARTICLES, articleMatches.length - shownArticles) + ' more articles';
+    moreArticles.textContent = koreanUI
+      ? '글 ' + Math.min(MAX_ARTICLES, articleMatches.length - shownArticles) + '개 더 보기'
+      : 'Show ' + Math.min(MAX_ARTICLES, articleMatches.length - shownArticles) + ' more articles';
     evidenceSection.hidden = evidenceMatches.length === 0;
     articleSection.hidden = articleMatches.length === 0;
     if (matched.length === 0) {
-      status.textContent = 'No matching articles or verified external records.';
+      status.textContent = koreanUI
+        ? '일치하는 글이나 외부 기록이 없습니다.'
+        : 'No matching articles or verified external records.';
       return;
     }
-    status.textContent = 'Verified external records: ' + evidenceMatches.length +
-      '. Articles: ' + shownArticles +
-      ' of ' + articleMatches.length + '.';
+    status.textContent = koreanUI
+      ? '확인된 외부 기록: ' + evidenceMatches.length +
+        '건. 글: 전체 ' + articleMatches.length + '건 중 ' + shownArticles + '건 표시.'
+      : 'Verified external records: ' + evidenceMatches.length +
+        '. Articles: ' + shownArticles +
+        ' of ' + articleMatches.length + '.';
   }
 
   input.addEventListener('input', function () {

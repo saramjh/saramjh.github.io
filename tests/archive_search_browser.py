@@ -181,5 +181,72 @@ with sync_playwright() as p:
             "dated archive missing without JS", width
         )
         no_js.close()
+    # Existing single archive route: Korean browser readers should understand the
+    # search field, outcome count and failure feedback, without translating titles.
+    for locale in ("en-US", "ko-KR"):
+        for width in (390, 1440):
+            localized = browser.new_context(
+                viewport={"width": width, "height": 844}, locale=locale
+            )
+            reader = localized.new_page()
+            response = reader.goto(BASE + "/archive/", wait_until="domcontentloaded")
+            assert response.status == 200
+            field = reader.locator("#search-input")
+            korean = locale.startswith("ko")
+            expected_label = (
+                "글과 외부 기록 검색" if korean
+                else "Search articles and verified external records"
+            )
+            assert field.get_attribute("aria-label") == expected_label, (
+                "reader locale not applied to existing search accessibility", locale, width
+            )
+            assert field.get_attribute("placeholder") == expected_label
+            assert field.get_attribute("lang") == ("ko" if korean else None)
+            assert reader.locator("#search-evidence-heading").inner_text().strip() == (
+                "확인된 외부 기록" if korean else "Verified external records"
+            )
+            assert reader.locator("#search-article-heading").inner_text().strip() == (
+                "글" if korean else "Articles"
+            )
+            field.fill("시급이요")
+            reader.locator("#search-results a").first.wait_for(state="visible")
+            assert reader.locator("#search-results a").first.get_attribute("href") == (
+                "/pay-calculator-for-part-time-job/"
+            ), "original source result must not change when localizing UI"
+            status = reader.locator("#search-result-status")
+            assert status.inner_text() == (
+                "확인된 외부 기록: 0건. 글: 전체 1건 중 1건 표시."
+                if korean else "Verified external records: 0. Articles: 1 of 1."
+            )
+            assert status.get_attribute("lang") == ("ko" if korean else None)
+            field.fill("AI")
+            more = reader.locator("#search-more-articles")
+            more.wait_for(state="visible")
+            assert more.inner_text() == (
+                "글 10개 더 보기" if korean else "Show 10 more articles"
+            )
+            field.fill("c129-very-unlikely-original-archive-result")
+            assert status.inner_text() == (
+                "일치하는 글이나 외부 기록이 없습니다."
+                if korean else "No matching articles or verified external records."
+            )
+            assert reader.evaluate(
+                "() => document.documentElement.scrollWidth <= innerWidth"
+            ), ("localized search caused horizontal scrolling", locale, width)
+            if korean:
+                unavailable = localized.new_page()
+                unavailable.route("**/assets/search.json", lambda route: route.abort())
+                unavailable.goto(BASE + "/archive/", wait_until="domcontentloaded")
+                unavailable.locator("#search-input").fill("시급이요")
+                unavailable.wait_for_function(
+                    "() => document.querySelector('#search-result-status').textContent.includes('검색을 사용할 수 없습니다.')"
+                )
+                assert unavailable.locator("#archive-browse-section").is_visible(), (
+                    "Korean error response must retain original dated browse fallback",
+                    width,
+                )
+                unavailable.close()
+            localized.close()
+
     browser.close()
-print("PASS archive search filtered state, no-results, clear, reload, index failure, no-JS fallback")
+print("PASS archive search filtered state, no-results, clear, reload, index failure, no-JS fallback and native Korean/English reader locale")
