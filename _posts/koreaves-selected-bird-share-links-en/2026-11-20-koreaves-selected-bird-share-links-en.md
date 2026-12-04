@@ -19,7 +19,7 @@ seo:
 
 > 한국어: [KoreAves에서 선택한 새를 지도와 비교 화면까지 이어 보는 방법](/koreaves-selected-bird-share-links-ko/)
 
-A bird selected in KoreAves can follow the reader from its Species page into the map and evidence views. The Share action builds a URL that another reader can open with the same species and relevant view settings. I implemented this in the [October 12, 2026 source change](https://github.com/saramjh/koreaves/commit/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d).
+A bird selected in KoreAves can follow the reader from its Species page into the map and evidence views. The Share action builds a URL that another reader can open with the same species and relevant view settings. I implemented this in the October 12, 2026 source revision `3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d`, which is not publicly accessible.
 
 ![Developer diagram of KoreAves resolving an explicit species URL before tab or last-visit memory, then carrying that subject into GIS, Sources, and Compare links](og.png)
 
@@ -54,8 +54,8 @@ The touch target is at least 44px high and feedback uses `role="status"`. The so
 
 ## What the evidence covers
 
-On November 20, 2026, the production Species route, GIS, Compare, Evidence Explorer, `shareAction.mjs` and `subjectState.mjs` all returned HTTP 200. The deployed share module contains `shareUrlForState()`, while the deployed subject module includes `rememberSubjectTaxon()`. This verifies that the pages and implementation are served publicly.
+On November 20, 2026, I recorded HTTP 200 responses for the production Species route, GIS, Compare, Evidence Explorer, `shareAction.mjs` and `subjectState.mjs`. The code served at that time included `shareUrlForState()` and `rememberSubjectTaxon()`. This was a deployment check on that date. On December 4, the public Species, Compare and Evidence Explorer pages still returned HTTP 200, but the former direct URLs for the two modules returned HTTP 404.
 
-I did not send a test link to another person or replay the receiving browser's interaction in this review. Share counts, research adoption and assistive-technology user outcomes remain unmeasured. The precise link and restoration behavior is supported by the [source-level share tests](https://github.com/saramjh/koreaves/blob/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d/tests/test_share_action.mjs) and [subject-state tests](https://github.com/saramjh/koreaves/blob/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d/tests/test_subject_state.mjs).
+I did not send a test link to another person or replay the receiving browser's interaction in this review. Share counts, research adoption and assistive-technology user outcomes remain unmeasured. The original source-level `test_share_action.mjs` and `test_subject_state.mjs` cover the link and restoration logic, but their private repository files cannot be read through public GitHub links.
 
-[Open KoreAves Compare](https://koreaves.com/compare/) · [Source commit](https://github.com/saramjh/koreaves/commit/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d) · [KoreAves project](/portfolio/koreaves/) · [Region-search usability repair](/koreaves-region-search-mobile-hotfix-en/)
+[Open KoreAves Compare](https://koreaves.com/compare/) · [KoreAves project](/portfolio/koreaves/) · [Region-search usability repair](/koreaves-region-search-mobile-hotfix-en/)

@@ -61,7 +61,7 @@ I used the previous Cloudflare Pages deployment's 3,894-file manifest as the bas
 
 The preview deployment passed 12 of 12 checks across four viewport widths, covering search, empty results and reset on the regions index, Jeju page and species browser. On the live production site, I checked those three pages at 320, 390, 768, 1024 and 1440 pixels, then checked all 17 region detail pages at 390 pixels. That made 32 checks. Computed display states and result counts matched, and no horizontal overflow appeared.
 
-The [live regions catalogue](https://koreaves.com/regions/) and the new stylesheet respond from the public production site. The exact work is documented in the [source commit](https://github.com/saramjh/koreaves/commit/35052ecbbf4dfdc4b4a65867a06e1a00a436508e), its [deployment and QA report](https://github.com/saramjh/koreaves/blob/35052ecbbf4dfdc4b4a65867a06e1a00a436508e/reports/ux/REGIONS_SEARCH_MOBILE_HOTFIX_2026-11-16.md), and the [CSS diff](https://github.com/saramjh/koreaves/blob/35052ecbbf4dfdc4b4a65867a06e1a00a436508e/ui/ssg/species-static.css).
+On December 4, 2026, the [regions catalogue](https://koreaves.com/regions/) returned HTTP 200. The November 16 change is identified by source revision `35052ecbbf4dfdc4b4a65867a06e1a00a436508e`. Its commit, QA report and CSS diff are in a non-public repository, so they cannot be opened from this page. The former content-hashed stylesheet URL returned HTTP 404 at that check.
 
 ## What this release demonstrates
 
