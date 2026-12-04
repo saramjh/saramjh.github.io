@@ -458,7 +458,21 @@ body:not(.portfolio-body) .site-skip-link {
 #search-results,
 #evidence-search-results {
   text-align: left;
-  li { text-align: left; }
+  li {
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  .archive-result-description {
+    margin: 4px 0 0;
+    font-size: $small-font-size;
+    line-height: 1.45;
+    opacity: 0.82;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
 }
 
 #search-more-articles {
