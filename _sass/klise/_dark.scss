@@ -234,7 +234,7 @@ body[data-theme="dark"] {
     }
 
     @include media-query($on-mobile) {
-      .post-nav-item:nth-child(even) {
+      .post-nav-item.post-nav-next:not(:first-child) {
         border-color: $dark-light;
       }
     }

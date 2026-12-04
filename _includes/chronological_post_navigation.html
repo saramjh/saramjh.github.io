@@ -1,0 +1,27 @@
+{%- comment -%}
+Use Jekyll's original newest-first site.posts order. The first matching
+language post before this one is newer; the first after it is older.
+Never change original article URLs, dates or language to build a link.
+{%- endcomment -%}
+{%- assign nav_locale = page.lang | default: site.lang | default: 'en' | split: '-' | first -%}
+{%- assign nav_latest_matching = nil -%}
+{%- assign nav_newer_post = nil -%}
+{%- assign nav_older_post = nil -%}
+{%- assign nav_found_current = false -%}
+{%- for nav_candidate in site.posts -%}
+  {%- assign nav_candidate_locale = nav_candidate.lang | default: site.lang | default: 'en' | split: '-' | first -%}
+  {%- if nav_candidate_locale == nav_locale and nav_candidate.redirect_to == nil and nav_candidate.sitemap != false -%}
+    {%- if nav_candidate.url == page.url -%}
+      {%- assign nav_newer_post = nav_latest_matching -%}
+      {%- assign nav_found_current = true -%}
+    {%- elsif nav_found_current -%}
+      {%- assign nav_older_post = nav_candidate -%}
+      {%- break -%}
+    {%- else -%}
+      {%- assign nav_latest_matching = nav_candidate -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if nav_newer_post or nav_older_post -%}
+  {% include navigation.html previous=nav_older_post next=nav_newer_post locale=nav_locale %}
+{%- endif -%}

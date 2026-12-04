@@ -1,16 +1,15 @@
-<nav class="post-nav">
-  {% if page.previous %}
-  <a
-    class="post-nav-item post-nav-prev"
-    href="{{ page.previous | relative_url }}"
-  >
-    <div class="nav-arrow">Previous</div>
-    <span class="post-title">{{ page.previous.title }}</span>
+{%- assign nav_display_locale = include.locale | default: page.lang | default: site.lang | default: 'en' | split: '-' | first -%}
+<nav class="post-nav" aria-label="{% if nav_display_locale == 'ko' %}이전 글과 다음 글{% else %}Previous and next articles{% endif %}">
+  {% if include.previous %}
+  <a class="post-nav-item post-nav-prev" href="{{ include.previous.url | relative_url }}" lang="{{ nav_display_locale }}">
+    <div class="nav-arrow">{% if nav_display_locale == 'ko' %}이전 글{% else %}Previous{% endif %}</div>
+    <span class="post-title">{{ include.previous.title | escape }}</span>
   </a>
-  {% endif %} {% if page.next %}
-  <a class="post-nav-item post-nav-next" href="{{ page.next | relative_url }}">
-    <div class="nav-arrow">Next</div>
-    <span class="post-title">{{ page.next.title }}</span>
+  {% endif %}
+  {% if include.next %}
+  <a class="post-nav-item post-nav-next" href="{{ include.next.url | relative_url }}" lang="{{ nav_display_locale }}">
+    <div class="nav-arrow">{% if nav_display_locale == 'ko' %}다음 글{% else %}Next{% endif %}</div>
+    <span class="post-title">{{ include.next.title | escape }}</span>
   </a>
   {% endif %}
 </nav>
