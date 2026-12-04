@@ -106,6 +106,32 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
             page.close()
             print('PASS first-party named native primary navigation',viewport,route)
+    # C117: checked historical task entries in the original Sigub article
+    # must have names bound to the actual source titles. Do not alter the
+    # static completion state or the existing task list rendering.
+    checklist_source = (ROOT / '_posts/pay-calculator-for-part-time-job'
+                        / '2025-07-08-pay-calculator-for-part-time-job.md').read_text(encoding='utf-8')
+    source_titles = re.findall(
+        r'(?m)^\s+- \[x\] \{: aria-label="완료: ([^\"]+)" \}\*\*',
+        checklist_source)
+    assert len(source_titles) == 14 and len(set(source_titles)) == 14
+    for viewport in (390, 1440):
+        page = browser.new_page(viewport={'width': viewport, 'height': 900})
+        page.route('https://www.googletagmanager.com/**', lambda route: route.abort())
+        page.route('https://www.clarity.ms/**', lambda route: route.abort())
+        response = page.goto(BASE + '/pay-calculator-for-part-time-job/',
+                             wait_until='domcontentloaded', timeout=20000)
+        assert response.status == 200
+        controls = page.locator('input.task-list-item-checkbox')
+        assert controls.count() == 14
+        for title in source_titles:
+            name = '완료: ' + title
+            control = page.get_by_role('checkbox', name=name, exact=True)
+            assert control.count() == 1, (viewport, 'missing/duplicate accessible source title', name)
+            assert control.is_checked() and control.is_disabled(), (viewport, name)
+        assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
+        page.close()
+        print('PASS original source-bound checklist accessible names', viewport, len(source_titles))
     # C115: the existing post-nav component must be genuinely reachable on
     # standard first-party posts without changing locale or widening mobile.
     for viewport in (390, 1440):
