@@ -21,7 +21,7 @@ image_height: 820
   <strong>English Version:</strong> Looking for the English edition? Read <a href="/space-atlas-student-en/" style="color: #4da3ff; font-weight: 700; text-decoration: underline;">Space Atlas: 3D Interactive Astronomy Reference (English) →</a>
 </div>
 
-<img src="space-atlas-hero.png" alt="Space Atlas 3D Solar System Model">
+<img src="space-atlas-hero.png" width="1280" height="820" alt="Space Atlas 3D Solar System Model">
 
 > **"교과서 삽화 속 태양계는 왜 실제 비율과 다를까?"**  
 > **"지구에 사계절이 생기는 진짜 이유는 태양과의 거리 때문일까, 자전축 기울기 때문일까?"**
@@ -50,14 +50,14 @@ image_height: 820
 Space Atlas는 **총 27개 핵심 천문학 주제**를 4대 카테고리로 나누어 제공합니다.
 
 ### 1. 달의 위상(Phases) & 일식·월식 인터랙티브 랩
-<img src="space-atlas-moon-phases.png" alt="Moon Phases 3D Model">
+<img src="space-atlas-moon-phases.png" width="1280" height="820" alt="Moon Phases 3D Model">
 
 * **시스템 뷰(System View)와 지구 관측 뷰(Earth View) 동시 렌더링**:
   * 왼쪽 3D 뷰포트에서 달의 공전 궤도를 드래그하면, 오른쪽 2D 캔버스에서 지구에서 바라본 달의 차오름/기욺(보름달, 상현달, 초승달 등)이 실시간으로 동기화되어 렌더링됩니다.
   * 햇빛이 비추는 '실제 반구'와 지구 관측자가 보는 '겉보기 형태'의 기하학적 차이를 직관적으로 이해할 수 있습니다.
 
 ### 2. 뉴턴의 대포알(Newton's Cannonball) 궤도 시뮬레이터
-<img src="space-atlas-gravity-orbits.png" alt="Newton Cannonball Gravity and Orbits Simulation">
+<img src="space-atlas-gravity-orbits.png" width="1280" height="820" alt="Newton Cannonball Gravity and Orbits Simulation">
 
 * **2D 캔버스 실시간 물리 연산**:
   * "행성은 왜 태양으로 떨어지지 않을까?"라는 질문을 해결하기 위해 뉴턴의 유명한 사고실험을 물리 엔진으로 구현했습니다.
