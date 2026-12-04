@@ -2,6 +2,8 @@
 title: "Spoonie 공개 페이지는 재사용하고, 수정된 레시피는 갱신하기"
 description: "12월 3일 병합한 Spoonie PR #57~#61에서 공개 페이지 캐싱, 계정 화면 분리, 콘텐츠 변경 시 캐시 무효화를 함께 다룬 과정."
 date: 2026-12-03
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["Spoonie", "Next.js", "성능", "Netlify"]
 permalink: /spoonie-public-cache-freshness-20261203-ko/
 layout: default
@@ -60,3 +62,16 @@ PR #60은 공유 탐색 링크 `IntentLink`의 hover·focus 사전 RSC 요청도
 - [PR #60: 간격 복구와 불필요한 사전 요청 제거](https://github.com/saramjh/spoonie/pull/60) · [병합 커밋](https://github.com/saramjh/spoonie/commit/4d8bc70f1928f4649563d9521e285ebb830a001a)
 - [PR #61: 일시 장애 캐시 갱신 재시도](https://github.com/saramjh/spoonie/pull/61) · [병합 커밋](https://github.com/saramjh/spoonie/commit/296dd4e5a0850cb025e05144efa606322ac2fce8)
 - [Spoonie 개발 사례](/portfolio/spoonie/) · [11월 탐색 요청 개선](/spoonie-rsc-prefetch-20261119-ko/) · [레시피 재료량 표시 개선](/spoonie-recipe-amount-readability-ko/)
+
+
+## 12월 4일 추가 확인: 공개 토픽에서 중복된 데이터 조회 줄이기
+
+공개 페이지를 캐싱해도 최초 생성이나 재생성 시 토픽 데이터가 여러 번 조회되면 불필요한 작업은 남는다. 12월 4일 병합한 [Spoonie PR #62](https://github.com/saramjh/spoonie/pull/62)는 이 문제를 별도로 다뤘다. 토픽 페이지의 메타데이터, 레시피·게시물 수, 처음 보여 줄 목록이 각각 자료를 읽는 대신, **한 번 불러온 익명 공개 토픽 스냅샷을 공유**하도록 변경했다.
+
+원본 PR에 기록된 읽기 전용 비교에서는 '집밥', '한식', '1~2인분' 세 토픽의 **Supabase 요청이 각 4회에서 1회**로 줄었다. 원본 결과에는 목록의 항목 ID·정렬·작성자 표시가 유지됐다는 비교도 포함돼 있다. 이 값은 세 토픽을 대상으로 한 조회 횟수이며, 전체 사이트의 데이터베이스 부하나 비용이 75% 줄었다는 측정은 아니다.
+
+같은 PR에서 삭제 전 토픽 태그를 캐시 무효화 대상으로 유지하고, 과도하게 넓은 요청이나 다른 소유자의 항목을 처리하지 않도록 제한도 검사했다. 인코딩된 역슬래시가 포함된 일부 잘못된 공개 주소에 대해서는 Next.js 핸들러에 도달하기 전에 404를 반환하는 Netlify Edge 규칙을 추가했다. 일반 토픽 주소와 정상적인 검색 매개변수는 이 차단 규칙의 대상이 아니다.
+
+[PR #62의 GitHub 검사](https://github.com/saramjh/spoonie/actions/runs/47272580973)와 [Netlify Deploy Preview](https://deploy-preview-62--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D)는 확인됐다. 12월 4일 읽기 전용 요청으로 [운영 한식 토픽](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D)과 Preview의 해당 페이지에서도 HTTP 200을 확인했다. **운영 사이트가 PR #62의 정확한 병합 커밋을 배포했는지는 별도로 확인되지 않았고, Netlify Functions·Edge 호출 감소량도 측정하지 못했다.** 따라서 여기서 검증한 성과는 원본 저장소의 병합·검사, 지정 토픽의 데이터 조회 비교, 공개 페이지의 응답이다.
+
+- [PR #62: 공개 토픽 조회와 잘못된 경로 처리](https://github.com/saramjh/spoonie/pull/62) · [병합 커밋](https://github.com/saramjh/spoonie/commit/3bae8e357091921cddbb5e67be8f95419c3c5eff)
