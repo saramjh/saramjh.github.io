@@ -81,6 +81,31 @@ with sync_playwright() as p:
             assert page.evaluate("window.location.hash") == '#main-content'
             page.close()
             print('PASS original blog keyboard bypass', viewport, route)
+    # C116: one labeled native primary navigation landmark, no redundant
+    # outer landmark. Check both locales and the original portfolio layout.
+    for viewport in (390, 1440):
+        for route, language in (('/', 'en'),
+                                ('/koreaves-bird-evidence-atlas/', 'ko'),
+                                ('/koreaves-bird-evidence-atlas-en/', 'en'),
+                                ('/portfolio/', 'en')):
+            page = browser.new_page(viewport={'width': viewport, 'height': 900})
+            page.route('https://www.googletagmanager.com/**', lambda route: route.abort())
+            page.route('https://www.clarity.ms/**', lambda route: route.abort())
+            response = page.goto(BASE + route, wait_until='domcontentloaded', timeout=20000)
+            assert response.status == 200, (viewport, route)
+            expected_name = '주 탐색' if language == 'ko' else 'Primary navigation'
+            primary = page.get_by_role('navigation', name=expected_name, exact=True)
+            assert primary.count() == 1, (viewport, route, 'missing/duplicate native primary landmark')
+            assert primary.get_attribute('class') == 'menu'
+            assert page.locator('.navbar').get_attribute('role') is None
+            trigger = primary.locator('#menu-trigger')
+            assert trigger.count() == 1
+            assert trigger.get_attribute('aria-controls') == 'primary-navigation'
+            assert trigger.get_attribute('aria-label') == (
+                '탐색 메뉴 열기 또는 닫기' if language == 'ko' else 'Toggle navigation menu')
+            assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
+            page.close()
+            print('PASS first-party named native primary navigation',viewport,route)
     # C115: the existing post-nav component must be genuinely reachable on
     # standard first-party posts without changing locale or widening mobile.
     for viewport in (390, 1440):
