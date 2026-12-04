@@ -92,6 +92,26 @@ with sync_playwright() as p:
         assert page.evaluate(
             "getComputedStyle(document.querySelector('#search-results .archive-result-description')).webkitLineClamp"
         ) == '2', ("bounded summary layout missing", width)
+        # The original recognition ledger has one Korean source citation.
+        # Reuse its existing KO anchor and summary without duplicating index rows.
+        field.fill("자료 인용")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('Verified external records: 1.')"
+        )
+        citation = page.locator('#evidence-search-results a')
+        assert citation.count() == 1, ("Korean citation query duplicated or lost", width)
+        assert citation.first.get_attribute('href') == (
+            '/portfolio/recognition/ko/#evidence-daily-korea-suncheon-koreaves-citation'
+        ), ("Korean source citation linked to wrong archive locale", width)
+        assert page.locator('#evidence-search-results .archive-result-description').first.get_attribute('lang') == 'ko'
+        assert '자료 인용 1건' in page.locator('#evidence-search-results .archive-result-description').first.inner_text()
+        field.fill("NCASE")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('Verified external records: 1.')"
+        )
+        assert page.locator('#evidence-search-results a').first.get_attribute('href') == (
+            '/portfolio/recognition/#evidence-ncase-space-atlas-programs'
+        ), ("English source query changed existing archive link", width)
         field.fill("zz-no-matches-999")
         page.wait_for_function(
             "() => document.querySelector('#search-result-status').textContent.includes('No matching')"
