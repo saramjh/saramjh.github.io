@@ -2,6 +2,8 @@
 title: "Cache Spoonie's public pages without caching private reader state"
 description: "Five merged December 3 Spoonie changes separate cacheable public pages from account state and keep invalidation attempts after edits and privacy changes."
 date: 2026-12-03
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["Spoonie", "Next.js", "Performance", "Netlify"]
 permalink: /spoonie-public-cache-freshness-20261203-en/
 layout: default
@@ -62,3 +64,16 @@ All five PRs are merged in the original Spoonie repository, with passing GitHub 
 - [PR #60: restored interval and removed speculative prefetch](https://github.com/saramjh/spoonie/pull/60) · [merge commit](https://github.com/saramjh/spoonie/commit/4d8bc70f1928f4649563d9521e285ebb830a001a)
 - [PR #61: retry transient invalidation failures](https://github.com/saramjh/spoonie/pull/61) · [merge commit](https://github.com/saramjh/spoonie/commit/296dd4e5a0850cb025e05144efa606322ac2fce8)
 - [Spoonie project case study](/portfolio/spoonie/) · [The earlier navigation change](/spoonie-rsc-prefetch-20261119-en/) · [Readable recipe quantities](/spoonie-recipe-amount-readability-en/)
+
+
+## December 4 follow-up: stop fetching the same public topic four times
+
+Caching a public page does not by itself remove repeated database queries when the page is generated or refreshed. [Spoonie PR #62](https://github.com/saramjh/spoonie/pull/62), merged on December 4, addressed that remaining work. The topic page now **shares one anonymous public data snapshot** across its metadata, recipe and post totals, and initial item lists instead of asking for the same inventory separately.
+
+The original PR's read-only data comparison recorded **four Supabase requests becoming one** for each of three topics: '집밥', '한식', and '1~2인분'. The comparison also checked that item IDs, ordering and author labels were preserved. Those are source-query counts for three test topics, **not** evidence of a 75% reduction in site-wide database load or hosting charges.
+
+The same change retained invalidation of a deleted item's former topic tags, with tests for authorization boundaries and excessive fan-out. It also introduced a narrowly scoped Netlify Edge rule that returns 404 for particular public detail/topic URLs containing encoded backslashes before they reach the Next.js handler. Ordinary topic paths and query-string navigation remain outside that rule.
+
+The [GitHub checks for PR #62](https://github.com/saramjh/spoonie/actions/runs/47272580973) and the [Netlify Deploy Preview](https://deploy-preview-62--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D) were available. On December 4, read-only requests to the [live Korean-food topic](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D) and its Preview both returned HTTP 200. **I could not independently bind the live production deployment to PR #62's exact merge SHA or measure a change in billable Netlify Functions or Edge executions.** The verified outcome here is the merged source and its checks, the documented three-topic query comparison, and the publicly reachable pages.
+
+- [PR #62: fewer public topic queries and malformed-route handling](https://github.com/saramjh/spoonie/pull/62) · [merge commit](https://github.com/saramjh/spoonie/commit/3bae8e357091921cddbb5e67be8f95419c3c5eff)
