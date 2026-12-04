@@ -1,8 +1,8 @@
 ---
 title: "RichChecker 검색 유입 뒤 얼굴 분석 완료 기록까지 확인했다"
 date: 2026-12-02
-modified: 2026-12-02
-last_modified_at: 2026-12-02
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 permalink: /richchecker-organic-completion-ko/
 layout: default
 lang: ko
@@ -58,3 +58,11 @@ RichChecker에서는 사진의 얼굴 비율 여섯 가지를 브라우저에서
 이번 기간의 검증 가능한 결과는 **분석 완료 이벤트 12건이 기록됐다는 것**이다. 원본 GA4 속성은 비공개이고, 개발자 테스트나 자동화 트래픽 포함 여부는 확인하지 못했다. **GA4 활성 사용자 7명을 실제 사람 7명으로 확정할 수 없다.** 재방문, 만족도, 유료 사용 실적도 측정하지 않았다.
 
 개인 식별 정보나 얼굴 사진 없이 [집계값과 조회 범위를 JSON으로 공개](/assets/data/dev-richchecker-organic-completion-20261125-29.json)했다. 이벤트를 기록하는 [원본 JavaScript](https://github.com/saramjh/richChecker/blob/0dbd6b1406028da51ca062356385fad9e2db61c3/js/script.js)도 함께 연결했다.
+
+## 12월 5일 추가 측정: 첫 집계 이후의 분석 완료 기록
+
+기존 본문의 집계는 11월 29일에 끝났다. 이어서 **2026년 11월 30일~12월 3일**의 원본 `richTester` GA4 속성을 조회하고, `saramjh.github.io`의 `/richChecker/` 경로에서 발생한 `analysis_complete`만 확인했다. **추가 완료 이벤트는 8건**, 해당 이벤트의 **GA4 활성 사용자는 5명**이었다. GA4는 이 중 **7건을 자연 검색(Organic Search)**, **1건을 직접 유입(Direct)**으로 분류했다.
+
+완료 이벤트는 11월 30일 1건, 12월 1일 5건, 12월 3일 2건이었다. 이 기간은 앞서 기록한 12건과 겹치지 않으므로, 두 기간의 **완료 이벤트 합계는 20건**이다. 다만 이벤트 20건이 서로 다른 사람 20명을 뜻하지는 않는다. 두 기간의 활성 사용자 수도 합산할 수 없고, GA4의 자연 검색 분류와 Search Console 클릭을 개별 방문 단위로 연결할 수도 없다. 개발자 테스트나 자동화 트래픽이 섞였는지도 구분하지 못했다.
+
+[추가 집계 JSON](/assets/data/dev-richchecker-analysis-completion-20261130-1203.json)에는 조회 기간과 속성·호스트·경로·채널별 수치만 담았다. 방문자 식별 정보나 업로드한 사진은 포함하지 않았다.
