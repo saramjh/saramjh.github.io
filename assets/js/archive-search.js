@@ -114,7 +114,7 @@
   function render() {
     // The Korean project name is a transliteration of the same existing brand.
     // Substitute only the complete name, leaving all other AND terms intact.
-    const normalizedQuery = input.value.trim().toLocaleLowerCase()
+    const normalizedQuery = input.value.trim().normalize('NFKC').toLocaleLowerCase()
       .replace(/(^|\s)스페이스\s*아틀라스(?=\s|$)/g, '$1space atlas')
       .replace(/(^|\s)spaceatlas(?=\s|$)/g, '$1space atlas');
     const words = normalizedQuery.split(/\s+/).filter(Boolean);
@@ -202,7 +202,7 @@
       }).map(function (item) {
         item.searchText = [item.title, item.description, item.tags,
           item.descriptionKo, item.kindKo]
-          .map(readable).join(' ').toLocaleLowerCase();
+          .map(readable).join(' ').normalize('NFKC').toLocaleLowerCase();
         return item;
       });
       render();
