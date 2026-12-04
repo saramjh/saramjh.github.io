@@ -17,16 +17,16 @@ class C66OriginalStatusNotice(unittest.TestCase):
     def test_original_bilingual_articles_updated_without_new_permalinks(self):
         for loc,s in self.md.items():
             self.assertIn('date: 2026-11-30',s)
-            self.assertIn('modified: 2026-12-03',s)
-            self.assertIn('last_modified_at: 2026-12-03',s)
+            self.assertIn('modified: 2026-12-04',s)
+            self.assertIn('last_modified_at: 2026-12-04',s)
             self.assertIn('permalink: /scratch-lottery-closed-games-tracker-'+loc+'/',s)
     def test_exact_original_native_failed_run_and_public_readback_references(self):
-        for s in self.md.values():
+        for lang, s in self.md.items():
             self.assertEqual(s.count(RUN),1)
             self.assertIn(DATA,s)
             self.assertIn('fatal error in commit_refs_rules',s)
             self.assertIn('48',s)
-            self.assertIn('2026-12-03',s)
+            self.assertIn('2026년 12월 3일' if lang == 'ko' else 'December 3, 2026',s)
     def test_original_successful_runs_retained(self):
         for s in self.md.values():
             self.assertIn('46438721548',s)
