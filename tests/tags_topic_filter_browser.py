@@ -25,6 +25,13 @@ with sync_playwright() as playwright:
         assert expected_group_count == expected_link_count - 1
         assert expected_group_count > 100
         assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == groups.count()
+        # The root HTML language is English; original Korean/English titles
+        # inside mixed-language groups must carry their own source language.
+        ko = page.locator('#tag-topic-post-groups article.post-item a[href$="-ko/"]')
+        en = page.locator('#tag-topic-post-groups article.post-item a[href$="-en/"]')
+        assert ko.count() >= 100 and en.count() >= 100
+        assert ko.evaluate_all("nodes => nodes.every(node => node.lang === 'ko')")
+        assert en.evaluate_all("nodes => nodes.every(node => node.lang === 'en')")
 
         field.fill("__unmatched_topic_928736")
         assert page.locator("#tag-topic-status").inner_text().startswith("0 of ")
