@@ -25,8 +25,8 @@ class LocalVsUpstreamDistinctionTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 text = file.read_text(encoding='utf8')
                 self.assertIn('date: 2026-10-05',text)
-                self.assertIn('modified: 2026-12-02',text)
-                self.assertIn('last_modified_at: 2026-12-02',text)
+                self.assertIn('modified: 2026-12-04',text)
+                self.assertIn('last_modified_at: 2026-12-04',text)
                 self.assertIn('lang: ' + lang,text)
                 self.assertIn('alternate_url: /'+('en-' if lang=='ko' else '')+'ai-coding-context-continuity-cokacremote/',text)
                 self.assertIn('permalink: /'+('en-' if lang=='en' else '')+'ai-coding-context-continuity-cokacremote/',text)

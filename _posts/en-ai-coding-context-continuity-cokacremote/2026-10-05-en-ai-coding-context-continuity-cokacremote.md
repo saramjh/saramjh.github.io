@@ -1,9 +1,9 @@
 ---
 title: "Keep AI Coding Context Across Sessions with cokacremote"
 date: 2026-10-05
-modified: 2026-12-02
-last_modified_at: 2026-12-02
-tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI coding", "context continuity", "coding agent memory", "project memory"]
+modified: 2026-12-04
+last_modified_at: 2026-12-04
+tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI coding", "context continuity", "coding agent memory", "project memory", "GitHub"]
 permalink: /en-ai-coding-context-continuity-cokacremote/
 layout: default
 lang: en
