@@ -18,9 +18,9 @@ class ImpeccableNpmVersionSourceTest(unittest.TestCase):
         for lang,path in POSTS.items():
             data=path.read_text(encoding="utf8")
             self.assertGreaterEqual(data.count(OFFICIAL),1,lang)
-            self.assertIn("last_modified_at: 2026-11-19",data)
-            self.assertIn("modified: 2026-11-19",data)
-            # Last revised Nov 19, but the npm version observation was Nov 16.
+            self.assertIn("last_modified_at: 2026-12-04",data)
+            self.assertIn("modified: 2026-12-04",data)
+            # Historical npm version observation was Nov 16, before the Dec 4 source update.
             self.assertIn(
                 "On November 16, 2026" if lang=="en" else "2026년 11월 16일",
                 data,
