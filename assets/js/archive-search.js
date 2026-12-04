@@ -85,8 +85,17 @@
       link.href = item.url;
       link.textContent = readable(item.title);
       if (item.lang === 'ko' || item.lang === 'en') link.lang = item.lang;
-      link.title = readable(item.description);
+      const description = readable(item.description).trim();
+      link.title = description;
       li.appendChild(link);
+      if (description) {
+        // Source text stays outside the link's accessible name and never becomes HTML.
+        const detail = document.createElement('p');
+        detail.className = 'archive-result-description';
+        detail.textContent = description;
+        if (item.lang === 'ko' || item.lang === 'en') detail.lang = item.lang;
+        li.appendChild(detail);
+      }
       fragment.appendChild(li);
     });
     list.replaceChildren(fragment);

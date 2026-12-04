@@ -74,6 +74,24 @@ with sync_playwright() as p:
         assert page.locator('#evidence-search-results a').count() == 0, (
             "original articles must not be misclassified as external evidence", width
         )
+        # A touch reader can inspect the source description without hovering a title.
+        field.fill("Impeccable")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
+        )
+        result_links = page.locator('#search-results li a')
+        descriptions = page.locator('#search-results li .archive-result-description')
+        assert result_links.count() == 2 and descriptions.count() == 2, (
+            "existing bilingual Impeccable summaries missing", width
+        )
+        for i in range(2):
+            assert descriptions.nth(i).is_visible(), ("summary hidden", width, i)
+            assert descriptions.nth(i).inner_text() == result_links.nth(i).get_attribute('title'), (
+                "summary differs from original source description", width, i
+            )
+        assert page.evaluate(
+            "getComputedStyle(document.querySelector('#search-results .archive-result-description')).webkitLineClamp"
+        ) == '2', ("bounded summary layout missing", width)
         field.fill("zz-no-matches-999")
         page.wait_for_function(
             "() => document.querySelector('#search-result-status').textContent.includes('No matching')"
