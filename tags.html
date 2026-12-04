@@ -21,7 +21,9 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
   {%- endfor -%}
 </div>
 
-<div id="tag-topic-post-groups">
+<details class="tag-topic-article-details" id="tag-topic-article-details" open>
+  <summary>Browse articles by topic</summary>
+  <div id="tag-topic-post-groups">
 {%- for tag in site.tags -%}
   {%- capture name -%}{{ tag | first }}{%- endcapture -%}
   {%- assign tag_id = name | replace: ' ', '-' -%}
@@ -37,5 +39,6 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
     {%- endfor -%}
   </section>
 {%- endfor -%}
-</div>
+  </div>
+</details>
 <script src="{{ '/assets/js/tags-topic-filter.js' | relative_url }}" defer></script>

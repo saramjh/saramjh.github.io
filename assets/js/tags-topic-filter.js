@@ -2,6 +2,7 @@
   const panel = document.getElementById("tag-topic-filter");
   const input = document.getElementById("tag-topic-query");
   const status = document.getElementById("tag-topic-status");
+  const articleDetails = document.getElementById("tag-topic-article-details");
   if (!panel || !input || !status) return;
 
   const links = [...document.querySelectorAll("#tag-topic-links .tag-item")];
@@ -56,6 +57,8 @@
 
   const update = () => {
     const query = normalize(input.value);
+    // A real topic query needs its original article results in view.
+    if (query && articleDetails) articleDetails.open = true;
     let count = 0;
     topics.forEach((link, i) => {
       const matches = !query || names[i].includes(query);
@@ -82,10 +85,13 @@
         const target = event.target;
         const anchor = target && typeof target.closest === "function" ?
           target.closest("a.tag-item[href^='#']") : null;
-        followingTagClick = Boolean(anchor && topicLinks.contains(anchor) &&
+        const nativeClick = Boolean(anchor && topicLinks.contains(anchor) &&
           !event.defaultPrevented && !event.ctrlKey && !event.metaKey &&
-          !event.shiftKey && !event.altKey &&
-          anchor.getAttribute("href") !== window.location.hash);
+          !event.shiftKey && !event.altKey);
+        // Open before the browser follows the original #topic anchor.
+        if (nativeClick && articleDetails) articleDetails.open = true;
+        followingTagClick = nativeClick &&
+          anchor.getAttribute("href") !== window.location.hash;
       });
     }
     window.addEventListener("popstate", () => {
@@ -105,4 +111,9 @@
   }
   panel.hidden = false;
   update();
+  // Keep the full server-rendered directory open for no-JS readers and
+  // direct #topic bookmarks. Fold it only on a clean, unfiltered JS visit.
+  if (articleDetails && !normalize(input.value) && !window.location.hash) {
+    articleDetails.open = false;
+  }
 })();

@@ -529,6 +529,27 @@ body:not(.portfolio-body) .site-skip-link {
   h2 { margin: 12px 0 9px; }
 }
 
+// The complete tag directory remains server-rendered for native links and no-JS.
+.tag-topic-article-details {
+  margin: 0.85rem 0 1.5rem;
+
+  > summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding: 0.65rem 0;
+    font-weight: $bold-weight;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+  }
+
+  > #tag-topic-post-groups { margin-top: 0.85rem; }
+}
+
 // The topic index is still usable as plain anchor links without JavaScript.
 .tag-topic-filter {
   display: flex;
