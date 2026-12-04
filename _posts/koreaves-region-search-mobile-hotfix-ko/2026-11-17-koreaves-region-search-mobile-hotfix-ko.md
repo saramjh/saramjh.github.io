@@ -61,7 +61,7 @@ seo:
 
 미리보기 배포는 4개 화면 폭에서 지역 목록, 제주 지역, 종 탐색의 검색·빈 결과·초기화 동작을 확인해 12/12를 통과했다. 운영 apex에서는 320, 390, 768, 1024, 1440px 화면 폭으로 세 검색 페이지를 확인하고, 17개 지역 상세 페이지도 390px에서 검사했다. 합계 32/32였으며 실제 CSS의 표시 상태와 검색 결과 수가 일치했고 가로 넘침도 발생하지 않았다.
 
-현재 [지역 목록](https://koreaves.com/regions/)과 새 스타일시트는 공개 운영 주소에서 응답한다. 수정 내용은 [원본 커밋](https://github.com/saramjh/koreaves/commit/35052ecbbf4dfdc4b4a65867a06e1a00a436508e)과 그 안의 [배포·검증 기록](https://github.com/saramjh/koreaves/blob/35052ecbbf4dfdc4b4a65867a06e1a00a436508e/reports/ux/REGIONS_SEARCH_MOBILE_HOTFIX_2026-11-16.md), [CSS 변경](https://github.com/saramjh/koreaves/blob/35052ecbbf4dfdc4b4a65867a06e1a00a436508e/ui/ssg/species-static.css)에서 확인할 수 있다.
+2026년 12월 4일 확인한 [지역 목록](https://koreaves.com/regions/)은 HTTP 200으로 열렸다. 11월 16일 변경의 원본 리비전은 `35052ecbbf4dfdc4b4a65867a06e1a00a436508e`이다. 커밋과 배포·검증 기록, CSS 차이 파일은 비공개 저장소에 있어 이 글에서 공개 링크로 제공하지 않는다. 당시의 해시 기반 스타일시트 주소는 같은 날 HTTP 404를 반환했다.
 
 ## 이 수정으로 확인한 개발 역량
 

@@ -19,7 +19,7 @@ seo:
 
 > English: [How KoreAves keeps a bird selection across maps and shareable views](/koreaves-selected-bird-share-links-en/)
 
-KoreAves에서는 새 한 종을 선택해 지도로 이동한 뒤에도 그 종을 이어서 볼 수 있다. 공유 버튼은 받는 사람이 같은 종과 관련 화면 조건을 열 수 있는 URL을 만든다. 2026년 10월 12일 반영된 [종 선택 및 공유 기능의 원본 변경](https://github.com/saramjh/koreaves/commit/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d)을 바탕으로 구현했다.
+KoreAves에서는 새 한 종을 선택해 지도로 이동한 뒤에도 그 종을 이어서 볼 수 있다. 공유 버튼은 받는 사람이 같은 종과 관련 화면 조건을 열 수 있는 URL을 만든다. 이 기능은 2026년 10월 12일의 원본 리비전 `3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d`에서 구현했다. 해당 리비전은 공개 저장소에서 열람할 수 없다.
 
 ![KoreAves에서 명시적 URL, 탭별 저장값, 마지막 선택 종을 순서대로 해석하고 GIS·Sources·Compare로 이어 가는 방법을 나타낸 개발 도식](og.png)
 
@@ -54,8 +54,8 @@ Regions 페이지에는 종 선택기가 없다. 그 페이지를 방문했다�
 
 ## 검증한 범위
 
-2026년 11월 20일 운영 사이트의 Species 정식 경로, GIS, Compare, Evidence Explorer와 배포된 `shareAction.mjs`, `subjectState.mjs`가 모두 HTTP 200을 반환했다. 배포된 공유 모듈에는 `shareUrlForState()`, 상태 모듈에는 `rememberSubjectTaxon()` 구현이 포함되어 있었다. 이는 해당 기능의 코드와 페이지가 공개 서비스에서 제공된다는 확인이다.
+2026년 11월 20일 당시 Species 경로, GIS, Compare, Evidence Explorer와 `shareAction.mjs`, `subjectState.mjs`는 HTTP 200을 반환했다. 당시 제공된 코드에서 `shareUrlForState()`와 `rememberSubjectTaxon()` 구현을 확인했다. 이는 그날의 배포 확인 기록이다. 12월 4일 재검사에서는 Species·Compare·Evidence Explorer의 공개 페이지는 HTTP 200이었지만, 이전에 인용했던 두 모듈의 직접 주소는 HTTP 404를 반환했다.
 
-이번 기록에서는 타인에게 실제 링크를 보내거나 수신자의 조작을 재현하지 않았다. 실제 공유 횟수, 연구 활용도, 접근성 보조기기 사용 결과도 측정하지 않았다. 공유 URL 계약과 복원 우선순위는 [원본 테스트](https://github.com/saramjh/koreaves/blob/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d/tests/test_share_action.mjs) 및 [상태 테스트](https://github.com/saramjh/koreaves/blob/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d/tests/test_subject_state.mjs)를 근거로 설명한다.
+이번 기록에서는 타인에게 실제 링크를 보내거나 수신자의 조작을 재현하지 않았다. 실제 공유 횟수, 연구 활용도, 접근성 보조기기 사용 결과도 측정하지 않았다. URL 계약과 복원 처리에 대한 원본 `test_share_action.mjs`, `test_subject_state.mjs`는 비공개 개발 저장소에 있어 공개 GitHub 링크로 열람할 수 없다.
 
-[직접 열어 보기: KoreAves Compare](https://koreaves.com/compare/) · [원본 커밋](https://github.com/saramjh/koreaves/commit/3135d7e041b1bdbf7f3f35cf70c2f7fc6640da4d) · [KoreAves 프로젝트](/portfolio/koreaves/) · [지역 검색 사용성 개선 기록](/koreaves-region-search-mobile-hotfix-ko/)
+[직접 열어 보기: KoreAves Compare](https://koreaves.com/compare/) · [KoreAves 프로젝트](/portfolio/koreaves/) · [지역 검색 사용성 개선 기록](/koreaves-region-search-mobile-hotfix-ko/)
