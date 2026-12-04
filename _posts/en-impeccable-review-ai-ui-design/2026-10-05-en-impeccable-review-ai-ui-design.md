@@ -1,8 +1,8 @@
 ---
 title: "Impeccable Review 2026: I Used It on Two Real AI-Coded Products"
 date: 2026-10-05
-modified: 2026-11-19
-last_modified_at: 2026-11-19
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["Impeccable", "AI UI", "AI coding", "UI UX", "frontend design", "Codex", "Claude Code", "Cursor", "AI slop", "design review"]
 permalink: /en-impeccable-review-ai-ui-design/
 layout: default
@@ -74,6 +74,8 @@ The useful part is that it has two distinct layers.
    The CLI scans frontend source for recurring design anti-patterns. On November 16, 2026, [npm listed version 4.9.1 with 62 deterministic rules](https://www.npmjs.com/package/impeccable). The Profit Scratch check below remains pinned to `4.1.0`, the version I tested. I have not rerun that project with 4.9.1.
 
 That matters because the workflow is not purely an LLM giving aesthetic opinions.
+
+**Version checked on 4 December 2026:** npm's [`latest` tag](https://www.npmjs.com/package/impeccable?activeTab=versions) points to **4.13.2**, published on 3 December (UTC). The [official CLI 4.13.2 release](https://github.com/pbakaus/impeccable/releases/tag/cli-v4.13.2) is available. Check the registry when you read this with `npm view impeccable version`. My Profit Scratch CI test below remains pinned to `4.1.0`; I have not rerun it with `4.13.2`.
 
 ### November 2026 CLI setup note
 

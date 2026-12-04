@@ -1,8 +1,8 @@
 ---
 title: "Impeccable 사용 후기: AI 코딩 UI 디자인에 실제로 써보니"
 date: 2026-10-05
-modified: 2026-11-19
-last_modified_at: 2026-11-19
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["Impeccable", "AI UI", "AI 코딩", "UI UX", "frontend design", "Codex", "Claude Code", "Cursor", "AI slop", "디자인 리뷰"]
 permalink: /impeccable-review-ai-ui-design/
 layout: default
@@ -74,6 +74,8 @@ npx impeccable install
    HTML, CSS, JSX, TSX 등의 디자인 반패턴을 정해진 규칙으로 검사합니다. 2026년 11월 16일 [npm 패키지 설명](https://www.npmjs.com/package/impeccable)에서 확인한 최신 버전은 `4.9.1`, 탐지 규칙은 62개입니다. 아래 Profit Scratch 검사 스크립트의 `4.1.0`은 당시 실제로 사용한 버전 그대로 유지했습니다. 4.9.1에서 다시 검사한 결과는 아닙니다.
 
 즉 LLM의 감상문만 받는 구조가 아닙니다.
+
+**2026년 12월 4일 버전 확인:** [npm의 `latest` 태그](https://www.npmjs.com/package/impeccable?activeTab=versions)는 **4.13.2**를 가리킵니다. 이 버전은 12월 4일 한국시간에 공개됐으며, [공식 CLI 릴리스](https://github.com/pbakaus/impeccable/releases/tag/cli-v4.13.2)에서도 확인할 수 있습니다. 사용 시점의 최신 버전은 `npm view impeccable version`으로 확인하세요. 아래 Profit Scratch 검사는 제가 실제 사용한 `4.1.0`을 유지하며, `4.13.2`로 다시 실행하지 않았습니다.
 
 ### 2026년 11월 CLI 설정 확인
 
