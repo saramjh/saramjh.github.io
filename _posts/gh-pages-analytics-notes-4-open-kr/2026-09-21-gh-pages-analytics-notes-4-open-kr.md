@@ -2,6 +2,8 @@
 title: "혼자 여러 GitHub Pages를 굴리다 보니 생긴 애널리틱스 고민 (4) — 지금 상태와 열린 질문"
 description: "속성을 병합한 지 얼마 안 됐기 때문에 '효과가 있었다'고 말할 수 있는 데이터는 아직 없습니다. 지금 보이는 스냅샷과, 여전히 답을 모르는 채로 남은 질문들을 정리하며 시리즈를 마칩니다."
 date: 2026-09-18
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["GA4", "Google Analytics", "Search Console", "Microsoft Clarity", "GitHub Pages", "SEO"]
 permalink: /gh-pages-analytics-notes-4-open-kr/
 layout: default
@@ -37,6 +39,22 @@ alternate_url: /gh-pages-analytics-notes-4-open-en/
 ### 2026-11-20 원본 계정 재확인
 
 `blog` GA4 속성의 **현재 웹 스트림은 1개**이며, 스트림 이름은 `blog`, 측정 ID는 `G-4DYFKSNFBG`입니다. Search Console의 사이트 루트 URL 접두사 `https://saramjh.github.io/`은 `siteOwner`, 도메인 항목 `sc-domain:saramjh.github.io`은 `siteUnverifiedUser`입니다. 현재 스트림 수와 URL 접두사 소유권은 확인됐습니다. 9월 당시 계정 구성이나 각 도구의 실제 이벤트 전송·사용자 연결 여부까지 확인할 수는 없습니다.
+
+### 2026-12-04 추가 측정: 같은 호스트의 14일씩 비교
+
+원본 `blog` GA4 속성에서 `hostName = saramjh.github.io`인 데이터를 다시 확인했다. 두 기간은 Asia/Seoul 기준으로 각각 14일이며 겹치지 않는다. [Google 검색 클릭 보고서](/independent-tools-google-search-results-ko/)와는 다른 측정이다.
+
+| GA4 지표 | 11월 5~18일 | 11월 19일~12월 2일 |
+| :--- | ---: | ---: |
+| 세션 | 500 | 666 |
+| 페이지 조회 | 510 | 684 |
+| 참여 세션 | 80 | 215 |
+
+세션은 **166회(33.2%)** 늘었지만 유입처별 방향은 달랐다. `naver / organic`은 **17→121세션**, `google / organic`은 **44→24세션**, `bing / organic`은 16→27세션이다. `m.search.naver.com / referral`은 15→66세션인데, **이 추천 유입을 자연검색에 합산하지 않는다.** 최근 구간의 `(direct) / (none)`은 **419/666세션(62.9%)**으로, 정확한 유입 출처를 알 수 없는 비중도 크다.
+
+이 수치는 **해당 호스트 전체에서 GA4가 기록한 데이터**다. 블로그와 별도로 운영하는 GitHub Pages 도구 일부가 같은 호스트를 공유한다. 따라서 블로그 글만 읽은 사람 수가 아니며 자동화 트래픽을 독립적으로 배제하지도 못했다. 참여 세션 또한 이해·만족·정비 성공을 뜻하지 않는다. 최근 구간에 엡손 한국어 안내 경로의 페이지 조회가 232회였지만, 경로별 세션을 호스트 전체 세션에 다시 더해서는 안 된다. 검색 순위가 오른 원인이나 실제 제품 이용도 확인할 수 없다.
+
+조회 조건과 출처별 합계를 개인정보 없이 옮긴 [집계 JSON](/assets/data/dev-c143-ga4-hostname-20261204.json)을 첨부했다. 위의 9월 스냅샷이나 이전 검색 유입 보고서와 기간이 달라 수치를 합산할 수 없다.
 
 ## 여전히 답을 모르는 것들
 

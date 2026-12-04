@@ -2,6 +2,8 @@
 title: "Running Several GitHub Pages Sites Solo: An Analytics Dilemma (Part 4 — Current State & Open Questions)"
 description: "The merge happened too recently to claim it 'worked.' Closing the series with the current data snapshot and the questions I still don't have answers to."
 date: 2026-09-18
+modified: 2026-12-04
+last_modified_at: 2026-12-04
 tags: ["GA4", "Google Analytics", "Search Console", "Microsoft Clarity", "GitHub Pages", "SEO"]
 permalink: /gh-pages-analytics-notes-4-open-en/
 layout: default
@@ -37,6 +39,22 @@ These historical numbers show that the report separates production-host URLs fro
 ### Original account check on 2026-11-20
 
 The `blog` GA4 property has **one current web stream**, also named `blog` (measurement ID `G-4DYFKSNFBG`). Search Console lists the root HTTPS URL-prefix `https://saramjh.github.io/` as `siteOwner` and the Domain entry `sc-domain:saramjh.github.io` as `siteUnverifiedUser`. This resolves the present-day stream count and URL-prefix ownership question. It cannot reconstruct the September account state or confirm how individual tools send events and retain user identity across visits.
+
+### December 4, 2026: two equal periods on one host
+
+I queried the original `blog` GA4 property again, filtering for `hostName = saramjh.github.io`. The two non-overlapping periods are 14 days each in Asia/Seoul. They are not the same measurement as the [Google Search click report](/independent-tools-google-search-results-en/).
+
+| GA4 metric | Nov 5–18 | Nov 19–Dec 2 |
+| :--- | ---: | ---: |
+| Sessions | 500 | 666 |
+| Page views | 510 | 684 |
+| Engaged sessions | 80 | 215 |
+
+Sessions rose by **166 (33.2%)**, but the source mix changed unevenly. `naver / organic` increased from **17 to 121 sessions**, while `google / organic` fell from **44 to 24**. `bing / organic` went from 16 to 27. The mobile Naver source `m.search.naver.com / referral` went from 15 to 66, and **that referral traffic is not organic search**. In the later period, `(direct) / (none)` still accounts for **419 of 666 sessions (62.9%)**. The label does not identify the visitors or how each visit began.
+
+These are **GA4 records for a shared hostname**, not a verified count of people reading this blog. Some independently built GitHub Pages tools use the same host, and automated traffic was not independently excluded. An engaged session does not prove comprehension or a successful repair. The Korean Epson guide path had 232 page-view events in the later period; its path-level session count cannot be added to the hostname total. These figures also cannot establish why a search ranking changed or whether anyone adopted a product.
+
+The privacy-safe [aggregate JSON](/assets/data/dev-c143-ga4-hostname-20261204.json) lists the exact dates, metrics and source rows. Do not add it to the earlier 90-day snapshot above or to overlapping Search Console data.
 
 ## What I still don't know
 
