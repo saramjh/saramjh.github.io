@@ -24,7 +24,20 @@ with sync_playwright() as playwright:
         expected_link_count = tag_links.count()
         assert expected_group_count == expected_link_count - 1
         assert expected_group_count > 100
+        # The complete source is still present, while the new native summary
+        # keeps the 634 article groups folded on an empty-query first visit.
+        details = page.locator("#tag-topic-article-details")
+        assert details.count() == 1 and not details.evaluate("node => node.open")
+        assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == 0
+        initial_height = page.evaluate("document.documentElement.scrollHeight")
+        details.locator("summary").click()
+        assert details.evaluate("node => node.open")
         assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == groups.count()
+        expanded_height = page.evaluate("document.documentElement.scrollHeight")
+        assert initial_height * 4 < expanded_height, (width, initial_height, expanded_height)
+        details.locator("summary").click()
+        assert not details.evaluate("node => node.open")
+        assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == 0
         # The root HTML language is English; original Korean/English titles
         # inside mixed-language groups must carry their own source language.
         ko = page.locator('#tag-topic-post-groups article.post-item a[href$="-ko/"]')
@@ -34,6 +47,7 @@ with sync_playwright() as playwright:
         assert en.evaluate_all("nodes => nodes.every(node => node.lang === 'en')")
 
         field.fill("__unmatched_topic_928736")
+        assert details.evaluate("node => node.open"), "search did not reveal the original article directory"
         assert page.locator("#tag-topic-status").inner_text().startswith("0 of ")
         assert page.locator("#tag-topic-links .tag-item:visible").count() == 0
         assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == 0
@@ -71,6 +85,7 @@ with sync_playwright() as playwright:
         fallback = static.goto(base + "/tags/", wait_until="domcontentloaded", timeout=20000)
         assert fallback.status == 200
         assert static.locator("#tag-topic-filter").is_hidden()
+        assert static.locator("#tag-topic-article-details").evaluate("node => node.open"), "no-JS source must remain fully expanded"
         assert static.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == expected_group_count
         assert static.locator("#tag-topic-links .tag-item:visible").count() == expected_link_count
         no_js.close()
