@@ -22,9 +22,12 @@ layout: none
     {% if record.status == 'confirmed' %}
       {{ search_separator }}
       {% capture evidence_search_title %}{{ record.source }} — {{ record.title }}{% endcapture %}
+      {% capture evidence_ko_kind %}{% case record.type %}{% when 'publication' %}외부 게재{% when 'coverage' %}외부 소개{% when 'citation' %}자료 인용{% when 'listing' %}자료 목록 등재{% when 'dataset_record' %}카탈로그 기록{% when 'collaboration' %}협업{% endcase %}{% endcapture %}
       {
         "title"       : {{ evidence_search_title | strip | jsonify }},
         "description" : {{ record.detail | jsonify }},
+        "descriptionKo" : {{ record.detail_ko | default: record.detail | jsonify }},
+        "kindKo"      : {{ evidence_ko_kind | strip | jsonify }},
         "tags"        : {{ record.id | append: ' ' | append: record.project | append: ' ' | append: record.source | append: ' ' | append: record.type | jsonify }},
         "url"         : "{{ site.baseurl }}/portfolio/recognition/#evidence-{{ record.id | escape }}",
         "date"        : {{ record.date | default: '' | jsonify }}

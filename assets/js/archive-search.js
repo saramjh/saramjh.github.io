@@ -77,23 +77,29 @@
       !/[\u0000-\u001f\u007f]/.test(value);
   }
 
-  function renderList(list, items) {
+  function renderList(list, items, koreanEvidenceQuery) {
     const fragment = document.createDocumentFragment();
     items.forEach(function (item) {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = item.url;
+      const originalEvidenceInKorean = koreanEvidenceQuery && isEvidence(item) &&
+        typeof item.descriptionKo === 'string' && item.descriptionKo.trim().length > 0;
+      link.href = originalEvidenceInKorean
+        ? item.url.replace(EVIDENCE_PREFIX, '/portfolio/recognition/ko/#evidence-')
+        : item.url;
       link.textContent = readable(item.title);
       if (item.lang === 'ko' || item.lang === 'en') link.lang = item.lang;
-      const description = readable(item.description).trim();
+      const description = readable(originalEvidenceInKorean
+        ? (item.descriptionKo || item.description) : item.description).trim();
       link.title = description;
       li.appendChild(link);
       if (description) {
-        // Source text stays outside the link's accessible name and never becomes HTML.
+        // Existing Korean source notes stay outside the original title/link name.
         const detail = document.createElement('p');
         detail.className = 'archive-result-description';
         detail.textContent = description;
-        if (item.lang === 'ko' || item.lang === 'en') detail.lang = item.lang;
+        if (originalEvidenceInKorean) detail.lang = 'ko';
+        else if (item.lang === 'ko' || item.lang === 'en') detail.lang = item.lang;
         li.appendChild(detail);
       }
       fragment.appendChild(li);
@@ -142,7 +148,7 @@
     });
     const evidenceMatches = matched.filter(isEvidence);
     const articleMatches = matched.filter(function (item) { return !isEvidence(item); });
-    renderList(evidenceList, evidenceMatches);
+    renderList(evidenceList, evidenceMatches, /[가-힣]/.test(input.value));
     const shownArticles = Math.min(articleMatches.length, visibleArticles);
     renderList(articleList, articleMatches.slice(0, shownArticles));
     moreArticles.hidden = shownArticles === articleMatches.length;
@@ -194,7 +200,8 @@
       records = items.filter(function (item) {
         return item && typeof item === 'object' && validLocalUrl(item.url);
       }).map(function (item) {
-        item.searchText = [item.title, item.description, item.tags]
+        item.searchText = [item.title, item.description, item.tags,
+          item.descriptionKo, item.kindKo]
           .map(readable).join(' ').toLocaleLowerCase();
         return item;
       });
