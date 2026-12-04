@@ -12,6 +12,7 @@ LINKS = {
     "ink_pad_faq": "https://epson.com/support/epson-ink-pad-reset-utility-faqs",
     "waste_ink_service": "https://epson.com/support/wa00369",
     "kr_l3106_maintenance": "https://www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871",
+    "kr_l3156_maintenance": "https://www.epson.co.kr/faq/SPT_C11CG86512~EKL_FAQ_1236",
     "kr_customer_support": "https://www.epson.co.kr/cs",
 }
 
@@ -36,6 +37,7 @@ with sync_playwright() as playwright:
                 ink_pad_faq: 'https://epson.com/support/epson-ink-pad-reset-utility-faqs',
                 waste_ink_service: 'https://epson.com/support/wa00369',
                 kr_l3106_maintenance: 'https://www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871',
+                kr_l3156_maintenance: 'https://www.epson.co.kr/faq/SPT_C11CG86512~EKL_FAQ_1236',
                 kr_customer_support: 'https://www.epson.co.kr/cs'
               };
               const values = [];
@@ -64,7 +66,7 @@ with sync_playwright() as playwright:
                 for reference in LINKS
             ]
             assert events["values"] == expected, (lang, viewport, events)
-            assert events["beforeDnt"] == 4, (lang, viewport, events)
+            assert events["beforeDnt"] == 5, (lang, viewport, events)
             assert not errors, (lang, viewport, errors)
             page.close()
     # Keep the original markdown table semantic while allowing narrow readers

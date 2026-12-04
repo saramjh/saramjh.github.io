@@ -10,6 +10,7 @@
     'epson.com/support/epson-ink-pad-reset-utility-faqs': 'ink_pad_faq',
     'epson.com/support/wa00369': 'waste_ink_service',
     'www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871': 'kr_l3106_maintenance',
+    'www.epson.co.kr/faq/SPT_C11CG86512~EKL_FAQ_1236': 'kr_l3156_maintenance',
     'www.epson.co.kr/cs': 'kr_customer_support'
   };
 

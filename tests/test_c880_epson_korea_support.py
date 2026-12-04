@@ -9,6 +9,7 @@ PAGES = [
     ROOT / "_posts/en-epson-waste-ink-pad-reset-without-key/2026-09-15-en-epson-waste-ink-pad-reset-without-key.md",
 ]
 L3106 = "https://www.epson.co.kr/faq/SPT_C11CG88513~EKL_FAQ_0871"
+L3156 = "https://www.epson.co.kr/faq/SPT_C11CG86512~EKL_FAQ_1236"
 SUPPORT = "https://www.epson.co.kr/cs"
 
 class EpsonKoreaFirstPartyResource(unittest.TestCase):
@@ -17,6 +18,7 @@ class EpsonKoreaFirstPartyResource(unittest.TestCase):
             with self.subTest(path=post.name):
                 body = post.read_text(encoding="utf8")
                 self.assertEqual(body.count(L3106),1)
+                self.assertEqual(body.count(L3156),1)
                 self.assertEqual(body.count(SUPPORT),1)
                 self.assertIn("https://epson.com/support/epson-ink-pad-reset-utility-faqs",body)
                 self.assertIn("https://epson.com/support/wa00369",body)
@@ -39,6 +41,8 @@ class EpsonKoreaFirstPartyResource(unittest.TestCase):
         self.assertIn("www.epson.co.kr",script)
         self.assertIn("/faq/SPT_C11CG88513~EKL_FAQ_0871",script)
         self.assertIn("kr_l3106_maintenance",script)
+        self.assertIn("kr_l3156_maintenance",script)
+        self.assertIn("/faq/SPT_C11CG86512~EKL_FAQ_1236",script)
         self.assertIn("kr_customer_support",script)
         self.assertIn("epson_support_reference_select",script)
         for forbidden in ("fetch(", "sendBeacon", "preventDefault", "document.cookie"):
