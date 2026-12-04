@@ -18,19 +18,16 @@ alternate_url: /kr-logi-option-infinite-loading/
 ### Logi Options+ Infinite Loading Issue: A Guide for Apple Device Users
 <img src="001.png" alt="Logitech Infinite Loading">
 
-Currently, when launching the Logi Options+ application, users are encountering an issue where it fails to complete authentication and remains in an infinite loading state. This prevents many Apple device users from utilizing the features of Logi Options+ normally.
+**Update for the January 2026 incident:** Logitech released an [official patch](https://www.logitech.com/blog/2026/01/07/restoring-access-to-options-and-g-hub-on-macos/) on January 7, 2026. If your Mac was affected by that certificate-related startup failure, **do not uninstall the existing app**. Follow the [patch installation steps](/en-logi-option-infinite-loading-solution/). The patch does not address every possible cause of an infinite loading screen.
 
-#### Current Status of the Issue
+#### What happened in January 2026
 
-The Logi Options+ app gets stuck during the authentication process upon startup, displaying only an infinite loading screen. This problem cannot be resolved by common troubleshooting methods such as reinstalling the app or clearing the cache.
+Starting January 6, some macOS users reported that Logi Options+ remained stuck on its startup loading screen. Reinstalling or clearing the cache did not address the underlying certificate problem.
 
-#### Logitech's Official Stance and Proposed Solution
+#### Cause and official response
 
-The Logitech development team is aware of this issue, and a solution is currently awaiting Apple's certification process. Therefore, there is no immediate fix that users can implement, and users will need to wait for updates from Logitech and Apple.
+Logitech identified an expired certificate used for communication between app processes. It published a patch installer on January 7 for macOS 26 Tahoe, 15 Sequoia, 14 Sonoma, and 13 Ventura, with instructions to run the installer over the existing app.
 
-#### Advice for Users
+#### Before installing the patch
 
-We understand this is inconvenient, but we kindly ask for your patience until an official update from Logitech is released. It is recommended to check Logitech's official website or support channels for the latest information.
-
-> 🚀 **Update: The issue is now resolved!**  
-> Logitech has officially released the fixed installer. See the fix and download links here: **[Logi Options+ Infinite Loading Fix (Apple Devices)](/en-logi-option-infinite-loading-solution/)**.
+**Keep the existing Logi Options+ installation.** Logitech warns that uninstalling it can remove saved customizations. The [fix guide](/en-logi-option-infinite-loading-solution/) contains the official download link and installation precautions. For startup problems with other causes or dates, consult Logitech's current support guidance.
