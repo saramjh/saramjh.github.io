@@ -5,8 +5,8 @@ seo:
   title: "구글 검색 클릭 300회: 독립 개발 도구의 실제 유입 측정"
   description: "37일간 검색 클릭 300회와 노출 3,601회. Google Search Console의 원본 속성과 페이지별 실적을 구분해 확인한 기록."
 date: 2026-11-23
-modified: 2026-12-02
-last_modified_at: 2026-12-02
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 tags: ["Google Search Console", "독립 개발", "검색 유입", "스크래치 복권 시뮬레이터", "엡손 정비 안내", "RichChecker", "성과 측정"]
 permalink: /independent-tools-google-search-results-ko/
 layout: default
@@ -62,3 +62,20 @@ published: true
 **확인한 성과는 해당 기간 이 속성의 구글 검색 클릭 300회다.** 고유 사용자 300명, 서비스 가입 300건 또는 제품 채택 실적으로 바꾸어 말할 수 없다.
 
 [개발 포트폴리오](/portfolio/)에서는 이 자체 측정 실적을 [외부 기고·자료 목록 등재](/portfolio/recognition/ko/)와 별도로 구분했다. 외부 발표 사실과 검색 유입은 서로 다른 종류의 성과이기 때문이다.
+
+## 이후 4일간의 구글 검색 유입
+
+같은 원본 Search Console URL 접두어 속성에서 **2026년 11월 30일~12월 3일**의 확정된 웹 검색 데이터를 추가로 확인했다. **속성 전체 기준 검색 클릭은 25회, 노출은 293회**였다. 앞의 300회는 11월 20일까지의 기록이다. 두 기간은 겹치지 않지만 11월 21~29일이 빠져 있으므로 연속된 41일 실적으로 합치지는 않았다.
+
+별도의 **페이지별 집계**에서는 다음 원본 페이지에 검색 클릭이 기록됐다.
+
+| 검색 결과에서 클릭한 페이지 | 검색 클릭 | 검색 노출 |
+| :--- | ---: | ---: |
+| [Scratch Lottery 시뮬레이터](/scratchLottery/) | 18회 | 185회 |
+| [엡손 잉크 패드 정비 안내](/epson-waste-ink-pad-reset-without-key/) | 5회 | 48회 |
+| [RichChecker 한국판](/richChecker/) | 1회 | 9회 |
+| [Scratch Lottery 수학 페이지](https://saramjh.github.io/scratchLottery/math/) | 1회 | 4회 |
+
+표의 클릭을 더하면 25회지만 **페이지 집계와 속성 전체 집계는 서로 다른 기준**이다. 따라서 속성 노출 293회를 이 네 페이지의 노출 합계로 설명할 수 없다. 검색 결과를 클릭했다는 사실만으로 시뮬레이션 실행이나 프린터 문제 해결을 입증할 수도 없다. 앞에서 연결한 RichChecker 결과 완료 계측은 GA4의 다른 이벤트이며, 이 검색 클릭 수와 연결해 전환율로 계산하지 않았다.
+
+[이번 4일의 조회 조건과 집계 JSON](/assets/data/dev-gsc-four-day-nonoverlap-20261130-1203.json)을 별도로 남겼다. 검색 사용자 식별 정보나 사진 데이터는 포함하지 않았다.
