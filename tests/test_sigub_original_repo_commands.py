@@ -24,6 +24,22 @@ class SigubGuideCommands(unittest.TestCase):
         self.assertNotIn("npm run deploy\n", content)
         self.assertIn("배포 권한", content)
 
+    def test_legacy_schema_warning_keeps_current_repo_and_older_snapshot_distinct(self):
+        content = POST.read_text(encoding="utf-8")
+        self.assertIn("date: 2025-07-08", content)
+        self.assertIn("modified: 2026-12-05", content)
+        self.assertIn("아래는 이 글을 작성할 때 정리한 2025년", content)
+        self.assertIn(
+            "https://github.com/saramjh/szwagecalc/blob/"
+            "b11ce3e588e77b41501269e05d09113bf724f729/README.md", content
+        )
+        for item in ("hourly_rate_history.id", "work_records.id", "profiles"):
+            self.assertIn(item, content)
+        self.assertIn("공개 문서만으로 실제 운영 Supabase 스키마를 확인할 수 없으므로", content)
+        self.assertIn("/sigub-payroll-boundaries-ko/", content)
+        self.assertIn("`bigint`", content)
+        self.assertIn("`uuid`", content)
+
     def test_source_text_keeps_its_korean_not_corrupt_question_marks(self):
         content = POST.read_text(encoding="utf-8")
         self.assertNotIn("\ufffd", content)
