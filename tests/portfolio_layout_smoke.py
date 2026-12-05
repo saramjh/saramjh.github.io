@@ -705,7 +705,7 @@ with sync_playwright() as p:
         assert response.status == 200, (viewport, 'archive search response')
         # The old minified search capped all results at ten before sorting.
         # Broad queries used to bury original evidence behind blog articles.
-        for query, expected_evidence in [('KoreAves', 13), ('Spoonie', 3), ('Space Atlas', 9)]:
+        for query, expected_evidence in [('KoreAves', 13), ('Spoonie', 4), ('Space Atlas', 9)]:
             page.locator('#search-input').fill(query)
             evidence = page.locator('#evidence-search-results a')
             page.wait_for_function(
@@ -729,7 +729,7 @@ with sync_playwright() as p:
         more = page.locator('#search-more-articles')
         assert articles.count() == 10, (viewport, 'initial article count')
         assert more.is_visible(), (viewport, 'additional matching articles unavailable')
-        assert page.locator('#evidence-search-results a').count() == 3
+        assert page.locator('#evidence-search-results a').count() == 4
         prior = articles.count()
         for _ in range(20):
             if not more.is_visible():
@@ -740,7 +740,7 @@ with sync_playwright() as p:
         assert not more.is_visible(), (viewport, 'article results not exhaustible')
         assert prior > 10, (viewport, 'search still hides older matching articles')
         assert 'of ' + str(prior) in page.locator('#search-result-status').inner_text()
-        assert page.locator('#evidence-search-results a').count() == 3
+        assert page.locator('#evidence-search-results a').count() == 4
         assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
         # Reload must not erase a reader's search or their already expanded
         # article results. The query is retained in this entry, not the URL.
@@ -751,7 +751,7 @@ with sync_playwright() as p:
             arg=prior, timeout=10000)
         assert page.locator('#search-input').input_value() == 'Spoonie', (
             viewport, 'archive search lost after reload')
-        assert page.locator('#evidence-search-results a').count() == 3, (
+        assert page.locator('#evidence-search-results a').count() == 4, (
             viewport, 'original evidence missing after reload')
         assert page.url.endswith('/archive/'), (viewport, 'archive query leaked into URL')
         page.locator('#search-input').fill('KoreAves')
@@ -1034,11 +1034,19 @@ with sync_playwright() as p:
         assert page.locator('#folio-filter-empty').is_visible()
         page.locator('.folio-filter[data-filter="all"]').click()
         assert page.locator('#folio-records .folio-evidence-item:visible').count() == len(EVIDENCE)
+        # The owner-managed Disquiet product profile is a fourth Spoonie
+        # source, distinct from the original Disquiet developer article.
+        spoonie_records = sum(row['project'] == 'spoonie' for row in EVIDENCE)
+        spoonie_listings = sum(
+            row['project'] == 'spoonie' and row['type'] == 'listing'
+            for row in EVIDENCE)
         page.locator('.folio-project-filter[data-project-filter="spoonie"]').click()
         assert page.url.endswith('/portfolio/recognition/ko/#project-spoonie')
-        assert page.locator('#folio-records .folio-evidence-item:visible').count() == 3
+        assert page.locator('#folio-records .folio-evidence-item:visible').count() == spoonie_records
         page.locator('.folio-filter[data-filter="listing"]').click()
-        assert page.locator('#folio-filter-count').inner_text() == '출처 확인 기록 2건 표시'
+        assert page.locator('#folio-filter-count').inner_text() == (
+            f'출처 확인 기록 {spoonie_listings}건 표시')
+        assert page.locator('#evidence-disquiet-spoonie-product-profile').is_visible()
         assert page.url.endswith('/portfolio/recognition/ko/#project-spoonie--listing')
         page.locator('.folio-project-filter[data-project-filter="all"]').click()
         assert page.url.endswith('/portfolio/recognition/ko/#listing')
@@ -1069,13 +1077,15 @@ with sync_playwright() as p:
             switch.click()
             page.wait_for_url('**/portfolio/recognition/#project-spoonie--listing')
             assert page.locator('html').get_attribute('lang') == 'en'
-            assert page.locator('#folio-records .folio-evidence-item:visible').count() == 2
+            assert page.locator('#folio-records .folio-evidence-item:visible').count() == spoonie_listings
+            assert page.locator('#evidence-disquiet-spoonie-product-profile').is_visible()
             assert page.locator('#folio-recognition-locale-switch').get_attribute('href') == (
                 '/portfolio/recognition/ko/#project-spoonie--listing')
             page.locator('#folio-recognition-locale-switch').click()
             page.wait_for_url('**/portfolio/recognition/ko/#project-spoonie--listing')
             assert page.locator('html').get_attribute('lang') == 'ko'
-            assert page.locator('#folio-records .folio-evidence-item:visible').count() == 2
+            assert page.locator('#folio-records .folio-evidence-item:visible').count() == spoonie_listings
+            assert page.locator('#evidence-disquiet-spoonie-product-profile').is_visible()
         print('PASS Korean recognition source, locale, filter, mobile', viewport)
         page.close()
     browser.close()
