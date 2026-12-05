@@ -1,5 +1,6 @@
 """Keep the original 100 bilingual home post links with native older-post disclosure."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import os
 import unittest
@@ -34,7 +35,7 @@ class HomeItems(HTMLParser):
 
 class HomeOlderPostsDisclosureC110(unittest.TestCase):
  def test_native_single_source_and_all_links_preserved(self):
-  self.assertIn('{%- for post in site.posts limit: site.number_of_posts -%}',SOURCE)
+  self.assertIn('{%- for post in home_posts limit: site.number_of_posts -%}',SOURCE)
   self.assertIn('{%- assign recent_visible_limit = 20 -%}',SOURCE)
   self.assertIn('{%- assign older_posts_start = recent_visible_limit | plus: 1 -%}',SOURCE)
   self.assertIn('if forloop.index == older_posts_start',SOURCE)
@@ -60,9 +61,13 @@ class HomeOlderPostsDisclosureC110(unittest.TestCase):
   self.assertEqual(len({x['href'] for x in parser.posts}),100)
   self.assertGreaterEqual(sum(x['lang']=='ko' for x in parser.posts),40)
   self.assertGreaterEqual(sum(x['lang']=='en' for x in parser.posts),40)
-  self.assertEqual(parser.posts[0]['href'],'/spoonie-public-cache-freshness-20261203-ko/')
-  self.assertEqual(parser.posts[19]['href'],'/scratch-lottery-closed-games-tracker-en/')
-  self.assertEqual(parser.posts[-1]['href'],'/recipe-calc-to-spoonie-origin-ko/')
+  # Both renderers use Jekyll's current first-party post order. Read the
+  # built source index instead of pinning three mutable calendar positions.
+  records=json.loads((Path(dest)/'assets/search.json').read_text('utf8'))
+  source_posts=[row['url'] for row in records
+                if not row['url'].startswith('/portfolio/recognition/#evidence-')]
+  self.assertGreaterEqual(len(source_posts),100)
+  self.assertEqual([x['href'] for x in parser.posts],source_posts[:100])
   self.assertTrue(all(x['href'] and x['href'].startswith('/') for x in parser.posts))
 
 if __name__=='__main__':unittest.main()

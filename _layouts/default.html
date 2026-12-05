@@ -55,7 +55,7 @@ layout: compress
       {% else %}
       {{ content }}
       {% endif %}
-      {% unless page.url == '/' or page.url == '/about/' or page.url == '/archive/' %}
+      {% unless page.url == '/' or page.url == '/ko/' or page.url == '/about/' or page.url == '/archive/' %}
       {% include related_posts.html %}
       <div id="disqus">
         {% include comments.html %}
