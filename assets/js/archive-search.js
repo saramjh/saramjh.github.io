@@ -100,6 +100,18 @@
       !/[\u0000-\u001f\u007f]/.test(value);
   }
 
+  function originalArticleDay(item) {
+    if (isEvidence(item) || typeof item.date !== 'string') return null;
+    // The Jekyll index stores post.date with a time and zone. Its first
+    // calendar day is the authored publication date, not a browser-local day.
+    const match = /^(\d{4}-\d{2}-\d{2})(?:$|[T\s])/.exec(item.date);
+    if (!match) return null;
+    const day = match[1];
+    const parsed = Date.parse(day + 'T00:00:00Z');
+    return Number.isFinite(parsed) && new Date(parsed).toISOString().slice(0, 10) === day
+      ? day : null;
+  }
+
   function renderList(list, items, koreanEvidenceQuery) {
     const fragment = document.createDocumentFragment();
     items.forEach(function (item) {
@@ -124,6 +136,14 @@
         if (originalEvidenceInKorean) detail.lang = 'ko';
         else if (item.lang === 'ko' || item.lang === 'en') detail.lang = item.lang;
         li.appendChild(detail);
+      }
+      const articleDay = originalArticleDay(item);
+      if (articleDay) {
+        const published = document.createElement('time');
+        published.className = 'archive-result-date';
+        published.dateTime = articleDay;
+        published.textContent = articleDay;
+        li.appendChild(published);
       }
       fragment.appendChild(li);
     });

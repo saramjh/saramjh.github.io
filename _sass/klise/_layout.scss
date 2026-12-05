@@ -502,6 +502,13 @@ body:not(.portfolio-body) .site-skip-link {
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
+  .archive-result-date {
+    display: block;
+    margin-top: 4px;
+    font-size: $small-font-size;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+  }
 }
 
 #search-more-articles {
