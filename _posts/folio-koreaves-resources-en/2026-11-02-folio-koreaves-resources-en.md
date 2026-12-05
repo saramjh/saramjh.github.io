@@ -52,6 +52,8 @@ Twelve public source pages link readers to KoreAves, with different audiences an
 
 The lists serve different readers. GREENUS places the map in an environmental data-literacy context, while EGU describes a classroom activity for older learners. To try the question yourself, select one bird in the [KoreAves GIS](https://koreaves.com/gis/), compare the records shown for two administrative regions, then follow an original source before drawing a conclusion. **What can you say about the documented records, and what can you not say about the bird's abundance or absence?** This is a practical use of the evidence links I built, not a result from a measured lesson.
 
+I also made a [printable source-check worksheet](/koreaves-gis-evidence-worksheet-en/) for this exercise. It gives a learner space to name the bird, compare two regions, paste the original source link and write a claim alongside what the record cannot establish. Notes remain in the page until cleared; printing produces a separate copy.
+
 Bird Album's country reference offers a bird-information route alongside the older software and geodata directories. Bird Album's [data-source explanation](https://birdalbum.com/about/) uses IOC World Bird List 15.2, while the [KoreAves dataset notes](https://koreaves.com/dataset/) describe a Korean national checklist foundation. A link between the projects does not make their taxon concepts identical. None of these listings measures actual reader visits to KoreAves.
 
 ## Fact-checking the map explanation in a Suncheon Bay guide
