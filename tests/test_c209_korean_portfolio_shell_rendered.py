@@ -44,6 +44,7 @@ def page(slug):
     return parser
 
 
+@unittest.skipUnless(ROOT.is_dir(), "Rendered Jekyll site is tested after the Build job step")
 class KoreanPortfolioShellRenderedTest(unittest.TestCase):
     def test_original_korean_portfolio_navigation_accessible_names(self):
         for slug in KO:
