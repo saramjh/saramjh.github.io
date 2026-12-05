@@ -274,6 +274,9 @@ body[data-theme="dark"] {
   .search-article {
     input[type="search"] {
       color: $dark-text-base-color;
+      &:focus-visible {
+        outline-color: $dark-text-link-blue;
+      }
       &::-webkit-input-placeholder {
         color: $dark-gray;
       }
