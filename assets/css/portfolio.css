@@ -228,6 +228,8 @@
 .portfolio-body .folio .folio-evidence-main h3{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:0 0 7px}
 .portfolio-body .folio .folio-evidence-main .folio-evidence-description{max-width:760px;color:var(--folio-muted)!important}
 .portfolio-body .folio .folio-evidence-date{grid-column:3;grid-row:1;justify-self:end;padding-top:8px;width:auto;white-space:nowrap}
+.portfolio-body .folio .folio-evidence-date-verified{white-space:normal;text-align:right;line-height:1.5}
+.portfolio-body .folio .folio-evidence-date-verified span,.portfolio-body .folio .folio-evidence-date-verified time{display:block;white-space:nowrap}
 .portfolio-body .folio .folio-evidence-context{display:inline;margin-left:5px;font-size:inherit;line-height:inherit;color:var(--folio-muted);white-space:nowrap}
 .portfolio-body .folio .folio-evidence-context a{color:var(--folio-accent)!important;text-decoration:underline;text-underline-offset:3px}
 .portfolio-body .folio .folio-evidence-context a:focus-visible{outline:2px solid var(--folio-accent);outline-offset:3px}
@@ -246,6 +248,17 @@
  .portfolio-body .folio .folio-evidence-date{grid-column:1;grid-row:3;justify-self:start;padding:0}
 }
 
+/* Checked dates sit beside the category on phones; known publication dates stay below the article. */
+@media(max-width:680px){
+ .portfolio-body .folio .folio-evidence-item>.folio-evidence-date-verified{
+  grid-column:1;grid-row:1;justify-self:end;align-self:center;display:flex;gap:5px;
+  padding:0;white-space:nowrap;text-align:right;line-height:1.35
+ }
+ .portfolio-body .folio .folio-evidence-item>.folio-evidence-date-verified span,
+ .portfolio-body .folio .folio-evidence-item>.folio-evidence-date-verified time{
+  display:inline;white-space:nowrap
+ }
+}
 /* At 320px, aspect-ratio plus 150px min-height can force project image links past their grid column. */
 @media (max-width: 560px) {
   .portfolio-body .folio .folio-project-image {

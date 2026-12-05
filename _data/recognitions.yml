@@ -397,6 +397,7 @@
   type: listing
   status: confirmed
   source: "NCASE Programs"
+  verified_at: "2026-12-05"
   title: "Space Atlas — interactive astronomy models"
   detail: "NCASE lists Space Atlas by Jihun Oh; a directory entry, not accreditation, endorsement or proven classroom use."
   detail_ko: "NCASE가 Jihun Oh의 Space Atlas를 자료 목록에 등재했습니다. 인증, 추천이나 실제 교실 사용을 입증하는 기록은 아닙니다."
