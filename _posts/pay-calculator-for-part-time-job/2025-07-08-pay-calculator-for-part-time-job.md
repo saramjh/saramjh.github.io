@@ -2,6 +2,8 @@
 title: "💰 시급이요 - 아르바이트 시급/근무/수입 계산기"
 description: "시급이요(Sigub)의 시급·근무 기록·급여 계산 화면과 과거 시급 적용 기능을 소개한 2025년 프로젝트 글입니다."
 date: 2025-07-08
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 tags: ["wage", "시급", "아르바이트", "급여계산기"]
 permalink: /pay-calculator-for-part-time-job/
 layout: default
@@ -165,7 +167,11 @@ npm run deploy:manual
 
 ### 5. 데이터베이스 스키마 (Supabase)
 
-애플리케이션에서 사용하는 주요 데이터베이스 테이블 스키마는 다음과 같습니다.
+아래는 이 글을 작성할 때 정리한 2025년 테이블 필드 요약입니다. 새 데이터베이스를 만들 때 그대로 적용할 스키마는 아닙니다.
+
+2026년 12월 5일 [원본 저장소 README](https://github.com/saramjh/szwagecalc/blob/b11ce3e588e77b41501269e05d09113bf724f729/README.md)와 대조한 결과, ID 설명에 차이가 있습니다. 이 글은 `hourly_rate_history.id`와 `work_records.id`를 `bigint`로 적었지만, 해당 README는 `uuid`로 표기합니다. `profiles`도 이 글에서는 `user_id`가 기본키인 반면 README에는 별도 `id` 기본키가 있습니다. 공개 문서만으로 실제 운영 Supabase 스키마를 확인할 수 없으므로 테이블 생성이나 데이터 이전 전에 해당 프로젝트의 스키마를 직접 확인해야 합니다.
+
+2026년 12월 3일 코드의 근무시간 계산과 시급 이력 테스트는 [별도 기술 기록](/sigub-payroll-boundaries-ko/)에서 확인할 수 있습니다.
 
 #### `jobs`
 
