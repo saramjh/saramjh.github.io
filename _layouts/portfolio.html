@@ -6,7 +6,8 @@ layout: compress
 {% include header.html %}
 <body data-theme="{{ site.mode }}" class="portfolio-body notransition">
   <script>try{if(localStorage.getItem('theme')==='light')document.body.removeAttribute('data-theme')}catch(e){}</script>
-  <a class="folio-skip-link" href="#main-content">Skip to main content</a>
+  {% assign portfolio_lang = page.lang | default: site.lang | default: 'en' %}
+  <a class="folio-skip-link" href="#main-content">{% if portfolio_lang == 'ko' or portfolio_lang == 'ko-KR' %}본문으로 건너뛰기{% else %}Skip to main content{% endif %}</a>
   {% include navbar.html %}
   <main class="folio" id="main-content" tabindex="-1" aria-label="{{ page.title | escape }}">{{ content }}</main>
   <div class="folio-footer"><div class="folio-footer-inner">{% include footer.html %}</div></div>

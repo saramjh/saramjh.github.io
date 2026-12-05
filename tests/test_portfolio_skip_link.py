@@ -11,7 +11,7 @@ class PortfolioSkipLinkTest(unittest.TestCase):
     def test_skip_link_is_first_interactive_element_before_navigation(self):
         self.assertEqual(LAYOUT.count('class="folio-skip-link"'), 1)
         self.assertLess(LAYOUT.index('href="#main-content"'), LAYOUT.index('{% include navbar.html %}'))
-        self.assertIn(">Skip to main content</a>", LAYOUT)
+        self.assertIn("본문으로 건너뛰기{% else %}Skip to main content{% endif %}</a>", LAYOUT)
 
     def test_link_target_is_unique_and_programmatically_focusable(self):
         self.assertEqual(LAYOUT.count('id="main-content"'), 1)

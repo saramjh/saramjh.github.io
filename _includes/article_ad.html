@@ -1,5 +1,5 @@
 {%- if site.google_adsense and jekyll.environment == 'production' and page.ads != false and page.date and page.redirect_to == nil -%}
-<aside class="blog-inline-ad" aria-label="Advertisement">
+<aside class="blog-inline-ad" aria-label="{% if page.lang == 'ko' or page.lang == 'ko-KR' %}광고{% else %}Advertisement{% endif %}">
   <ins class="adsbygoogle"
        style="display:block"
        data-ad-client="{{ site.google_adsense }}"
