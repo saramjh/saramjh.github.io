@@ -51,6 +51,8 @@ jobs:
         run: |
           node tests/tags_topic_filter_runtime.cjs
           node tests/tags_topic_filter_korean_runtime.cjs
+      - name: Test source-evidence worksheet local-only print and reset
+        run: node tests/koreaves_gis_evidence_worksheet_runtime.cjs
       - name: Test archive search progressive results and brand aliases
         run: |
           for suite in tests/archive_search_*runtime.cjs; do
@@ -105,6 +107,7 @@ jobs:
           python tests/analytics_tool_boundaries_browser.py
           python tests/portfolio_contact_selection_browser.py
           python tests/article_product_outbound_browser.py
+          python tests/koreaves_gis_evidence_worksheet_browser.py
       - name: Test post assets
         run: bundle exec ruby tests/post_assets_test.rb
       - uses: actions/upload-pages-artifact@v4
