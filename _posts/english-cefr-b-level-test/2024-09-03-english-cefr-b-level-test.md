@@ -10,7 +10,7 @@ image: /english-cefr-b-level-test/a.jpg
 legacy_asset_url: /posts/english-cefr-b-level-test/
 ---
 
-### CEFR B1-B2 영어 무료 학습 웹 어플리케이션
+## CEFR B1-B2 영어 무료 학습 웹 어플리케이션
 
 <img src="a.jpg" alt="CEFR B1-B2 영어 무료 학습 000">
 
@@ -20,7 +20,7 @@ legacy_asset_url: /posts/english-cefr-b-level-test/
 
 **CEFR B1-B2 영어 무료 학습**은 한국인을 대상으로 한 영어 학습 웹 애플리케이션입니다. 이 애플리케이션은 사용자가 CEFR(유럽언어공통참조기준) B1-B2 수준의 영어를 재미있게 학습할 수 있도록 돕는 것을 목표로 합니다. 퀴즈 형식의 문제를 풀면서 실용적인 영어 표현을 익히고, 학습한 내용을 바로 적용할 수 있습니다.
 
-#### 주요 기능
+### 주요 기능
 
 - **학습 목표 설정:** 학습할 문제의 수를 설정하고 학습을 시작할 수 있습니다.
 - **퀴즈 문제 풀이:** 각 문제는 사용자의 영어 실력을 테스트할 수 있는 질문과 답변 선택지를 포함합니다.
@@ -28,7 +28,7 @@ legacy_asset_url: /posts/english-cefr-b-level-test/
 - **결과 요약:** 퀴즈가 종료된 후 정답과 오답 개수, 문제 풀이에 소요된 총 시간과 평균 시간을 요약해 보여줍니다.
 - **오답 재학습:** 틀린 문제만 다시 풀어볼 수 있는 기능을 제공합니다.
 
-#### 파일 구조
+### 파일 구조
 
 ```bash
 .
@@ -41,7 +41,7 @@ legacy_asset_url: /posts/english-cefr-b-level-test/
     └── quiz.json       # 퀴즈 데이터가 담긴 JSON 파일
 ```
 
-#### 사용 방법
+### 사용 방법
 
 1. **학습 목표 설정:**
 
@@ -58,7 +58,7 @@ legacy_asset_url: /posts/english-cefr-b-level-test/
 4. **오답 재학습:**
    - 오답으로 기록된 문제들을 다시 풀어볼 수 있습니다.
 
-#### Links
+## Links
 
 - [CEFR B1-B2 영어 무료 학습](https://saramjh.github.io/englishFlashcardQuiz)
 - [Github Repository: CEFR B1-B2 영어 무료 학습](https://github.com/saramjh/englishFlashcardQuiz)

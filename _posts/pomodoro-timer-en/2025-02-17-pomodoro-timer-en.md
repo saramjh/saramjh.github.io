@@ -72,7 +72,7 @@ Contributions are welcome! If you find any bugs or have improvements, please cre
 
 This project is distributed under the MIT License.
 
-#### Links
+## Links
 
 - [pomodoro-timer-en](https://saramjh.github.io/pomodorotimerEN/)
 - [Github Repository: pomodoro-timer-en](https://github.com/saramjh/pomodorotimerEN/tree/main)

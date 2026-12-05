@@ -10,20 +10,20 @@ image: /screenshot-painter/screenshotpainter.JPG
 legacy_asset_url: /posts/screenshot-painter/
 ---
 
-### Capture & Craft Studio - Screenshot Painter
+## Capture & Craft Studio - Screenshot Painter
 
 <img src="screenshotpainter.JPG" alt="Capture & Craft Studio - Screenshot Painter">
 
 Capture & Craft Studio is a versatile web-based tool that allows users to create, edit, and enhance screenshots effortlessly. This project is perfect for office workers, educators, and collaborators who seek to elevate their digital content with customized visual stories.
 
-#### Needs
+### Needs
 
 - Who needs to draw on a screenshot.
 - Who wants to note on a screenshot.
 - Who wants to download noting on a screenshot as image file `jpg`, `png`, `gif` and `webp`.
 - Who wants to draw without installing painter program.
 
-#### Usage
+### Usage
 
 - **Brush Tool**: Click on the brush icon or press `B` to start drawing.
 - **Line Tool**: Click on the line icon or press `L` to draw straight lines.
@@ -37,7 +37,7 @@ Capture & Craft Studio is a versatile web-based tool that allows users to create
 - **Resize Canvas**: Adjust the width and height fields, then click apply to resize the canvas.
 - **Clear Canvas**: Click the clear canvas icon or press `R` to reset the canvas.
 
-#### Keyboard Shortcuts
+### Keyboard Shortcuts
 
 - `B` - Select Brush Tool
 - `L` - Select Line Tool
@@ -49,7 +49,7 @@ Capture & Craft Studio is a versatile web-based tool that allows users to create
 - `R` - Clear Canvas
 - `D` - Delete Selected Object
 
-#### Links
+## Links
 
 - [Capture & Craft Studio - Screenshot Painter](https://saramjh.github.io/ScreenshotMarker)
 - [Github Repository: Capture & Craft Studio - Screenshot Painter](https://github.com/saramjh/ScreenshotMarker)

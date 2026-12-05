@@ -51,7 +51,7 @@ The primary objectives of this tool are:
 
 The Squircle Simulator is a powerful tool for anyone interested in geometry. Whether you're a student, educator, researcher, or designer, this platform offers a unique way to explore and understand the fascinating world of squircles. We invite you to try out the Squircle Simulator and discover the endless possibilities of this intriguing geometric shape.
 
-#### Links
+## Links
 
 - [Squircle Simulator](https://saramjh.github.io/SquircleSimulator)
 - [Github Repository: Squircle Simulator](https://github.com/saramjh/SquircleSimulator)

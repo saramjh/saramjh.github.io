@@ -77,7 +77,7 @@ class SigubScreenshotAltAccessibility(unittest.TestCase):
         self.assertIn("npm run deploy:manual", TEXT)
 
     def test_instructions_and_user_features_remain_visible(self):
-        for term in ("### 🚀 **바로가기**", "### ✨ **주요 특징**", "### 🚀 **사용법**", "### 📱 **휴대폰에서 홈 화면에 추가하는 방법**"):
+        for term in ("## 🚀 **바로가기**", "## ✨ **주요 특징**", "## 🚀 **사용법**", "## 📱 **휴대폰에서 홈 화면에 추가하는 방법**"):
             with self.subTest(term=term):
                 self.assertIn(term, TEXT)
 
