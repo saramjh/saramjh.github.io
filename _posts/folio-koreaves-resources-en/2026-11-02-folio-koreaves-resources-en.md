@@ -3,24 +3,24 @@ layout: milestone
 portfolio_ui: true
 published: true
 date: 2026-11-02
-modified: 2026-12-03
-last_modified_at: 2026-12-03
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 lang: en
 alternate_lang: ko
 alternate_url: /koreaves-external-resources-ko/
 permalink: /koreaves-external-resources-en/
 title: "Where KoreAves appears in international birding and geodata resources"
-description: "KoreAves listings in birding and geodata resources, plus a fact-check contribution to Daily Korea's Suncheon Bay guide, with source and use limits."
+description: "KoreAves in EGU education, birding and geodata resources, with original source links, practical GIS activities and clear evidence limits."
 kicker: "KoreAves / independent listings"
 image: /assets/images/portfolio/koreaves-desktop.jpg
 image_alt: "Actual KoreAves website displayed in a desktop browser"
 image_caption: "KoreAves public interface. The independent directory listings are documented in the source links below."
 project_id: koreaves
-evidence_ids: [beary-resource, wli-migratory-birds-koreaves, nzbirds-resource, fmhy-resource, kartoza-awesome-geodata-koreaves, awesome-interactive-earth-viz-regional-koreaves-merged, fatbirder-koreaves-republic-of-korea, nav-ai-koreaves-directory, birdalbum-koreaves-further-reading, kantorilode-koreaves-legacy-links, greenus-koreaves-community-tool, gbif-literature]
+evidence_ids: [beary-resource, wli-migratory-birds-koreaves, nzbirds-resource, fmhy-resource, kartoza-awesome-geodata-koreaves, awesome-interactive-earth-viz-regional-koreaves-merged, fatbirder-koreaves-republic-of-korea, nav-ai-koreaves-directory, birdalbum-koreaves-further-reading, kantorilode-koreaves-legacy-links, greenus-koreaves-community-tool, egu-koreaves-regional-gis-educational-resource, gbif-literature]
 tags: [KoreAves, biodiversity, portfolio, milestones, birding]
 ---
 
-An independent project can be available on the web for months without being particularly discoverable. One useful indication of progress is when **someone else's resource index provides a way to find it**. That has happened for KoreAves, the bird evidence atlas I have been developing for South Korea.
+The **European Geosciences Union (EGU) now has a public educational resource entry for KoreAves**, linking to the original guide. I verified the entry on December 5, 2026; EGU does not show when it first went online. I developed the atlas so a reader can move from a regional bird record to the source behind it. The catalogue entry describes that same path as a way to practise interpreting geospatial evidence.
 
 This is a record of what I can actually verify—not a claim of institutional partnership, scientific approval or measurable traffic growth.
 
@@ -34,7 +34,7 @@ The atlas covers a reference of 597 species and 20 subspecies, 617 taxa in total
 
 ## Where the project appears
 
-Eleven public source pages link readers to KoreAves, with different audiences and publication status:
+Twelve public source pages link readers to KoreAves, with different audiences and publication status:
 
 - **[Beary Birding](https://www.bearybirding.com/resources)** includes KoreAves under *Online Field Guides*, alongside other bird-reference tools. This is an external resource listing, not a review or formal endorsement.
 - **[Wetland Link International (WLI) — Migratory birds](https://wli.wwt.org.uk/resources/priority-theme-resources/migratory-birds/)** (wli-migratory-birds-koreaves): The resource page describes KoreAves as a way to explore Korean bird records in English while keeping the underlying evidence visible. It links directly to [the original atlas](https://koreaves.com/). This is a public resource link, not WLI membership, a partnership, endorsement or measured use.
@@ -47,9 +47,10 @@ Eleven public source pages link readers to KoreAves, with different audiences an
 
 - **[Bird Album — South Korea](https://birdalbum.com/countries/kr/)** (birdalbum-koreaves-further-reading) includes KoreAves as a *Further reading* link to the live atlas. I checked that same link in four public editions: [English](https://birdalbum.com/countries/kr/), [Korean](https://birdalbum.com/ko/countries/kr/), [Japanese](https://birdalbum.com/ja/countries/kr/) and [French](https://birdalbum.com/fr/countries/kr/). This is one inclusion presented in several languages, not four separate endorsements.
 - **[GREENUS Resources & Tools](https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201)** (greenus-koreaves-community-tool) lists KoreAves as a *Mapping Tool* created independently by Jihun Oh, under its *Learning* pillar. The entry suggests using documented bird records to discuss what a coloured region means, where the evidence comes from and what gaps cannot tell us. That is a publicly visible resource listing, not evidence of a partnership or measured classroom use. Its **Open Tool** button currently points to the old `/explorer/` path (HTTP 404); the [working KoreAves GIS explorer](https://koreaves.com/gis/) and [methodology](https://koreaves.com/methodology/) provide a direct route to the actual tool.
+- **[European Geosciences Union (EGU) — educational resources](https://www.egu.eu/education/resources/595/koreaves-explore-south-korean-bird-evidence-using-regional-gis/)** (egu-koreaves-regional-gis-educational-resource) has a public KoreAves entry under *Biogeosciences (BG)* and *Earth and Space Science Informatics (ESSI)*. It lists an English-language classroom resource for ages **16–18 and 18+**, linking to the [original KoreAves guide](https://koreaves.com/guide/). The suggested activity is to examine regional GIS records, open their sources and discuss why missing records do not prove absence. The page shows no first-publication date or measured classroom use; a resource listing is not an EGU certification or endorsement.
 - **[Kantorilode's Birds of Japan links](https://kantorilode.com/links.html)** (kantorilode-koreaves-legacy-links) now include a *SOUTH KOREAN BIRDING* link directly to [KoreAves](https://koreaves.com/) on the primary domain and the [web.app page](https://kantorilode.web.app/links.html). Both were verified on November 15, 2026. The older [Weebly directory](https://kantorilode.weebly.com/links.html) still labels the entry *KOREAVES (South Korean bird database)*. This corrects my earlier statement that the primary domain had no link. The three addresses are one resource directory, not separate endorsements or proof of visits.
 
-The lists serve different readers. GREENUS places the map in an environmental data-literacy context. The relevant engineering work was to connect each regional display to the evidence that supports it. An educator can use that connection to ask why a recorded occurrence is not a population estimate and why an uncoloured region does not prove absence. I have not measured actual use of the tool in classrooms.
+The lists serve different readers. GREENUS places the map in an environmental data-literacy context, while EGU describes a classroom activity for older learners. To try the question yourself, select one bird in the [KoreAves GIS](https://koreaves.com/gis/), compare the records shown for two administrative regions, then follow an original source before drawing a conclusion. **What can you say about the documented records, and what can you not say about the bird's abundance or absence?** This is a practical use of the evidence links I built, not a result from a measured lesson.
 
 Bird Album's country reference offers a bird-information route alongside the older software and geodata directories. Bird Album's [data-source explanation](https://birdalbum.com/about/) uses IOC World Bird List 15.2, while the [KoreAves dataset notes](https://koreaves.com/dataset/) describe a Korean national checklist foundation. A link between the projects does not make their taxon concepts identical. None of these listings measures actual reader visits to KoreAves.
 
@@ -67,7 +68,7 @@ That distinction matters because the words *indexed*, *listed*, *published* and 
 
 ## A published project Q&A beyond the resource lists
 
-On November 29, 2026, [Ecolyst published a KoreAves Q&A](https://ecolyst.org/koreaves) about reading source-linked bird records and the limits of regional occurrence maps. It is a **public project profile**, separate from the eleven resource-directory links above. The [English developer note](/koreaves-ecolyst-public-qa-en/) gives readers a way to check those explanations against the live GIS view.
+On November 29, 2026, [Ecolyst published a KoreAves Q&A](https://ecolyst.org/koreaves) about reading source-linked bird records and the limits of regional occurrence maps. It is a **public project profile**, separate from the twelve resource-directory links above. The [English developer note](/koreaves-ecolyst-public-qa-en/) gives readers a way to check those explanations against the live GIS view.
 
 ## What this changes—and what it does not
 

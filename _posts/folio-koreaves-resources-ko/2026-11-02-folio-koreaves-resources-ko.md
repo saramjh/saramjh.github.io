@@ -3,24 +3,24 @@ layout: milestone
 portfolio_ui: true
 published: true
 date: 2026-11-02
-modified: 2026-12-03
-last_modified_at: 2026-12-03
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 lang: ko
 alternate_lang: en
 alternate_url: /koreaves-external-resources-en/
 permalink: /koreaves-external-resources-ko/
 title: "KoreAves가 해외 탐조·지리공간 자료 목록에 소개되기까지"
-description: "해외 탐조·지리공간 자료 목록의 KoreAves 등재와 Daily Korea 순천만 안내의 지도 설명 검토를 원문 근거와 함께 기록한다."
+description: "EGU 교육 자료와 해외 탐조·지리공간 목록에 수록된 KoreAves의 출처와 지역 기록 해석 활동을 원문 근거로 확인한다."
 kicker: "KoreAves / 해외 자료 목록"
 image: /assets/images/portfolio/koreaves-desktop.jpg
 image_alt: "KoreAves 조류 데이터 사이트의 실제 데스크톱 화면"
 image_caption: "직접 개발한 KoreAves의 화면. 외부 등재 여부는 본문과 하단의 원문 링크에서 확인할 수 있습니다."
 project_id: koreaves
-evidence_ids: [beary-resource, wli-migratory-birds-koreaves, nzbirds-resource, fmhy-resource, kartoza-awesome-geodata-koreaves, awesome-interactive-earth-viz-regional-koreaves-merged, fatbirder-koreaves-republic-of-korea, nav-ai-koreaves-directory, birdalbum-koreaves-further-reading, kantorilode-koreaves-legacy-links, greenus-koreaves-community-tool, gbif-literature]
+evidence_ids: [beary-resource, wli-migratory-birds-koreaves, nzbirds-resource, fmhy-resource, kartoza-awesome-geodata-koreaves, awesome-interactive-earth-viz-regional-koreaves-merged, fatbirder-koreaves-republic-of-korea, nav-ai-koreaves-directory, birdalbum-koreaves-further-reading, kantorilode-koreaves-legacy-links, greenus-koreaves-community-tool, egu-koreaves-regional-gis-educational-resource, gbif-literature]
 tags: [KoreAves, 개발회고, 포트폴리오, 조류데이터, 해외등재]
 ---
 
-개인 프로젝트를 공개하는 일과, 다른 사람이 그 프로젝트를 **찾을 수 있는 경로가 생기는 일**은 다르다. 한국의 조류 기록을 다루는 [KoreAves](https://koreaves.com/)를 개발하면서 해외 조류 정보 목록과 교육 리소스 페이지에 프로젝트가 연결되는 사례를 확인했다.
+**유럽지구과학연합(EGU)의 공개 교육 자료 목록에 KoreAves가 등록되어 있다.** 원문은 직접 만든 [KoreAves](https://koreaves.com/) 가이드를 연결하고, 지역별 조류 기록과 출처를 살피는 활동으로 소개한다. 2026년 12월 5일 해당 페이지를 확인했지만, EGU가 처음 게시한 날짜는 표시돼 있지 않다. 기록에서 원출처로 이동할 수 있게 설계한 것이 이번 등재에서 설명하는 핵심 기능이다.
 
 이 글에서는 확인 가능한 페이지를 중심으로 기록한다. 외부 링크가 있다는 사실을 특정 기관의 공식 협약, 학술적 검증 또는 실사용자 증가로 확대해 해석하지 않는다.
 
@@ -32,7 +32,7 @@ KoreAves는 한국 조류의 이름과 분류, 지역별 출현 기록, 데이�
 
 ![실제 KoreAves 사이트 화면](/assets/images/portfolio/koreaves-desktop.jpg)
 
-## 외부에서 확인되는 열한 가지 연결
+## 외부에서 확인되는 열두 가지 연결
 
 - **[Beary Birding](https://www.bearybirding.com/resources)**: *Online Field Guides* 항목에서 KoreAves를 소개한다. 해당 페이지에는 다른 국제 조류 관찰 도구도 함께 정리되어 있다.
 - **[Wetland Link International(WLI)의 철새 자료](https://wli.wwt.org.uk/resources/priority-theme-resources/migratory-birds/)** (wli-migratory-birds-koreaves): *Migratory birds* 자료 페이지에서 KoreAves를 한국 조류 기록을 영어로 살펴보면서 원출처를 확인할 수 있는 사이트로 소개하고 [공식 홈페이지](https://koreaves.com/)에 직접 연결한다. 외부 자료 페이지의 수록 사실이며, WLI 회원 자격이나 기관의 공식 제휴·추천을 의미하지 않는다.
@@ -45,9 +45,10 @@ KoreAves는 한국 조류의 이름과 분류, 지역별 출현 기록, 데이�
 
 - **[Bird Album 한국 페이지](https://birdalbum.com/countries/kr/)** (birdalbum-koreaves-further-reading): *Further reading* 항목에서 KoreAves 공식 사이트를 연결한다. 실제 공개 화면에서 [영어](https://birdalbum.com/countries/kr/), [한국어](https://birdalbum.com/ko/countries/kr/), [일본어](https://birdalbum.com/ja/countries/kr/), [프랑스어](https://birdalbum.com/fr/countries/kr/) 네 언어판의 링크를 확인했다. 네 언어에서 보인다고 별도 추천 네 건으로 계산하지 않는다.
 - **[GREENUS Resources & Tools](https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201)** (greenus-koreaves-community-tool): KoreAves가 독립 개발자 Jihun Oh의 *Mapping Tool*로 등록돼 있다. 자료 설명은 조류 관찰 근거를 지도로 살피고, 기록의 빈칸과 출처를 질문하는 환경 데이터 읽기 활동을 제안한다. *LEAF Pillars*에는 *Learning*으로 분류돼 있다. 이 등재는 공개된 교육 자료 목록에 관한 사실이며 실제 수업 도입이나 기관의 공식 검증을 뜻하지 않는다. 원문 페이지의 **Open Tool** 버튼은 현재 이전 `/explorer/` 경로(HTTP 404)를 사용하므로, [작동하는 KoreAves GIS 탐색기](https://koreaves.com/gis/)로 직접 이동해 [지도 표현 기준](https://koreaves.com/methodology/)을 함께 확인할 수 있다.
+- **[유럽지구과학연합(EGU)의 교육 자료 목록](https://www.egu.eu/education/resources/595/koreaves-explore-south-korean-bird-evidence-using-regional-gis/)** (egu-koreaves-regional-gis-educational-resource): KoreAves가 *생물지구과학(BG)* 및 *지구·우주과학 정보학(ESSI)* 관련 자료로 수록돼 있다. 원문은 영어로 이용하는 **16~18세·성인 대상 교실 활동**으로 분류하며 [KoreAves 가이드](https://koreaves.com/guide/)를 연결한다. 지역별 GIS 기록과 출처를 비교하고 기록의 공백을 생물학적 부재로 해석하지 않도록 토론하는 용도다. 최초 수록일이나 실제 수업 적용 실적은 표시되지 않았고, EGU의 인증이나 공식 추천을 뜻하지 않는다.
 - **[Kantorilode의 Birds of Japan 링크 목록](https://kantorilode.com/links.html)** (kantorilode-koreaves-legacy-links): 2026년 11월 15일, 기본 도메인과 [web.app 페이지](https://kantorilode.web.app/links.html)에서 *SOUTH KOREAN BIRDING*이라는 링크가 [KoreAves](https://koreaves.com/)로 연결되는 것을 직접 확인했다. [기존 Weebly 목록](https://kantorilode.weebly.com/links.html)에는 *KOREAVES (South Korean bird database)*라는 이름으로 남아 있다. 이전에 기본 도메인에는 링크가 없다고 적었던 부분을 바로잡는다. 같은 목록의 여러 주소를 별도 등재나 실제 방문으로 계산하지 않는다.
 
-각 목록의 독자는 다르다. 특히 GREENUS에서는 출처를 추적할 수 있도록 설계한 GIS가 교육용 데이터 문해력 활동의 예시로 제시된다. 개발자로서 구현한 것은 지도 색만이 아니라 **어떤 기록이 그 색을 뒷받침하는지 사용자가 확인할 수 있는 경로**다. 교육자는 지도에서 색이 있는 지역과 빈 지역을 비교하고, 기록의 존재와 새의 개체 수를 구분하는 질문을 만들 수 있다. 이런 활용 가능성과 실제 수업에서의 사용 실적은 구분한다.
+자료 목록마다 독자는 다르다. GREENUS는 환경 데이터 문해력의 예시로, EGU는 고연령 학습자의 교실 활동으로 KoreAves를 소개한다. 직접 검토하려면 [KoreAves GIS](https://koreaves.com/gis/)에서 새 한 종을 선택해 광역 행정구역 두 곳의 기록을 비교하고, 각 기록의 원출처를 열어본다. 그다음 **지도에 표시된 기록으로 확인할 수 있는 것과 개체 수·실제 부재에 관해 판단할 수 없는 것**을 나눠 적어볼 수 있다. 이는 내가 구현한 출처 추적 기능을 활용하는 예시이며, 실제 수업에서 측정된 학습 성과는 아니다.
 
 Bird Album의 국가별 조류 정보 페이지는 기존 소프트웨어·지리공간 자료 목록과 다른 방식으로 KoreAves를 발견할 경로다. [Bird Album의 자료 설명](https://birdalbum.com/about/)은 IOC 15.2 목록을 사용한다고 밝히고, [KoreAves 데이터 설명](https://koreaves.com/dataset/)은 한국 국가목록을 기준으로 한다. 두 사이트가 연결됐다고 동일한 분류 개념을 적용한다는 뜻은 아니다. 링크를 통한 실제 방문이나 사용자 수는 확인되지 않았다. 최초 게재일 근거가 없는 항목에는 날짜를 붙이지 않았다.
 
@@ -65,7 +66,7 @@ Bird Album의 국가별 조류 정보 페이지는 기존 소프트웨어·지�
 
 ## 자료 목록과 별도로 공개된 Q&A
 
-2026년 11월 29일, [Ecolyst에 KoreAves 소개 Q&A](https://ecolyst.org/koreaves)가 게시됐다. 지역별 관찰 근거를 표시하는 지도를 어떻게 해석하고, 기록과 개체 수를 왜 구분해야 하는지 설명한다. 위의 열한 개 자료 목록과 성격이 다른 **공개 프로젝트 소개**다. [한국어 개발 기록](/koreaves-ecolyst-public-qa-ko/)에는 실제 GIS 화면에서 출처를 확인하는 방법을 정리했다.
+2026년 11월 29일, [Ecolyst에 KoreAves 소개 Q&A](https://ecolyst.org/koreaves)가 게시됐다. 지역별 관찰 근거를 표시하는 지도를 어떻게 해석하고, 기록과 개체 수를 왜 구분해야 하는지 설명한다. 위의 열두 개 자료 목록과 성격이 다른 **공개 프로젝트 소개**다. [한국어 개발 기록](/koreaves-ecolyst-public-qa-ko/)에는 실제 GIS 화면에서 출처를 확인하는 방법을 정리했다.
 
 ## 무엇을 얻었고, 아직 무엇을 모르는가
 
