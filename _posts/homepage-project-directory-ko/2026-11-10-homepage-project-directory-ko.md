@@ -47,4 +47,4 @@ published: true
 
 이 결과가 확인해 주는 범위는 디렉터리와 아이콘 파일의 공개 경로 응답까지다. 검색엔진 색인, 실제 방문자 수, 링크 클릭과 각 프로젝트의 이용량은 별도 데이터로 확인해야 한다. 디렉터리 링크의 클릭 수를 집계한 날짜별 보고서는 아직 조회하지 않았다.
 
-현재 디렉터리는 [홈페이지](https://saramjh.github.io/)에서 볼 수 있다. 프로젝트별 설명은 [포트폴리오](/portfolio/)와 [외부 성과 아카이브](/portfolio/recognition/)에서 이어서 확인할 수 있다. 앞선 [포트폴리오 브라우저 테스트 개발일지](/portfolio-evidence-release-qa-ko/)에는 목록 데이터가 바뀌었을 때 테스트를 함께 수정한 과정이 정리돼 있다.
+현재 디렉터리는 [홈페이지](https://saramjh.github.io/)에서 볼 수 있다. 프로젝트별 설명은 [포트폴리오](/portfolio/)와 [외부 성과 아카이브](/portfolio/recognition/ko/)에서 이어서 확인할 수 있다. 앞선 [포트폴리오 브라우저 테스트 개발일지](/portfolio-evidence-release-qa-ko/)에는 목록 데이터가 바뀌었을 때 테스트를 함께 수정한 과정이 정리돼 있다.

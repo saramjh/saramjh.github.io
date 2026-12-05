@@ -50,4 +50,4 @@ Spoonie 공식 사이트와 직접 링크에 이어, 이제 [Web Apps Directory 
 
 레시피를 발견한 사람이 실제로 만들고, 자신의 기록을 남기고, 다음 요리를 찾으러 돌아오는지 살펴보려 한다. 원본과 요리 경험을 연결한 구조가 반복 사용에 도움이 되는지는 이런 실제 흐름이 있어야 판단할 수 있다.
 
-[Web Apps Directory 원문](https://webapps.directory/directory/spooniespoonie), [LaunchFree.io 원문](https://launchfree.io/listings/spoonie.html)과 [외부 성과 원본 목록](/portfolio/recognition/)에서 등재 사실을 확인할 수 있다. Recipe와 Recipeed 구조를 처음 설계한 과정은 [Spoonie 요리 SNS 개발일지](/spoonie-social-cooking-early-users/)에 정리했다. [실제 Spoonie](https://spoonie.kr/)에서 현재 제공되는 기능도 확인할 수 있다.
+[Web Apps Directory 원문](https://webapps.directory/directory/spooniespoonie), [LaunchFree.io 원문](https://launchfree.io/listings/spoonie.html)과 [외부 성과 원본 목록](/portfolio/recognition/ko/)에서 등재 사실을 확인할 수 있다. Recipe와 Recipeed 구조를 처음 설계한 과정은 [Spoonie 요리 SNS 개발일지](/spoonie-social-cooking-early-users/)에 정리했다. [실제 Spoonie](https://spoonie.kr/)에서 현재 제공되는 기능도 확인할 수 있다.

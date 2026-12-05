@@ -76,7 +76,7 @@ HTML 문서를 만들 때 필요한 HTML 이스케이프까지 없앤 것은 아
 | Earth's 23.5° | 일반 글 1건 |
 | Spoonie | 일반 글 41건 중 10건 먼저 표시, 추가 보기 가능 |
 
-[외부 성과 원문 목록](/portfolio/recognition/)으로 가는 링크도 유지됐다.
+[외부 성과 원문 목록](/portfolio/recognition/ko/)으로 가는 링크도 유지됐다.
 
 ## 무엇을 확인했는가
 
