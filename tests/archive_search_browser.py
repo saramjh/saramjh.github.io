@@ -1,5 +1,6 @@
 """Rendered archive search, browse fallback, reload and index-failure regression."""
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -209,16 +210,49 @@ with sync_playwright() as p:
                 "글" if korean else "Articles"
             )
             field.fill("시급이요")
-            reader.locator("#search-results a").first.wait_for(state="visible")
-            assert reader.locator("#search-results a").first.get_attribute("href") == (
-                "/pay-calculator-for-part-time-job/"
-            ), "original source result must not change when localizing UI"
+            source_links = reader.locator("#search-results a")
+            source_links.first.wait_for(state="visible")
+            found_urls = source_links.evaluate_all(
+                "links => links.map(link => link.getAttribute('href'))"
+            )
+            # New dated source articles may match the same project name.
+            # Both locale modes must still expose the original product article,
+            # with original source URLs and no translated replacement links.
+            assert "/pay-calculator-for-part-time-job/" in found_urls, (
+                "original Sigub source article disappeared from archive", locale, width
+            )
+            assert "/sigub-payroll-boundaries-ko/" in found_urls, (
+                "new Korean Sigub article missing from Korean-title query", locale, width
+            )
             status = reader.locator("#search-result-status")
-            assert status.inner_text() == (
-                "확인된 외부 기록: 0건. 글: 전체 1건 중 1건 표시."
-                if korean else "Verified external records: 0. Articles: 1 of 1."
+            text = status.inner_text()
+            pattern = (
+                r"확인된 외부 기록: 0건\. 글: 전체 (\d+)건 중 (\d+)건 표시\."
+                if korean else r"Verified external records: 0\. Articles: (\d+) of (\d+)\."
+            )
+            counts = re.fullmatch(pattern, text)
+            assert counts, ("localized count changed", locale, width, text)
+            shown, total = (
+                (int(counts.group(2)), int(counts.group(1)))
+                if korean else (int(counts.group(1)), int(counts.group(2)))
+            )
+            assert shown == len(found_urls) and total >= shown, (
+                "result counts differ from original source links", locale, width
             )
             assert status.get_attribute("lang") == ("ko" if korean else None)
+            # The English source has the project's Latin name, and remains
+            # discoverable regardless of which UI language is active.
+            field.fill("Sigub")
+            latin_urls = reader.locator("#search-results a").evaluate_all(
+                "links => links.map(link => link.getAttribute('href'))"
+            )
+            assert {
+                "/sigub-payroll-boundaries-en/",
+                "/sigub-payroll-boundaries-ko/",
+                "/pay-calculator-for-part-time-job/",
+            }.issubset(latin_urls), (
+                "source language records missing from original brand query", locale, width
+            )
             field.fill("AI")
             more = reader.locator("#search-more-articles")
             more.wait_for(state="visible")
