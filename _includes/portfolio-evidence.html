@@ -15,8 +15,12 @@
       {% when 'spoonie' %}{% assign record_project_icon = '/assets/images/project-icons/spoonie.png' %}{% assign record_project_name = 'Spoonie' %}
       {% when 'scratch-lottery' %}{% assign record_project_icon = '/assets/images/project-icons/scratch-lottery.svg' %}{% assign record_project_name = 'Scratch Lottery' %}
     {% endcase %}
+    {% assign folio_display_verified_at = false %}
+    {% if page.url contains '/portfolio/recognition/' and record.verified_at %}
+      {% assign folio_display_verified_at = true %}
+    {% endif %}
     {% assign proof_count = proof_count | plus: 1 %}
-    <li class="folio-evidence-item{% unless record.date %} folio-evidence-item-no-date{% endunless %}" id="evidence-{{ record.id | escape }}" data-evidence-id="{{ record.id | escape }}" data-evidence-type="{{ record.type | escape }}" data-evidence-project="{{ record.project | escape }}">
+    <li class="folio-evidence-item{% unless record.date or folio_display_verified_at %} folio-evidence-item-no-date{% endunless %}" id="evidence-{{ record.id | escape }}" data-evidence-id="{{ record.id | escape }}" data-evidence-type="{{ record.type | escape }}" data-evidence-project="{{ record.project | escape }}">
       <span class="folio-evidence-kind">{% if folio_locale_ko %}{% case record.type %}{% when 'publication' %}외부 게재{% when 'coverage' %}외부 소개{% when 'citation' %}자료 인용{% when 'listing' %}자료 목록 등재{% when 'dataset_record' %}자료 목록 기록{% when 'collaboration' %}협업{% endcase %}{% else %}{% case record.type %}{% when 'publication' %}Publication{% when 'coverage' %}Third-party feature{% when 'citation' %}Source citation{% when 'listing' %}Directory listing{% when 'dataset_record' %}Data record{% when 'collaboration' %}Collaboration{% endcase %}{% endif %}</span>
       <div class="folio-evidence-main">
         <p class="folio-evidence-source">{% if record_project_icon != '' %}<img class="folio-evidence-project-mark" src="{{ record_project_icon | relative_url }}" alt="{{ record_project_name | escape }} {% if folio_locale_ko %}프로젝트 아이콘{% else %}project icon{% endif %}" width="22" height="22" loading="lazy" decoding="async">{% endif %}{{ record.source | escape }} <span class="folio-dot-sep" aria-hidden="true">·</span> {% if folio_locale_ko %}{% case record.type %}{% when 'publication' %}원고 또는 자료 게재{% when 'coverage' %}외부 작성 기사{% when 'citation' %}외부 기사에서 자료 인용{% when 'listing' %}외부 자료 등재{% when 'dataset_record' %}카탈로그 항목{% when 'collaboration' %}근거가 있는 협업{% endcase %}{% else %}{% case record.type %}{% when 'publication' %}Published contribution{% when 'coverage' %}External article{% when 'citation' %}External editorial source{% when 'listing' %}External listing{% when 'dataset_record' %}Catalogue record{% when 'collaboration' %}Documented collaboration{% endcase %}{% endif %}</p>
@@ -35,7 +39,14 @@
           {% endif %}
         </p>
       </div>
-      {% if record.date %}<time class="folio-evidence-date" datetime="{{ record.date }}">{% if folio_locale_ko %}{{ record.date | date: '%Y년 %-m월 %-d일' }}{% else %}{{ record.date | date: '%b %-d, %Y' }}{% endif %}</time>{% endif %}
+      {% if record.date %}
+        <time class="folio-evidence-date" datetime="{{ record.date }}">{% if folio_locale_ko %}{{ record.date | date: '%Y년 %-m월 %-d일' }}{% else %}{{ record.date | date: '%b %-d, %Y' }}{% endif %}</time>
+      {% elsif folio_display_verified_at %}
+        <div class="folio-evidence-date folio-evidence-date-verified">
+          <span>{% if folio_locale_ko %}확인일{% else %}Checked{% endif %}</span>
+          <time datetime="{{ record.verified_at | escape }}">{{ record.verified_at | escape }}</time>
+        </div>
+      {% endif %}
     </li>
     {% endif %}
   {% endif %}

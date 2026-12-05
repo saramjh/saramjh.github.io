@@ -92,7 +92,7 @@ class EvidenceContextLinksTest(unittest.TestCase):
         tablet_rules = css[start:end]
         include = INCLUDE.read_text(encoding="utf8")
         self.assertIn(
-            'class="folio-evidence-item{% unless record.date %} folio-evidence-item-no-date{% endunless %}"',
+            'class="folio-evidence-item{% unless record.date or folio_display_verified_at %} folio-evidence-item-no-date{% endunless %}"',
             include,
         )
         self.assertRegex(
