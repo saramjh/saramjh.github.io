@@ -441,6 +441,19 @@
   case_en: "/spoonie-webapps-directory-en/"
   url: "https://launchfree.io/listings/spoonie.html"
 
+- id: disquiet-spoonie-product-profile
+  project: spoonie
+  type: listing
+  status: confirmed
+  source: "Disquiet"
+  title: "Spoonie (스푸니)"
+  detail: "Disquiet hosts a Spoonie product profile managed by DevTestudinidae, with a link to the live Spoonie website. This is separate from the developer's article. The initial listing date and product-use figures are not given."
+  detail_ko: "Disquiet에서 DevTestudinidae가 관리하는 Spoonie 제품 프로필과 실제 서비스 링크를 확인할 수 있습니다. 기존 개발 회고 글과는 다른 페이지입니다. 최초 등록일과 이용 실적은 표시되지 않습니다."
+  case_ko: "/spoonie-disquiet-first-record-ko/"
+  case_en: "/spoonie-disquiet-first-record-en/"
+  url: "https://next.disquiet.io/products/spoonie"
+  verified_at: "2026-12-05"
+
 - id: disquiet-spoonie-first-record
   project: spoonie
   type: publication
