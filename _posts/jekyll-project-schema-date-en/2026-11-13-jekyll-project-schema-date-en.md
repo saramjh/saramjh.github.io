@@ -48,7 +48,9 @@ The snippets above show the decision order. [The exact merged diff](https://gith
 
 Each project case is a `WebPage` whose `mainEntity` is a `WebApplication`. I bind the application's name, summary, website, image, and author to the page's existing front matter rather than copying those fields into a second manually maintained list.
 
-The optional `subjectOf` entries refer to source-verified external *directory listings* already recorded in the site data. They are separate `WebPage` objects, not endorsements, reviews, star ratings, or partner claims. The deployed source has five such entries for [KoreAves](/portfolio/koreaves/), one for [Space Atlas](/portfolio/space-atlas/), and two for [Spoonie](/portfolio/spoonie/). Those are counts of existing references in the schema, not new placements.
+The optional `subjectOf` entries refer to source-verified external *directory listings* recorded in the site data. They are separate `WebPage` objects, not endorsements, reviews, star ratings, or partner claims. **In the November 13, 2026 deployment**, there were five such entries for [KoreAves](/portfolio/koreaves/), one for [Space Atlas](/portfolio/space-atlas/), and two for [Spoonie](/portfolio/spoonie/). Those were counts of existing references in that deployment, not new placements.
+
+**Source check, December 5, 2026:** I checked the live `WebApplication.subjectOf` output again. It now contains 12 source-page references for KoreAves, 11 for Space Atlas, and three for Spoonie. The Spoonie references include a [Disquiet product profile](https://next.disquiet.io/products/spoonie) managed by DevTestudinidae, distinct from the earlier Disquiet developer article. The counts describe links present in the current structured data. They do not establish independent recommendations, readership, signups, or the dates when any source first listed a project.
 
 ## How I checked the result
 
