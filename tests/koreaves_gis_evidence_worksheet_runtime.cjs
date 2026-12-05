@@ -10,7 +10,7 @@ for (const emptyLabel of ['(not recorded)', '(미기록)']) {
     .map(id => ({id,value:''}));
   const previews = fields.map(f => ({id:f.id, textContent:'',getAttribute(k){assert.equal(k,'data-preview-for');return f.id;}}));
   const form = {
-    attrs:{},setAttribute(k,v){this.attrs[k]=v;},
+    attrs:{},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},
     getAttribute(k){assert.equal(k,'data-empty-label');return emptyLabel;},
     querySelectorAll(sel){assert.equal(sel,'[data-preview-for]');return previews;},
     contains(field){return fields.includes(field);},
@@ -32,8 +32,17 @@ for (const emptyLabel of ['(not recorded)', '(미기록)']) {
   fields[5].value='Qualifying published record, not a population count.';
   winListeners.beforeprint();
   assert.equal(previews[5].textContent,fields[5].value);
+  buttons['[data-action="print-blank"]'].click();
+  assert.equal(window.printCount,1,'blank print is triggered once');
+  assert.equal(form.attrs['data-print-mode'],'blank','blank paper must be selected');
+  assert.equal(fields[0].value,'붉은머리오목눈이','blank print must preserve handwritten progress');
+  assert.equal(previews[0].textContent,'붉은머리오목눈이','blank print cannot replace filled notes');
+  winListeners.afterprint();
+  assert.equal(form.attrs['data-print-mode'],undefined,'cancelled print must restore normal mode');
+  buttons['[data-action="print-blank"]'].click();
   buttons['[data-action="print"]'].click();
-  assert.equal(window.printCount,1,'print is triggered once');
+  assert.equal(window.printCount,3,'completed print is triggered independently');
+  assert.equal(form.attrs['data-print-mode'],undefined,'completed copy must show filled responses');
   buttons['[data-action="clear"]'].click();
   assert.equal(fields.every(x=>x.value===''),true);
   assert.equal(previews.every(x=>x.textContent===emptyLabel),true,'reset refreshes print placeholders');
