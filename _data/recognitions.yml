@@ -206,6 +206,18 @@
   url: "https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201"
   case_ko: "/koreaves-external-resources-ko/"
   case_en: "/koreaves-external-resources-en/"
+- id: egu-koreaves-regional-gis-educational-resource
+  project: koreaves
+  type: listing
+  status: confirmed
+  source: "European Geosciences Union (EGU)"
+  title: "KoreAves — Explore South Korean bird evidence using regional GIS"
+  detail: "EGU lists the KoreAves guide as an English classroom GIS resource for ages 16–18 and 18+, under BG and ESSI. Public listing, not endorsement; first listing date and classroom use unverified."
+  detail_ko: "EGU 교육 자료 목록은 KoreAves 가이드를 BG·ESSI 관련 영어 교실용 GIS 자료(16~18세·성인)로 연결합니다. 수록일·실제 수업 사용은 확인되지 않았으며 공식 인증이나 추천을 뜻하지 않습니다."
+  case_ko: "/koreaves-external-resources-ko/"
+  case_en: "/koreaves-external-resources-en/"
+  url: "https://www.egu.eu/education/resources/595/koreaves-explore-south-korean-bird-evidence-using-regional-gis/"
+  verified_at: "2026-12-05"
 - id: gbif-literature
   project: koreaves
   type: dataset_record

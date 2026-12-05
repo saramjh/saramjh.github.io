@@ -22,6 +22,7 @@ EXPECTED = {
     "fatbirder-koreaves-republic-of-korea": "koreaves-external-resources",
     "nav-ai-koreaves-directory": "koreaves-external-resources",
     "greenus-koreaves-community-tool": "koreaves-external-resources",
+    "egu-koreaves-regional-gis-educational-resource": "koreaves-external-resources",
     "wli-migratory-birds-koreaves": "koreaves-external-resources",
     "birdalbum-koreaves-further-reading": "koreaves-external-resources",
     "kantorilode-koreaves-legacy-links": "koreaves-external-resources",
@@ -321,7 +322,7 @@ class EvidenceContextLinksTest(unittest.TestCase):
                 self.assertIn(url, post)
                 self.assertNotIn("\ufffd", post)
                 self.assertNotIn("????", post)
-                self.assertIn("modified: 2026-12-03", post)
+                self.assertIn("modified: 2026-12-05", post)
         self.assertIn("legacy", records["kantorilode-koreaves-legacy-links"]["detail"].lower())
         kantorilode = records["kantorilode-koreaves-legacy-links"]
         self.assertEqual(kantorilode["mirror_url"], "https://kantorilode.web.app/links.html")
@@ -414,7 +415,7 @@ class EvidenceContextLinksTest(unittest.TestCase):
                        / f"2026-11-02-folio-koreaves-resources-{lang}.md").read_text(encoding="utf8")
             self.assertIn("kartoza-awesome-geodata-koreaves", article)
             self.assertIn(entry["url"], article)
-            self.assertIn("modified: 2026-12-03", article)
+            self.assertIn("modified: 2026-12-05", article)
             self.assertNotIn("\ufffd", article)
             self.assertNotIn("????", article)
             self.assertIn("koreaves.com", article)
