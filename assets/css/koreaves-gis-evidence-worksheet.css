@@ -23,6 +23,9 @@
 .worksheet-field textarea{min-height:88px}
 .worksheet-field small{display:block;margin:7px 0 0;line-height:1.5;color:#54646a}
 .worksheet-print-value{display:none;overflow-wrap:anywhere;white-space:pre-wrap}
+.worksheet-blank-lines{display:none}
+.worksheet-tools [data-action="print-blank"]{display:none}
+form[data-worksheet-ready="true"] .worksheet-tools [data-action="print-blank"]{display:inline-flex}
 .worksheet-ref{font-size:.92rem;line-height:1.6;color:#475e65}
 .worksheet-ref a{color:#0c5b69;text-decoration:underline;text-underline-offset:2px}
 .worksheet-interpretation{border:1px solid #aacbc9;border-radius:12px;background:#f4faf9;padding:16px 19px;margin:4px 0 17px}
@@ -56,6 +59,11 @@
   form[data-worksheet-ready="true"] .worksheet-field input,form[data-worksheet-ready="true"] .worksheet-field textarea{display:none!important}
   form[data-worksheet-ready="true"] .worksheet-print-value{display:block!important;min-height:15px;padding:2px 0 4px;border-bottom:1px solid #aaa;color:#111;line-height:1.35;font-size:9pt;overflow-wrap:anywhere;white-space:pre-wrap}
   form:not([data-worksheet-ready="true"]) .worksheet-field input,form:not([data-worksheet-ready="true"]) .worksheet-field textarea{display:block!important;border:1px solid #aaa!important}
+  /* Blank photocopies need space for handwritten sources and conclusions.
+     Existing answers stay in memory, but are hidden on the blank sheet. */
+  form[data-worksheet-ready="true"][data-print-mode="blank"] .worksheet-print-value{display:none!important}
+  form[data-worksheet-ready="true"][data-print-mode="blank"] .worksheet-blank-lines{display:block!important;box-sizing:border-box;min-height:12mm;border-bottom:1px solid #667!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - 1px),#aaa calc(8mm - 1px),#aaa 8mm);background-position:0 1px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  form[data-worksheet-ready="true"][data-print-mode="blank"] textarea + .worksheet-print-value + .worksheet-blank-lines{min-height:29mm}
   .worksheet-interpretation{background:#fff!important;border:1px solid #bbb;padding:6px 8px;margin:5px 0}
   .worksheet-interpretation ul{margin:3px 0 0;font-size:9pt;line-height:1.45}
   .worksheet-footer{font-size:8pt;line-height:1.4;margin:10px 0}

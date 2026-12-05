@@ -24,6 +24,8 @@ with sync_playwright() as p:
             assert page.locator('.worksheet-step').count()==4
             assert page.locator('.worksheet-field label').count()==10
             assert page.locator('.worksheet-print-value').count()==10
+            assert page.locator('.worksheet-blank-lines').count()==10
+            assert page.locator('[data-action="print-blank"]').is_visible()
             assert page.locator('a[href="https://koreaves.com/gis/"]').count()==1
             assert page.locator('a[href="https://koreaves.com/guide/"]').count()>=1
             assert page.locator('link[rel="alternate"][hreflang="'+('ko' if lang=='en' else 'en')+'"]').count()==1
@@ -37,8 +39,22 @@ with sync_playwright() as p:
             assert page.locator('[data-preview-for="species-name"]').text_content()==name
             assert page.locator('[data-preview-for="source-note"]').text_content()==note
             assert page.locator('[data-preview-for="record-source"]').text_content()=='https://example.org/source?a=one&b=two'
-            page.locator('[data-action="print"]').click()
+            page.locator('[data-action="print-blank"]').click()
             assert page.evaluate('window.__printed')==1
+            assert page.locator('[data-evidence-worksheet]').get_attribute('data-print-mode')=='blank'
+            page.emulate_media(media='print')
+            assert page.locator('[data-preview-for="source-note"]').is_hidden()
+            assert page.locator('.worksheet-blank-lines').first.is_visible()
+            assert page.locator('.worksheet-blank-lines').nth(6).evaluate('el => parseFloat(getComputedStyle(el).minHeight)')>40
+            assert page.locator('.worksheet-blank-lines').nth(7).evaluate('el => parseFloat(getComputedStyle(el).minHeight)')>100
+            assert page.locator('#source-note').is_hidden()
+            page.emulate_media(media='screen')
+            page.evaluate('window.dispatchEvent(new Event("afterprint"))')
+            assert page.locator('[data-evidence-worksheet]').get_attribute('data-print-mode') is None
+            assert page.locator('#species-name').input_value()==name
+            assert page.locator('#source-note').input_value()==note
+            page.locator('[data-action="print"]').click()
+            assert page.evaluate('window.__printed')==2
             page.emulate_media(media='print')
             assert page.locator('[data-preview-for="source-note"]').is_visible()
             assert not page.locator('#source-note').is_visible()
@@ -62,4 +78,4 @@ with sync_playwright() as p:
     assert not static.locator('[data-preview-for="species-name"]').is_visible()
     static_context.close()
     browser.close()
-print('PASS C190 original bilingual worksheet in Chrome 390/1280: form, source, print, reset, layout, accessibility, no JS errors')
+print('PASS C191 Chrome 390/1280 EN/KO: distinct blank vs completed prints, handwriting spaces, preserved text, reset and no-JS fallback')
