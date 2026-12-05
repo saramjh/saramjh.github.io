@@ -137,7 +137,11 @@
   function render() {
     // The Korean project name is a transliteration of the same existing brand.
     // Substitute only the complete name, leaving all other AND terms intact.
+    // Preserve punctuation within terms (C++, filenames). Ignore only
+    // wrapping punctuation from copied titles and natural questions.
     const normalizedQuery = input.value.trim().normalize('NFKC').toLocaleLowerCase()
+      .replace(/(^|\s)[!?.,;:"'“”‘’()\[\]{}]+/g, '$1')
+      .replace(/[!?.,;:"'“”‘’()\[\]{}]+(?=\s|$)/g, '')
       .replace(/(^|\s)스페이스\s*아틀라스(?=\s|$)/g, '$1space atlas')
       .replace(/(^|\s)spaceatlas(?=\s|$)/g, '$1space atlas');
     const words = normalizedQuery.split(/\s+/).filter(Boolean);
