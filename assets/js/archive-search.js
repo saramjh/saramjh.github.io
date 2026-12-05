@@ -198,7 +198,10 @@
     });
     const evidenceMatches = matched.filter(isEvidence);
     const articleMatches = matched.filter(function (item) { return !isEvidence(item); });
-    renderList(evidenceList, evidenceMatches, /[가-힣]/.test(input.value));
+    // English proper nouns are common Korean-browser searches. Prefer the
+    // existing Korean evidence note and archive when the UI itself is Korean.
+    // A Hangul query also opts into Korean source context on an English UI.
+    renderList(evidenceList, evidenceMatches, koreanUI || /[가-힣]/.test(input.value));
     const shownArticles = Math.min(articleMatches.length, visibleArticles);
     renderList(articleList, articleMatches.slice(0, shownArticles));
     moreArticles.hidden = shownArticles === articleMatches.length;
