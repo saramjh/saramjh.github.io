@@ -1,8 +1,8 @@
 """Check generated first-party Jekyll navigation without visiting third-party sites.
 
-This is intentionally limited to root-relative, relative, and fragment-only
-links; separately hosted applications under the same GitHub Pages hostname
-are not built by this repository and require independent deployment checks.
+This checks relative, root-relative, fragment-only and exact-host absolute
+links. Independently deployed apps sharing that hostname are outside the
+Jekyll build and require exact original-deployment verification.
 """
 from collections import Counter
 from html.parser import HTMLParser
@@ -10,8 +10,23 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import sys
 
+BLOG_HOST = "saramjh.github.io"
+# Preserve existing exact root-relative exceptions for independent apps.
 INDEPENDENT_APP_ROUTES = frozenset({
     "/scratchLottery/", "/richChecker/", "/richChecker-us/",
+})
+# These *exact* absolute same-host routes were directly HTTP-200 verified
+# on 2026-12-05, and belong to separately deployed apps, not this Jekyll tree.
+# Do not exempt an arbitrary child route merely because its prefix is listed.
+VERIFIED_SAME_HOST_APP_PATHS = frozenset({
+    "/scratchLottery", "/scratchLottery/math",
+    "/scratchLottery/data/live/texas-scratch-watch.json",
+    "/richChecker", "/richChecker-us", "/richChecker/js/script.js",
+    "/pomodorotimerEN", "/pomodorotimerKR", "/recipeCalc",
+    "/SquircleSimulator", "/resizeIMG", "/cokacremote-desktop",
+    "/datasetForFinetuningEditor", "/URLschedule", "/dieterRamsCalc",
+    "/englishFlashcardQuiz", "/URLmemo", "/asinURLGenerator",
+    "/ScreenshotMarker",
 })
 
 
@@ -45,11 +60,13 @@ def inspect(site_root):
     for page, doc in pages.items():
         for href in doc.links:
             url = urlsplit(href)
-            if url.scheme or url.netloc:
-                continue
-            # Root-relative independent app roots are maintained in their
-            # original repos; only those exact landing paths are excepted.
-            if url.path in INDEPENDENT_APP_ROUTES:
+            absolute_same_host = bool(url.scheme or url.netloc)
+            if absolute_same_host:
+                # Other domains, subdomains and explicit ports are external.
+                if url.scheme not in ("https", "http") or url.netloc.lower() != BLOG_HOST:
+                    continue
+            if url.path in INDEPENDENT_APP_ROUTES or (absolute_same_host and
+                    url.path.rstrip("/") in VERIFIED_SAME_HOST_APP_PATHS):
                 skipped += 1
                 continue
             if url.path.startswith("//"):
