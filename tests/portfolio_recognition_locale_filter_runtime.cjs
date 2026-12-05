@@ -24,8 +24,8 @@ function setup(ko,hash){
   const originalHref=ko?'/portfolio/recognition/':'/portfolio/recognition/ko/';
   const lang={attributes:{href:originalHref},getAttribute(n){return this.attributes[n];},
     setAttribute(n,v){this.attributes[n]=v;}};
-  const entries=[{dataset:{evidenceType:'publication',evidenceProject:'koreaves'},hidden:false},
-    {dataset:{evidenceType:'listing',evidenceProject:'spoonie'},hidden:false}];
+  const entries=[{id:'evidence-greenus-koreaves-community-tool',dataset:{evidenceType:'publication',evidenceProject:'koreaves'},hidden:false},
+    {id:'evidence-ncase-space-atlas-programs',dataset:{evidenceType:'listing',evidenceProject:'spoonie'},hidden:false}];
   const count={textContent:'',getAttribute(n){return n==='data-recognition-lang'&&ko?'ko':null;}};
   const empty={hidden:true};
   const doc={querySelectorAll(s){
@@ -60,5 +60,19 @@ for(const ko of [false,true]){
   assert.equal(fresh.lang.getAttribute('href'),fresh.originalHref,'unfiltered no-JS locale route unchanged');
   fresh.click(fresh.projects.find(b=>b.dataset.projectFilter==='space-atlas'));
   assert.equal(fresh.lang.getAttribute('href'),fresh.originalHref+'#project-space-atlas');
+
+  // A direct link to a verified source record must retain that exact record
+  // when visitors switch between the independently published KO/EN archives.
+  const exact=setup(ko,'#evidence-greenus-koreaves-community-tool');
+  assert.equal(exact.lang.getAttribute('href'),exact.originalHref+'#evidence-greenus-koreaves-community-tool',
+    'a direct record link must not drop context on locale switch');
+  exact.location.hash='#evidence-ncase-space-atlas-programs';
+  exact.events.hashchange();
+  assert.equal(exact.lang.getAttribute('href'),exact.originalHref+'#evidence-ncase-space-atlas-programs',
+    'hashchange to another known record must update locale link');
+  exact.location.hash='#evidence-forged-unlisted-record';
+  exact.events.hashchange();
+  assert.equal(exact.lang.getAttribute('href'),exact.originalHref,
+    'unknown record hashes must never be propagated across locale pages');
 }
 console.log('PASS both recognition languages preserve original category/project through locale links, history and unknown hash');

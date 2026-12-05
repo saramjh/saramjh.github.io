@@ -146,11 +146,18 @@
     // Preserve the visitor's current source filters across EN/KO pages.
     // The original static locale anchor remains a valid no-JS fallback.
     if(localeBase)localeSwitch.setAttribute('href',localeBase+(
-      activeCategory==='all'&&activeProject==='all'?'':hashFor(activeCategory,activeProject)));
+      exactRecordHash() || (activeCategory==='all'&&activeProject==='all'?'':hashFor(activeCategory,activeProject))));
   }
   function hashFor(category,project){
     if(project==='all')return '#'+category;
     return '#project-'+project+(category==='all'?'':'--'+category);
+  }
+  // A direct evidence bookmark should reach the same verified record when
+  // switching languages. Never propagate unknown or arbitrary URL fragments.
+  function exactRecordHash(){
+    var hash=window.location.hash;
+    if(!/^#evidence-[A-Za-z0-9-]+$/.test(hash))return '';
+    return entries.some(function(entry){return entry.id===hash.slice(1);})?hash:'';
   }
   // Keep older #publication and #listing links, preserve browser Back/Forward,
   // and never let an unknown fragment hide source-linked records.
