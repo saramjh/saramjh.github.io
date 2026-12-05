@@ -23,7 +23,7 @@ class RecognitionKoreanSearchC109(unittest.TestCase):
   self.assertIn('originalEvidenceInKorean = koreanEvidenceQuery && isEvidence(item)',SCRIPT)
   self.assertIn("typeof item.descriptionKo === 'string'",SCRIPT)
   self.assertIn("if (originalEvidenceInKorean) detail.lang = 'ko';",SCRIPT)
-  self.assertIn('renderList(evidenceList, evidenceMatches, /[가-힣]/.test(input.value))',SCRIPT)
+  self.assertIn('renderList(evidenceList, evidenceMatches, koreanUI || /[가-힣]/.test(input.value))',SCRIPT)
   self.assertIn('item.descriptionKo, item.kindKo',SCRIPT)
   self.assertIn('renderList(articleList, articleMatches.slice(0, shownArticles));',SCRIPT)
  def test_actual_rendered_source_is_one_row_per_confirmed_evidence_id(self):
