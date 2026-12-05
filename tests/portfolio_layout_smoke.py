@@ -1055,6 +1055,23 @@ with sync_playwright() as p:
                 [n.dataset.evidenceId, n.querySelector('.folio-evidence-main h3 a').getAttribute('href')])""")
             assert english_sources == korean_sources, 'Korean archive source URLs must equal English'
             english.close()
+            # A visitor choosing a project and record kind must not lose that
+            # exact source set when switching the original bilingual archive.
+            page.locator('.folio-project-filter[data-project-filter="spoonie"]').click()
+            page.locator('.folio-filter[data-filter="listing"]').click()
+            switch = page.locator('#folio-recognition-locale-switch')
+            assert switch.get_attribute('href') == (
+                '/portfolio/recognition/#project-spoonie--listing')
+            switch.click()
+            page.wait_for_url('**/portfolio/recognition/#project-spoonie--listing')
+            assert page.locator('html').get_attribute('lang') == 'en'
+            assert page.locator('#folio-records .folio-evidence-item:visible').count() == 2
+            assert page.locator('#folio-recognition-locale-switch').get_attribute('href') == (
+                '/portfolio/recognition/ko/#project-spoonie--listing')
+            page.locator('#folio-recognition-locale-switch').click()
+            page.wait_for_url('**/portfolio/recognition/ko/#project-spoonie--listing')
+            assert page.locator('html').get_attribute('lang') == 'ko'
+            assert page.locator('#folio-records .folio-evidence-item:visible').count() == 2
         print('PASS Korean recognition source, locale, filter, mobile', viewport)
         page.close()
     browser.close()

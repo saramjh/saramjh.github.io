@@ -113,6 +113,8 @@
   var projectButtons=Array.from(document.querySelectorAll('.folio-project-filter'));
   var count=document.getElementById('folio-filter-count');
   var empty=document.getElementById('folio-filter-empty');
+  var localeSwitch=document.getElementById('folio-recognition-locale-switch');
+  var localeBase=localeSwitch&&localeSwitch.getAttribute('href');
   var koreanArchive=!!(count&&typeof count.getAttribute==='function'&&count.getAttribute('data-recognition-lang')==='ko');
   var activeCategory='all';
   var activeProject='all';
@@ -141,6 +143,10 @@
     });
     if(count)count.textContent=koreanArchive?'출처 확인 기록 '+visible+'건 표시':visible+' documented '+(visible===1?'record':'records')+' shown';
     if(empty)empty.hidden=visible!==0;
+    // Preserve the visitor's current source filters across EN/KO pages.
+    // The original static locale anchor remains a valid no-JS fallback.
+    if(localeBase)localeSwitch.setAttribute('href',localeBase+(
+      activeCategory==='all'&&activeProject==='all'?'':hashFor(activeCategory,activeProject)));
   }
   function hashFor(category,project){
     if(project==='all')return '#'+category;
