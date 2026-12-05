@@ -46,4 +46,4 @@ KoreAves는 기준 목록의 **597종과 20아종, 총 617개 분류 항목**을
 
 확인된 실적은 **One Earth에 게재된 작성자 기고문**이다. 이를 공식 제휴나 별도의 독립 평가, 실제 학교 도입 성과로 확대할 근거는 없다. 읽은 사람의 수나 KoreAves로 이동한 방문자 수도 현재 확인하지 않았다.
 
-[One Earth의 기고문과 작성자 표시](https://www.oneearth.org/koreaves/)를 원본 근거로 남긴다. [포트폴리오 외부 성과 원장](/portfolio/recognition/)에서 게시 유형을 확인할 수 있고, [KoreAves 데이터 지도 개발 기록](/koreaves-bird-evidence-atlas/)에서 구현 방법을 더 자세히 볼 수 있다. 이후 지도 해석의 문제를 더 구체적으로 다룬 [Unsustainable Magazine의 기고문](https://www.unsustainablemagazine.com/why-a-bird-map-is-not-a-bird-count/)도 공개됐다.
+[One Earth의 기고문과 작성자 표시](https://www.oneearth.org/koreaves/)를 원본 근거로 남긴다. [포트폴리오 외부 성과 원장](/portfolio/recognition/ko/)에서 게시 유형을 확인할 수 있고, [KoreAves 데이터 지도 개발 기록](/koreaves-bird-evidence-atlas/)에서 구현 방법을 더 자세히 볼 수 있다. 이후 지도 해석의 문제를 더 구체적으로 다룬 [Unsustainable Magazine의 기고문](https://www.unsustainablemagazine.com/why-a-bird-map-is-not-a-bird-count/)도 공개됐다.
