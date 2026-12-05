@@ -111,7 +111,7 @@ Android 파일 제공자가 사진 이름이나 형식을 JPEG로 알려줘도 �
 
 [지금 부자 관상 테스트 시작하기](https://saramjh.github.io/richChecker/)
 
-#### Links
+## Links
 
 - [부자 관상 테스트](https://saramjh.github.io/richChecker/)
 - [Global Billionaire Face Match](https://saramjh.github.io/richChecker-us/)

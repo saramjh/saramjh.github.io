@@ -15,11 +15,11 @@ alternate_url: /kr-macbook-external-monitor-flickering-solution/
 <p style="background: rgba(0, 120, 212, 0.08); border-left: 4px solid #0078d4; padding: 10px 14px; margin-bottom: 24px; border-radius: 4px; font-size: 0.95rem;">
   🇰🇷 <strong>한국어 버전 안내:</strong> 이 글의 한국어 번역 및 국내 환경 가이드는 <a href="/kr-macbook-external-monitor-flickering-solution/"><strong>맥북 외장 모니터 깜빡임 문제 해결 가이드 (한국어)</strong></a>에서 확인하실 수 있습니다.
 </p>
-### MacBook Air / MacBook Pro / MacBook Trackpad External Monitor Flickering Problem Solution
+## MacBook Air / MacBook Pro / MacBook Trackpad External Monitor Flickering Problem Solution
 
 If you're experiencing flickering issues with your external monitor connected to your MacBook Air, MacBook Pro, you're not alone. The issue is often caused by the battery being permanently attached to the device, leading to power supply problems.
 
-### Solution
+## Solution
 
 Here's a step-by-step guide to help you resolve the issue:
 <img src="28d26ef777b3e7.webp" alt="MacBook External Monitor Flickering Fix">
@@ -29,7 +29,7 @@ Here's a step-by-step guide to help you resolve the issue:
 3. **Press the Keys:** Press the four keys on the left side of your keyboard `Shift` + `Control` + `Option` + `Power` simultaneously for about 10 seconds. (Note: For Touch Bar models or later, the Power button is a fingerprint reader.)
 4. **Release the Keys and Turn On:** Release the keys after 10 seconds and turn on your MacBook Air or MacBook Pro.
 
-### For Desktop Computers
+## For Desktop Computers
 
 If you're using a desktop computer, follow these steps:
 
@@ -41,7 +41,7 @@ If you're using a desktop computer, follow these steps:
 
 By following these steps, you should be able to resolve the external monitor flickering issue on your MacBook Air, MacBook Pro.
 
-### If the Above Method Does Not Work
+## If the Above Method Does Not Work
 
 NVRAM/PRAM is a memory space where various settings for macOS are stored, including external monitor connection information. Sometimes, conflicts can arise when trying to retrieve this information, preventing the proper signal from being sent to the monitor.
 Resetting NVRAM or PRAM on macOS:
@@ -49,7 +49,7 @@ Refer to troubleshooting guides from overseas sites and try the following method
 
 <img src="howtoreset.png" alt="MacBook External Monitor Flickering Fix">
 
-### Reset Method
+## Reset Method
 
 1. Turn off your computer.
 2. Turn it back on and immediately press and hold the `option` + `command` + `P` + `R` keys.

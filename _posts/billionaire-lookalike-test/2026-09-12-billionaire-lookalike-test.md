@@ -79,7 +79,7 @@ No. Match portraits shown in the result UI are AI-generated caricatures. Matchin
 
 [Start the Billionaire Lookalike Test](https://saramjh.github.io/richChecker-us/)
 
-#### Links
+## Links
 
 - [Billionaire Face Match](https://saramjh.github.io/richChecker-us/)
 - [Korean Rich Match](https://saramjh.github.io/richChecker/)

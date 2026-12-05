@@ -10,18 +10,18 @@ image: /online-image-resizer/onlineImageResizer.JPG
 legacy_asset_url: /posts/online-image-resizer/
 ---
 
-### Online Image Resizer
+## Online Image Resizer
 
 <img src="onlineImageResizer.JPG" alt="online-image-resizer">
 
-#### Needs
+### Needs
 
 - Who needs to resize resolution of **a lot of image files** formatting `jpg`, `gif`, `png` and `webp`.
 - Who worry about **_leaking personal information_** through storing a server storage.
 - Who wants to make a lot of image files lighter.
 - Who wants to download image URLs as image file via just a click.
 
-#### Usage
+### Usage
 
 1. **Select Images or Enter URLs**:
    - Click the file input to select local images or enter image URLs in the provided text area.
@@ -45,7 +45,7 @@ legacy_asset_url: /posts/online-image-resizer/
 5. **Reset All**:
    - Click the "Reset All" button to clear all inputs and selections and reload the page.
 
-#### Features
+### Features
 
 - Only using your browser memeory. never using server storage.
 - Upload Images: Select multiple image files or enter image URLs.
@@ -56,13 +56,13 @@ legacy_asset_url: /posts/online-image-resizer/
 - Reset Functionality: Clear all selections and settings to start over.
 - Compatibility: Every Web browser supports this utility.
 
-#### Dependencies
+### Dependencies
 
 - **JSZip**: Used to create ZIP files for downloading resized images.
 - **Font Awesome**: Provides icons used in the interface.
 - **Google Analytics**: Tracks usage statistics (optional).
 
-#### Links
+## Links
 
 - [Online Image Resizer](https://saramjh.github.io/resizeIMG)
 - [Github Repository: Online Image Resizer](https://github.com/saramjh/resizeIMG)

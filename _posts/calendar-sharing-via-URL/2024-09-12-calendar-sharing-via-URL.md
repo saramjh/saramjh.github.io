@@ -100,7 +100,7 @@ legacy_asset_url: /posts/calendar-sharing-via-URL/
 - **Author**: saramjh
 - **Website**: [saramjh.github.io](https://saramjh.github.io)
 
-#### Links
+## Links
 
 - [URL 공유 달력 - 메모 및 일정 관리](https://saramjh.github.io/URLschedule)
 - [Github Repository: URL 공유 달력 - 메모 및 일정 관리](https://github.com/saramjh/URLschedule)

@@ -68,6 +68,6 @@ The Outlier Dimension Rating Counter Program is a versatile tool that simplifies
 
 We invite you to try out the Outlier Dimension Rating Counter Program and see how it can enhance your productivity and organization.
 
-#### Links
+## Links
 
 - [Simple Counter Program on GitHub](https://github.com/saramjh/pycounter)

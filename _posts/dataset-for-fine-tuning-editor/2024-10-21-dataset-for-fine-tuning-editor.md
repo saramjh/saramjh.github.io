@@ -77,7 +77,7 @@ Whether you're working on natural language processing, computer vision, or any o
 
 Remember, the quality of your dataset often directly impacts the performance of your AI models. With this tool, you're better equipped to ensure your data is in top shape for your next breakthrough in AI.
 
-#### Links
+## Links
 
 - [GPT Dataset Editor for Fine-tuning](https://saramjh.github.io/datasetForFinetuningEditor/)
 - [Github Repository: GPT Dataset Editor for Fine-tuning](https://github.com/saramjh/datasetForFinetuningEditor/tree/main)

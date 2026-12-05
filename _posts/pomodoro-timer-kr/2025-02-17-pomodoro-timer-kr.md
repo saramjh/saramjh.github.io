@@ -72,7 +72,7 @@ pomodoroTimerKR/
 
 이 프로젝트는 MIT 라이선스 하에 배포됩니다.
 
-#### Links
+## Links
 
 - [pomodoro-timer-kr](https://saramjh.github.io/pomodorotimerKR/)
 - [Github Repository: pomodoro-timer-kr](https://github.com/saramjh/pomodorotimerKR/tree/main)
