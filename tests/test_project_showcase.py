@@ -13,7 +13,10 @@ class ProjectShowcaseTests(unittest.TestCase):
     def test_semantic_directory_with_crawlable_destinations(self):
         html = HOME.read_text(encoding='utf-8')
         self.assertIn('<section class="project-showcase" aria-labelledby="projects-heading">', html)
-        self.assertIn('<nav aria-label="Projects and services">', html)
+        self.assertIn("""<nav aria-label="{% if page.lang == 'ko' %}프로젝트와 서비스{% else %}Projects and services{% endif %}">""", html)
+        self.assertIn('class="home-language-switch"', html)
+        self.assertIn('href="/ko/" hreflang="ko"', html)
+        self.assertIn('href="/" hreflang="en-US"', html)
         self.assertIn('<ul class="project-showcase-list">', html)
         self.assertIn('</ul>', html)
         self.assertEqual(html.count('class="project-showcase-link"'), len(TARGETS))

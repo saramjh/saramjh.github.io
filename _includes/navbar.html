@@ -168,22 +168,24 @@
         {%- if menus %}
           {%- for menu in menus -%}
             {%- assign menu_text = menu.title -%}
+            {%- assign menu_url = menu.url -%}
             {%- if page.lang == 'ko' or page.lang == 'ko-KR' -%}
               {%- assign menu_text = menu.title_ko | default: menu.title -%}
+              {%- if menu.url == '/' -%}{%- assign menu_url = '/ko/' -%}{%- endif -%}
             {%- endif -%}
-            {%- if url == menu.url -%}
-              <a class="menu-link active" href="{{ menu.url }}">{{ menu_text | escape }}</a>
+            {%- if url == menu_url -%}
+              <a class="menu-link active" href="{{ menu_url }}">{{ menu_text | escape }}</a>
             {%- else -%} 
               {%- if menu.external -%}
                 <a
                   class="menu-link"
-                  href="{{ menu.url }}"
+                  href="{{ menu_url }}"
                   target="_blank"
                   rel="noopener"
                   >{{ menu_text | escape }}</a
                 >
               {%- else -%}
-                <a class="menu-link" href="{{ menu.url }}">{{ menu_text | escape }}</a>
+                <a class="menu-link" href="{{ menu_url }}">{{ menu_text | escape }}</a>
               {%- endif -%} 
             {%- endif -%} 
           {%- endfor -%}
