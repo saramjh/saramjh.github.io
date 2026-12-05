@@ -154,12 +154,21 @@
     return item.url.startsWith(EVIDENCE_PREFIX);
   }
 
+  function questionSubject(query) {
+    // Only remove a complete question frame; keep the subject's AND terms.
+    const englishDefinition = /^what\s+is\s+(.+?)\s*[?!]*$/i.exec(query);
+    const englishUse = /^how\s+does\s+(.+?)\s+work\s*[?!]*$/i.exec(query);
+    const koreanDefinition = /^(.+?)(?:은|는|이|가)\s+(?:뭐야|뭔가요|뭐예요|무엇인가요)\s*[?!]*$/.exec(query);
+    const subject = (englishDefinition || englishUse || koreanDefinition)?.[1]?.trim();
+    return subject && /[\p{L}\p{N}]/u.test(subject) ? subject : query;
+  }
+
   function render() {
     // The Korean project name is a transliteration of the same existing brand.
     // Substitute only the complete name, leaving all other AND terms intact.
     // Preserve punctuation within terms (C++, filenames). Ignore only
     // wrapping punctuation from copied titles and natural questions.
-    const normalizedQuery = input.value.trim().normalize('NFKC').toLocaleLowerCase()
+    const normalizedQuery = questionSubject(input.value.trim()).normalize('NFKC').toLocaleLowerCase()
       .replace(/(^|\s)[!?.,;:"'“”‘’()\[\]{}]+/g, '$1')
       .replace(/[!?.,;:"'“”‘’()\[\]{}]+(?=\s|$)/g, '')
       .replace(/(^|\s)스페이스\s*아틀라스(?=\s|$)/g, '$1space atlas')
