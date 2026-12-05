@@ -274,7 +274,11 @@ with sync_playwright() as p:
                     else:
                         assert coords['label']['bottom'] <= coords['main']['top'], (viewport, path, 'mobile metadata overlap', coords)
                         if coords['date']:
-                            assert coords['date']['top'] >= coords['main']['bottom'], (viewport, path, 'mobile date overlap', coords)
+                            if record.locator('.folio-evidence-date-verified').count():
+                                assert coords['date']['bottom'] <= coords['main']['top'], (viewport, path, 'mobile checked-date row', coords)
+                                assert coords['date']['left'] > coords['label']['right'], (viewport, path, 'mobile checked-date category overlap', coords)
+                            else:
+                                assert coords['date']['top'] >= coords['main']['bottom'], (viewport, path, 'mobile publication-date row', coords)
             if path == '/portfolio/':
                 # In a screen-reader links list, five bare "Read case study"
                 # labels hide their distinct destinations. Keep the original

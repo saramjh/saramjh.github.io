@@ -66,7 +66,9 @@ class RecognitionCheckedDateTests(unittest.TestCase):
         css = STYLE.read_text(encoding="utf-8")
         self.assertIn(".folio-evidence-date-verified{white-space:normal;text-align:right", css)
         self.assertIn(".folio-evidence-date-verified time{display:block;white-space:nowrap}", css)
-        self.assertIn(".folio-evidence-date-verified{text-align:left}", css)
+        self.assertIn(".folio-evidence-item>.folio-evidence-date-verified{", css)
+        self.assertIn("grid-column:1;grid-row:1;justify-self:end;align-self:center;display:flex", css)
+        self.assertIn(".folio-evidence-date-verified time{", css)
         for page in ARCHIVES:
             src = page.read_text(encoding="utf-8")
             self.assertIn('id="folio-records"', src)
