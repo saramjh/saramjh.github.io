@@ -2,6 +2,8 @@
 title: "Space Atlas is listed in NCASE's aviation and space education directory"
 description: "The interactive astronomy project I built has an entry in NCASE's Programs directory. Here's the learning experience behind the listing and why an external educator discovery route matters."
 date: 2026-11-10
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 tags: ["Space Atlas", "STEM Education", "Astronomy", "Educational Software", "Developer Portfolio"]
 permalink: /space-atlas-ncase-programs-en/
 layout: default
@@ -46,7 +48,9 @@ I also published a [predict–test–explain worksheet on Share My Lesson](https
 
 NCASE's Programs directory gives Space Atlas a route into an existing educator resource collection. I can now point a prospective education collaborator to a third-party directory entry and to the actual interactive lessons, rather than asking them to judge the project from a feature list.
 
-The demonstrated capability is taking a difficult scientific subject through interface design and engineering to a usable public web product. The possible next step is for an educator to evaluate a lesson, test it with a class under their own policies, or propose a better explanation. The [NCASE listing](https://ncase.org/programs/) was confirmed on November 10, 2026; its original inclusion date is unknown. Directory inclusion establishes an external discovery route, not accreditation or measured classroom adoption.
+The demonstrated capability is taking a difficult scientific subject through interface design and engineering to a usable public web product. The possible next step is for an educator to evaluate a lesson, test it with a class under their own policies, or propose a better explanation.
+
+I checked the [NCASE listing](https://ncase.org/programs/) again on December 5, 2026. It currently identifies me as Space Atlas's independent developer and links directly to [spaceatlasedu.org](https://spaceatlasedu.org/). I also verified the listing on November 10, but the original inclusion date and the dates of the public-credit and link changes are unknown. Directory inclusion provides a discovery route; it does not establish accreditation or measured classroom use.
 
 The [Moon Phases worksheet I published on Share My Lesson](/space-atlas-share-my-lesson-en/) is a separate resource: it turns the interactive model into a predict–test–explain activity for teachers.
 

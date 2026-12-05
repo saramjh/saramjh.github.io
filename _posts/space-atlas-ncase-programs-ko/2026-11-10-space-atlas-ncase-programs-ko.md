@@ -2,6 +2,8 @@
 title: "Space Atlas, NCASE 항공·우주 교육 자료 목록에 등재"
 description: "직접 개발한 천문학 학습 사이트 Space Atlas가 NCASE Programs 목록에 소개됐다. 달의 위상과 계절을 탐구하는 기능, 개발 과정에서 구현한 역량, 해외 교육자에게 닿는 경로를 살펴본다."
 date: 2026-11-10
+modified: 2026-12-05
+last_modified_at: 2026-12-05
 tags: ["Space Atlas", "천문학", "STEM 교육", "교육용 웹 개발", "개발자 포트폴리오"]
 permalink: /space-atlas-ncase-programs-ko/
 layout: default
@@ -48,7 +50,7 @@ NCASE 목록은 Space Atlas가 해외 교육자에게 발견될 수 있는 새�
 
 이 실적을 통해 설명할 수 있는 개발 역량은 복잡한 과학 개념을 조작 가능한 무료 웹 학습 경험으로 구현했다는 점이다. 앞으로 교사가 수업에서 검토하거나, 학습 활동에 대한 개선 의견을 보내거나, 교육용 콘텐츠 협업을 제안할 가능성을 열어둔다.
 
-[NCASE 원문 목록](https://ncase.org/programs/)은 2026년 11월 10일 다시 확인했다. 최초 등재일은 알 수 없다. 등재 사실은 외부에서 제품을 발견할 경로를 확인해주지만, 기관 인증이나 실제 교실 도입을 입증하지는 않는다.
+2026년 12월 5일 [NCASE 목록](https://ncase.org/programs/)을 다시 확인했다. 현재 공개 항목에는 내가 Space Atlas의 독립 개발자로 표기돼 있고, 링크도 [spaceatlasedu.org](https://spaceatlasedu.org/)로 직접 연결된다. 11월 10일에도 등재 사실을 확인했지만, 최초 등재일과 개발자 표기·링크가 바뀐 날짜는 알 수 없다. 목록 등재만으로 기관 인증이나 실제 교실 도입을 입증할 수는 없다.
 
 [Share My Lesson에 공개한 달 위상 활동지](/space-atlas-share-my-lesson-ko/)는 별도의 교육 자료 성과다. 학생이 예측하고 시뮬레이터로 확인한 뒤 설명하도록 구성한 과정을 소개한다.
 
