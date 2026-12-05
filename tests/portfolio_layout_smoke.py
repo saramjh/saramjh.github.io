@@ -705,7 +705,7 @@ with sync_playwright() as p:
         assert response.status == 200, (viewport, 'archive search response')
         # The old minified search capped all results at ten before sorting.
         # Broad queries used to bury original evidence behind blog articles.
-        for query, expected_evidence in [('KoreAves', 13), ('Spoonie', 3), ('Space Atlas', 9)]:
+        for query, expected_evidence in [('KoreAves', 13), ('Spoonie', 4), ('Space Atlas', 9)]:
             page.locator('#search-input').fill(query)
             evidence = page.locator('#evidence-search-results a')
             page.wait_for_function(
@@ -729,7 +729,7 @@ with sync_playwright() as p:
         more = page.locator('#search-more-articles')
         assert articles.count() == 10, (viewport, 'initial article count')
         assert more.is_visible(), (viewport, 'additional matching articles unavailable')
-        assert page.locator('#evidence-search-results a').count() == 3
+        assert page.locator('#evidence-search-results a').count() == 4
         prior = articles.count()
         for _ in range(20):
             if not more.is_visible():
@@ -740,7 +740,7 @@ with sync_playwright() as p:
         assert not more.is_visible(), (viewport, 'article results not exhaustible')
         assert prior > 10, (viewport, 'search still hides older matching articles')
         assert 'of ' + str(prior) in page.locator('#search-result-status').inner_text()
-        assert page.locator('#evidence-search-results a').count() == 3
+        assert page.locator('#evidence-search-results a').count() == 4
         assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
         # Reload must not erase a reader's search or their already expanded
         # article results. The query is retained in this entry, not the URL.
@@ -751,7 +751,7 @@ with sync_playwright() as p:
             arg=prior, timeout=10000)
         assert page.locator('#search-input').input_value() == 'Spoonie', (
             viewport, 'archive search lost after reload')
-        assert page.locator('#evidence-search-results a').count() == 3, (
+        assert page.locator('#evidence-search-results a').count() == 4, (
             viewport, 'original evidence missing after reload')
         assert page.url.endswith('/archive/'), (viewport, 'archive query leaked into URL')
         page.locator('#search-input').fill('KoreAves')
