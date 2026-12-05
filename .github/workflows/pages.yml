@@ -48,7 +48,9 @@ jobs:
       - name: Test Mermaid diagram theme updates without additional library loads
         run: node tests/mermaid_theme_runtime.cjs
       - name: Test topic search and article-group fallback
-        run: node tests/tags_topic_filter_runtime.cjs
+        run: |
+          node tests/tags_topic_filter_runtime.cjs
+          node tests/tags_topic_filter_korean_runtime.cjs
       - name: Test archive search progressive results and brand aliases
         run: |
           for suite in tests/archive_search_*runtime.cjs; do

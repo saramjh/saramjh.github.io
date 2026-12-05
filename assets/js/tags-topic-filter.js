@@ -11,6 +11,22 @@
   const groups = [...document.querySelectorAll("#tag-topic-post-groups .tag-topic-group")];
   if (!topics.length || topics.length !== groups.length) return;
 
+  // The archive and tag browser share the same language convention.
+  // Keep server-rendered English controls for no-JS readers.
+  const koreanUI = typeof navigator !== "undefined" &&
+    /^ko(?:-|$)/i.test(navigator.language || "");
+  if (koreanUI) {
+    const label = document.getElementById("tag-topic-label");
+    const summary = articleDetails && typeof articleDetails.querySelector === "function"
+      ? articleDetails.querySelector("summary") : null;
+    if (label) { label.textContent = "주제 검색"; label.lang = "ko"; }
+    input.placeholder = "주제 이름 검색";
+    input.lang = "ko";
+    if (summary) { summary.textContent = "주제별 글 보기"; summary.lang = "ko"; }
+    if (all) { all.textContent = "전체"; all.lang = "ko"; }
+    status.lang = "ko";
+  }
+
   const normalize = (value) => String(value).normalize("NFKC").toLocaleLowerCase().trim();
   const names = topics.map((link) => normalize(link.textContent));
 
@@ -67,7 +83,10 @@
       if (matches) count++;
     });
     if (all) all.hidden = Boolean(query);
-    status.textContent = query ? count + " of " + topics.length + " topics" : topics.length + " topics";
+    status.textContent = koreanUI
+      ? (query ? "전체 " + topics.length + "개 주제 중 " + count + "개 표시"
+        : "주제 " + topics.length + "개")
+      : (query ? count + " of " + topics.length + " topics" : topics.length + " topics");
   };
 
   input.value = restoreQuery();
