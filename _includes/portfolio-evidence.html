@@ -30,6 +30,9 @@
               {% if record.case_en %}<a data-case-lang="en" href="{{ record.case_en | relative_url | escape }}">English</a>{% endif %}
             </span>
           {% endif %}
+          {% if record.working_tool_url and record.working_tool_label_ko and record.working_tool_label_en %}
+            <span class="folio-evidence-context folio-evidence-working-tool"><a href="{{ record.working_tool_url | escape }}" target="_blank" rel="noopener noreferrer">{% if folio_locale_ko %}{{ record.working_tool_label_ko | escape }}{% else %}{{ record.working_tool_label_en | escape }}{% endif %}</a></span>
+          {% endif %}
         </p>
       </div>
       {% if record.date %}<time class="folio-evidence-date" datetime="{{ record.date }}">{% if folio_locale_ko %}{{ record.date | date: '%Y년 %-m월 %-d일' }}{% else %}{{ record.date | date: '%b %-d, %Y' }}{% endif %}</time>{% endif %}

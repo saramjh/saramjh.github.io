@@ -204,6 +204,10 @@
   detail: "Community-submitted mapping tool publicly listed with Jihun Oh as its independent creator. Listing does not establish editorial endorsement, partnership, or classroom adoption."
   detail_ko: "커뮤니티 제출형 지도 도구 목록에 KoreAves가 독립 제작자 Jihun Oh의 도구로 공개돼 있습니다. 편집자 추천, 제휴 또는 수업 채택을 입증하지 않습니다."
   url: "https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201"
+  working_tool_url: "https://koreaves.com/gis/"
+  working_tool_label_en: "Open GIS"
+  working_tool_label_ko: "GIS 열기"
+  working_tool_checked_at: "2026-12-05"
   case_ko: "/koreaves-external-resources-ko/"
   case_en: "/koreaves-external-resources-en/"
 - id: egu-koreaves-regional-gis-educational-resource
