@@ -62,6 +62,8 @@ jobs:
         run: bundle exec jekyll build --trace
         env:
           JEKYLL_ENV: production
+      - name: Verify rendered Korean portfolio navigation and accessible labels
+        run: python3 -m unittest discover -s tests -p 'test_c209_korean_portfolio_shell_rendered.py' -v
       - name: Verify rendered Korean and English primary navigation
         run: python3 -m unittest discover -s tests -p 'test_c98_korean_navigation_labels.py'
         env:
