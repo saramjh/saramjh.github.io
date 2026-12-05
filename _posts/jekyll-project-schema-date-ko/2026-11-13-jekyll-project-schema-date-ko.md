@@ -48,7 +48,9 @@ seo:
 
 현재 프로젝트 소개는 `WebPage`이고, 그 안의 `mainEntity`가 `WebApplication`이다. 애플리케이션 이름, 설명, 공식 주소, 대표 이미지와 작성자 정보는 각 프로젝트의 기존 프런트매터에서 가져온다. 같은 내용을 관리하는 별도 목록을 만들지 않았다.
 
-이미 검증된 외부 *디렉터리 등재*만 `subjectOf`에 추가했다. 각각 독립된 `WebPage` 출처이며, 추천이나 제휴, 리뷰, 별점으로 표현하지 않았다. 배포된 구조화 데이터에는 [KoreAves](/portfolio/koreaves/) 5건, [Space Atlas](/portfolio/space-atlas/) 1건, [Spoonie](/portfolio/spoonie/) 2건이 들어 있다. 신규 게재 수가 아니라 기존에 확인했던 출처의 개수다.
+출처를 확인한 외부 *디렉터리 기록*을 `subjectOf`에 추가했다. 각 출처는 별도의 `WebPage`이며, 추천이나 제휴, 리뷰, 별점으로 표현하지 않았다. **2026년 11월 13일 배포본**에는 [KoreAves](/portfolio/koreaves/) 5건, [Space Atlas](/portfolio/space-atlas/) 1건, [Spoonie](/portfolio/spoonie/) 2건이 들어 있었다. 당시 구조화 데이터에 연결된 출처 수이지 새로 게재된 성과 수는 아니다.
+
+**2026년 12월 5일 운영 HTML 재확인:** 실제 `WebApplication.subjectOf`를 다시 확인하니 KoreAves 12건, Space Atlas 11건, Spoonie 3건의 출처 페이지가 연결돼 있었다. Spoonie 기록에는 DevTestudinidae가 관리하는 [Disquiet 제품 프로필](https://next.disquiet.io/products/spoonie)도 포함돼 있다. 이는 이전 Disquiet 개발 회고 글과 다른 페이지다. 이 숫자는 현재 구조화 데이터에 들어 있는 링크 개수이며 독립적인 추천, 방문자·가입자 수, 최초 등재일을 입증하지 않는다.
 
 ## 실제 배포 결과를 확인한 방법
 
