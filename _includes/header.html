@@ -21,9 +21,9 @@
   {%- assign alt_canonical_url = page.alternate_url | remove: 'index.html' | remove: '.html' | absolute_url -%}
   <link rel="alternate" href="{{ page_canonical_url }}" hreflang="{{ page_locale }}" />
   <link rel="alternate" href="{{ alt_canonical_url }}" hreflang="{{ page.alternate_lang }}" />
-  {%- if page_locale == 'en' -%}
+  {%- if page_locale == 'en' or page_locale == 'en-US' -%}
   <link rel="alternate" href="{{ page_canonical_url }}" hreflang="x-default" />
-  {%- elsif page.alternate_lang == 'en' -%}
+  {%- elsif page.alternate_lang == 'en' or page.alternate_lang == 'en-US' -%}
   <link rel="alternate" href="{{ alt_canonical_url }}" hreflang="x-default" />
   {%- endif -%}
   {%- else -%}

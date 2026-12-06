@@ -81,6 +81,61 @@ with sync_playwright() as p:
             assert page.evaluate("window.location.hash") == '#main-content'
             page.close()
             print('PASS original blog keyboard bypass', viewport, route)
+    # C232: a real static Korean home, linked reciprocally from the existing
+    # English home. The language switch and project links must not need JS.
+    for viewport in (390, 768, 1440):
+        for route, lang in (('/', 'en-US'), ('/ko/', 'ko')):
+            page = browser.new_page(viewport={'width': viewport, 'height': 900})
+            page.route('https://www.googletagmanager.com/**', lambda route: route.abort())
+            page.route('https://www.clarity.ms/**', lambda route: route.abort())
+            response = page.goto(BASE + route, wait_until='domcontentloaded', timeout=20000)
+            assert response.status == 200, (viewport, route, 'home route unavailable')
+            assert page.locator('html').get_attribute('lang') == lang
+            assert page.locator('.project-showcase-link').count() == 7
+            assert page.locator('.post-item-title a').count() == 100
+            assert page.locator('details.older-posts-disclosure').count() == 1
+            assert page.locator('details.older-posts-disclosure').evaluate('node => node.open') is False
+            assert page.locator('link[rel="canonical"]').get_attribute('href') == (
+                'https://saramjh.github.io/ko/' if lang == 'ko' else 'https://saramjh.github.io/')
+            assert page.locator('link[rel="alternate"][hreflang="ko"]').get_attribute('href') == (
+                'https://saramjh.github.io/ko/')
+            assert page.locator('link[rel="alternate"][hreflang="en-US"]').get_attribute('href') == (
+                'https://saramjh.github.io/')
+            assert page.locator('link[rel="alternate"][hreflang="x-default"]').get_attribute('href') == (
+                'https://saramjh.github.io/')
+            assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2
+            switch = page.locator('.home-language-switch a')
+            assert switch.count() == 1
+            bounds = switch.bounding_box()
+            assert bounds and bounds['height'] >= 44 and bounds['x'] >= 0
+            assert bounds['x'] + bounds['width'] <= viewport + 2
+            if lang == 'ko':
+                assert page.get_by_role('navigation', name='주 탐색', exact=True).count() == 1
+                assert page.locator('.post-item-title a').evaluate_all(
+                    "links => links.every(link => link.lang === 'ko')")
+                assert switch.get_attribute('href') == '/'
+                assert page.locator('#projects-heading').inner_text() == '프로젝트와 서비스'
+            else:
+                assert switch.get_attribute('href') == '/ko/'
+                assert page.locator('#projects-heading').inner_text() == 'Projects & Services'
+            if viewport == 390:
+                switch.click()
+                page.wait_for_url('**/ko/' if lang != 'ko' else BASE + '/')
+                assert page.locator('html').get_attribute('lang') == ('ko' if lang != 'ko' else 'en-US')
+            page.close()
+            print('PASS static C232 Korean home reciprocal source and mobile', viewport, route)
+    # The Korean static page is also available without JavaScript, which
+    # leaves original links and the native details/summary accessible.
+    fallback = browser.new_page(java_script_enabled=False, viewport={'width': 390, 'height': 900})
+    response = fallback.goto(BASE + '/ko/', wait_until='domcontentloaded', timeout=20000)
+    assert response.status == 200
+    assert fallback.locator('#projects-heading').inner_text() == '프로젝트와 서비스'
+    assert fallback.locator('.project-showcase-link').count() == 7
+    assert fallback.locator('.post-item-title a').count() == 100
+    fallback.get_by_text('이전 글 더 보기', exact=True).click()
+    assert fallback.locator('details.older-posts-disclosure').evaluate('node => node.open') is True
+    fallback.close()
+    print('PASS static C232 Korean home with JavaScript disabled')
     # C116: one labeled native primary navigation landmark, no redundant
     # outer landmark. Check both locales and the original portfolio layout.
     for viewport in (390, 1440):

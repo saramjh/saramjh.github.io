@@ -36,7 +36,16 @@ checks = [
     ("https://saramjh.github.io/richChecker/" in llms, "current Korean app missing from llms.txt"),
     ("https://saramjh.github.io/richChecker-us/" in llms, "current global app missing from llms.txt"),
     ("https://saramjh.github.io/rich-tester/" not in llms, "legacy URL must not remain in llms.txt"),
-    ('aria-label="Projects and services"' in home, "root homepage must expose an accessible project discovery group"),
+    (
+        ('aria-label="Projects and services"' in home
+         if not (root / "ko/index.md").is_file()
+         else (
+             'aria-label="{% if page.lang == \'ko\' %}프로젝트와 서비스{% else %}Projects and services{% endif %}"' in home
+             and 'href="/ko/" hreflang="ko"' in home
+             and 'href="/" hreflang="en-US"' in home
+         )),
+        "root homepage must expose an accessible project discovery group in every published locale",
+    ),
     (all(f'href="{href}"' in home for href in ("/scratchLottery/", "https://spaceatlasedu.org/", "/richChecker/", "/richChecker-us/")), "root homepage must link to all four live interactive projects"),
 ]
 errors = [message for ok, message in checks if not ok]
