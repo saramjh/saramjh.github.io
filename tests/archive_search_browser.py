@@ -75,6 +75,23 @@ with sync_playwright() as p:
         assert page.locator('#evidence-search-results a').count() == 0, (
             "original articles must not be misclassified as external evidence", width
         )
+        # Actual original GSC query names three coding assistants in the
+        # existing bilingual context article; indexing only the title/description
+        # previously hid both source guides from this precise archive lookup.
+        field.fill("Claude Code Cursor Codex")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
+        )
+        cross_client_links = set(page.locator("#search-results a").evaluate_all(
+            "elements => elements.map(el => el.getAttribute('href'))"
+        ))
+        assert {
+            "/ai-coding-context-continuity-cokacremote/",
+            "/en-ai-coding-context-continuity-cokacremote/",
+        }.issubset(cross_client_links), ("cross-client guide not discoverable", width)
+        assert page.locator("#evidence-search-results a").count() == 0, (
+            "source guide should not be represented as earned third-party evidence", width
+        )
         # A touch reader can inspect the source description without hovering a title.
         field.fill("Impeccable")
         page.wait_for_function(
