@@ -83,6 +83,17 @@ class KoreanHomeC232(unittest.TestCase):
         self.assertNotIn("\ufffd", layout)
         self.assertNotIn("????", layout)
 
+    def test_language_switch_uses_spacing_grid_and_existing_theme_tokens(self):
+        light = (ROOT / "_sass/klise/_layout.scss").read_text("utf8")
+        dark = (ROOT / "_sass/klise/_dark.scss").read_text("utf8")
+        self.assertIn("min-height: 44px;", light)
+        self.assertIn("padding: 0 0.5rem;", light)
+        self.assertIn("color: $text-link-blue;", light)
+        self.assertIn(".home-language-switch a", dark)
+        self.assertIn("color: $dark-text-link-blue;", dark)
+        self.assertIn("outline-color: $dark-text-link-blue;", dark)
+        self.assertNotIn("padding: 0 0.35rem;", light)
+
     @unittest.skipUnless(os.environ.get("DEV_C232_SITE_DIR"), "Requires an original Jekyll build")
     def test_rendered_native_english_and_korean_accessible_homes(self):
         root = Path(os.environ["DEV_C232_SITE_DIR"])
