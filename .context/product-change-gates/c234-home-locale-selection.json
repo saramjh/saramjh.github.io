@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "project_root": "/private/tmp/dev-c234-home-locale-selection-20261206",
+  "task": "c234-home-locale-selection",
+  "requested_user_job": "Measure whether visitors on the newly launched /ko/ static homepage choose the English or Korean edition via the existing native switch without counting ordinary page views as explicit switch actions.",
+  "decision": "LEAF_EXTENSION",
+  "ui_change": false,
+  "baseline": {
+    "kind": "deployed",
+    "runtime_url": "https://saramjh.github.io/ko/",
+    "observed_at": "2026-12-06T03:43:31.360489+00:00",
+    "desktop_evidence_file": "",
+    "mobile_evidence_file": "",
+    "current_user_flow": "On /, a native link chooses /ko/; on /ko/, a native link chooses /. Existing recognition-archive links separately emit select_content with a public fixed locale code, and page views are already measured by the shared GA4 property.",
+    "first_viewport_and_viewer_constraints": "Keep the static first viewport unchanged at mobile 390, tablet 768 and desktop 1440. Preserve native navigation and JavaScript-disabled usability. This is an invisible, click-only measurement extension.",
+    "release_lineage": "Current main 276f7bbae0c977e0cee944779118835a03b8771a is PR400 deployed by Pages run 47594759145; both / and /ko/ HTTP200. Original user Mac working tree has 11 untouched dirty/untracked draft entries. Source-live baseline captured at 2026-12-06T03:43:31.360489+00:00."
+  },
+  "existing_surfaces": [
+    {
+      "surface": "Bilingual Jekyll home pages / and /ko/",
+      "user_question": "Can I switch to the other homepage language, then continue browsing?",
+      "code_or_component_owner": "_layouts/home.html native .home-language-switch anchor",
+      "existing_capability": "Static language navigation with reciprocal canonical and hreflang works without JavaScript.",
+      "intended_change": "Leave UI and native href unchanged; log only an exact user-initiated first-party GA4 select_content event on the link."
+    },
+    {
+      "surface": "Existing homepage recognition-archive click measurement",
+      "user_question": "Which outside-evidence archive did I explicitly choose?",
+      "code_or_component_owner": "assets/js/home-recognition-selection.js",
+      "existing_capability": "Click-only fixed public IDs, DNT guard, skip when window.gtag missing, no network requests in the source, no navigation interception.",
+      "intended_change": "Add a second scoped listener for the native home locale link, reuse identical protections, retain existing archive event payload and scope."
+    }
+  ],
+  "recursion_answers": {
+    "unmet_task_vs_existing": "The pages already record default GA4 page views and archive-link selections, but do not record an explicit home locale-switch click. Two page views alone do not reliably establish that the language switch control was selected.",
+    "correct_surface_owner": "Existing homepage recognition-selection script is the sole shared first-party owner for home link click events; no new runtime or component is necessary.",
+    "duplication_across_surfaces": "Keep existing archive selection tracking unchanged and attach only one listener to the exact native language-switch link on each homepage. Do not track every language link on article pages.",
+    "smallest_alternative": "Add exact-route and exact-href-bound click listener to the existing script, with fixed direction code and the current DNT/missing-GA4 guards. Update existing privacy text and tests only.",
+    "mobile_and_accessibility_impact": "No markup, CSS or interaction changes. Preserve 44px minimum hit target and keyboard/JavaScript-disabled direct href. Verify no extra network request and unchanged navigation in real Chrome.",
+    "regression_and_rights": "Only original site GA4 on a first-party link; no user input, URLs, personal names, new cookies/providers/accounts or paid API. Preserve original SENT/UNKNOWN and owner drafts; test DNT and absent GA4."
+  },
+  "recursion_rounds": [
+    {
+      "challenge": "Can page-view counts and referrers alone identify language-switch clicks?",
+      "evidence": "Existing config sends auto page views and the original home source has no click handler on .home-language-switch. Destination arrival does not prove the exact control used.",
+      "revised_decision": "Instrument the existing link only on click with one fixed direction code while preserving its native href."
+    },
+    {
+      "challenge": "Does adding a new locale event require an analytics SDK, new cookie flow or consent UI?",
+      "evidence": "The original homepage already conditionally provides window.gtag for GA4 and guards DNT. The existing recognition-link script uses select_content with fixed IDs and bypasses absent GA4.",
+      "revised_decision": "Reuse only the existing script and GA4/DNT route, add no provider or storage dependency, and describe the exact new event in current privacy policy."
+    }
+  ],
+  "duplication_audit": [
+    {
+      "proposed_feature": "Separate language-switch JavaScript file",
+      "existing_owner_or_none": "assets/js/home-recognition-selection.js",
+      "verdict": "EXTEND_EXISTING",
+      "evidence_and_reason": "An additional file would duplicate the first-party homepage click measurement owner."
+    },
+    {
+      "proposed_feature": "New UI control or language chooser",
+      "existing_owner_or_none": "_layouts/home.html .home-language-switch a",
+      "verdict": "REUSE",
+      "evidence_and_reason": "The existing native link works with/without JavaScript and needs no visual or navigational change."
+    }
+  ],
+  "design_fit": {
+    "existing_design_source": "Original root blog Jekyll home from PR399 and PR400, with existing 4-unit spacing, 44px language link and dual locale page metadata.",
+    "shared_components_to_reuse": [
+      "Existing .home-language-switch a native link",
+      "Existing home-recognition-selection.js",
+      "Existing GA4 click event and DNT guard"
+    ],
+    "language_and_content_rules": "Keep en-US/ko language routes, canonical/hreflang and all editorial content untouched. Privacy statement English only as existing; describe the fixed new event without implying actual measured use.",
+    "desktop_mobile_composition": "No visual change on 390, 768 or 1440px; preserve identical focus, hit target, flow and no-JS fallback.",
+    "first_viewport_impact": "None: no visible content, new scripts or CSS, only existing click handler and privacy explanation."
+  },
+  "change_plan": {
+    "touchpoints": [
+      "assets/js/home-recognition-selection.js",
+      "privacy.md",
+      "tests/home_recognition_language_selection_runtime.cjs",
+      "tests/test_home_recognition_language_selection.py",
+      "tests/portfolio_layout_smoke.py"
+    ],
+    "before_flow": "Native / to /ko/ and /ko/ to / navigation occurs without an explicit fixed-direction click event, although the existing archive selection is already tracked.",
+    "after_flow": "The native link navigates unchanged and emits one GA4 select_content event with content_type homepage_language_switch and item_id en_to_ko or ko_to_en only when GA4 is available and DNT is off.",
+    "smallest_diff_rationale": "Reuse existing exact first-party selector and GA4/DNT checks; no new route, component, provider, script include, consent UI or storage.",
+    "rejected_alternatives": [
+      "Add new analytics library or collector",
+      "Track every hover or automatic page view as a language-switch event",
+      "Treat a newly opened page as proven user conversion",
+      "Use full URL, query or personal language profile in event payload",
+      "Rebuild the language-switch UI"
+    ],
+    "regression_risks": [
+      "Duplicate events",
+      "Wrong locale direction",
+      "Accidental unrelated article link tracking",
+      "DNT bypass",
+      "Missing GA4 runtime error",
+      "Navigation interception",
+      "Inaccurate privacy explanation"
+    ],
+    "new_routes": [],
+    "new_route_reason": "Existing / and /ko/ unchanged."
+  },
+  "owner_override": {
+    "exact_direct_quote": "",
+    "message_source": "",
+    "target": ""
+  },
+  "verification": {
+    "tests_run_with_result": [],
+    "desktop_browser_result": "Not tested yet for C234. Existing PR400 browser 768/1440 baseline passed.",
+    "mobile_browser_result": "Not tested yet for C234. Existing PR400 browser 390 and JS-disabled baseline passed.",
+    "cross_surface_regression_result": "Not tested yet for C234. Existing home-recognition runtime unit test protects archive clicks.",
+    "actual_release_lineage_result": "Not released yet. Current base PR400 deploy run 47594759145.",
+    "final_status": "NOT_RUN"
+  }
+}

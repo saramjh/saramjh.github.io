@@ -27,11 +27,16 @@ class HomeRecognitionLanguageEntryTests(unittest.TestCase):
         src=SCRIPT.read_text("utf-8")
         for item in ('navigator.doNotTrack', 'window.doNotTrack','navigator.msDoNotTrack',
                      "typeof window.gtag!=='function'",'homepage_recognition_archive',
-                     "item_id:locale","link.getAttribute('href')!==routes[locale]"):
+                     "item_id:locale","link.getAttribute('href')!==routes[locale]",
+                     "homepage_language_switch","en_to_ko","ko_to_en",
+                     "languageSwitch.getAttribute('hreflang')===localeRoute.hreflang"):
             self.assertIn(item,src)
         for dangerous in ('window.location=', 'preventDefault(', 'fetch(', 'localStorage', 'navigator.sendBeacon'):
             self.assertNotIn(dangerous,src)
         self.assertIn('choosing the English or Korean external-record archive',PRIVACY)
+        self.assertIn('homepage language switch',PRIVACY)
+        self.assertIn('en_to_ko',PRIVACY)
+        self.assertIn('ko_to_en',PRIVACY)
         result=subprocess.run(["node",str(ROOT/"tests/home_recognition_language_selection_runtime.cjs")],
                               cwd=ROOT,check=False,capture_output=True,text=True,timeout=15)
         self.assertEqual(result.returncode,0,result.stderr)
