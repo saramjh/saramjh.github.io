@@ -1,0 +1,21 @@
+{
+  "observedAtUTC": "2026-12-06T03:43:31.360489+00:00",
+  "releaseCommit": "276f7bbae0c977e0cee944779118835a03b8771a",
+  "live": {
+    "/": {
+      "http": 200,
+      "bytes": 47426,
+      "sha256": "765c9ea1fa614976a72afae975c796262aea992b184ec5959f532bd60982fa71",
+      "localeLinkHref": "/ko/",
+      "recognitionTrackerIncluded": true
+    },
+    "/ko/": {
+      "http": 200,
+      "bytes": 48619,
+      "sha256": "e4feb6d3b81ab34f74543b2dd6442762c7571bf99d0a0c703d94d0b031270799",
+      "localeLinkHref": "/",
+      "recognitionTrackerIncluded": true
+    }
+  },
+  "baselineBehavior": "Both native locale links work with JavaScript disabled; existing home-recognition-selection.js only has .project-showcase-proof-link event listeners. It has no .home-language-switch event, so explicit locale switch click counts cannot be read from this event."
+}

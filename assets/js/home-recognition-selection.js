@@ -19,4 +19,26 @@
       });
     });
   });
+  // A first-party route choice, not an inferred conversion from page views.
+  // Keep the original anchor navigation: events are optional and click-only.
+  var localeRoutes = {
+    '/': {href:'/ko/', hreflang:'ko', direction:'en_to_ko'},
+    '/ko/': {href:'/', hreflang:'en-US', direction:'ko_to_en'}
+  };
+  var currentPath = window.location && window.location.pathname;
+  var localeRoute = Object.prototype.hasOwnProperty.call(localeRoutes,currentPath)
+    ? localeRoutes[currentPath] : null;
+  var languageSwitch = document.querySelector('.home-language-switch a');
+  if(localeRoute && languageSwitch &&
+      languageSwitch.getAttribute('href')===localeRoute.href &&
+      languageSwitch.getAttribute('hreflang')===localeRoute.hreflang){
+    languageSwitch.addEventListener('click',function(){
+      if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.msDoNotTrack==='1')return;
+      if(typeof window.gtag!=='function')return;
+      window.gtag('event','select_content',{
+        content_type:'homepage_language_switch',
+        item_id:localeRoute.direction
+      });
+    });
+  }
 })();

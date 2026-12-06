@@ -159,6 +159,35 @@ with sync_playwright() as p:
             else:
                 assert switch.get_attribute('href') == '/ko/'
                 assert page.locator('#projects-heading').inner_text() == 'Projects & Services'
+            selection_check = page.evaluate("""() => {
+              const switchLink = document.querySelector('.home-language-switch a');
+              const calls = [];
+              const oldGtag = window.gtag;
+              const oldDnt = window.doNotTrack;
+              window.gtag = function(){ calls.push(Array.from(arguments)); };
+              switchLink.addEventListener('click', event => event.preventDefault(), {once:true});
+              switchLink.click();
+              const enabled = calls.slice();
+              window.doNotTrack = '1';
+              switchLink.addEventListener('click', event => event.preventDefault(), {once:true});
+              switchLink.click();
+              const afterDnt = calls.length;
+              window.doNotTrack = oldDnt;
+              window.gtag = undefined;
+              switchLink.addEventListener('click', event => event.preventDefault(), {once:true});
+              switchLink.click();
+              const afterMissingGa4 = calls.length;
+              window.gtag = oldGtag;
+              return {enabled,afterDnt,afterMissingGa4,href:switchLink.getAttribute('href')};
+            }""")
+            assert selection_check['enabled'] == [['event','select_content',{
+                'content_type':'homepage_language_switch',
+                'item_id':'ko_to_en' if lang == 'ko' else 'en_to_ko'
+            }]], (viewport,route,'home locale event',selection_check)
+            assert selection_check['afterDnt'] == 1 and selection_check['afterMissingGa4'] == 1, (
+                viewport,route,'DNT/missing-GA4 guard',selection_check)
+            assert selection_check['href'] == ('/' if lang == 'ko' else '/ko/'), (
+                viewport,route,'native link destination changed',selection_check)
             if viewport == 390:
                 switch.click()
                 page.wait_for_url('**/ko/' if lang != 'ko' else BASE + '/')
