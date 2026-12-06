@@ -29,6 +29,7 @@ class HomeRecognitionLanguageEntryTests(unittest.TestCase):
                      "typeof window.gtag!=='function'",'homepage_recognition_archive',
                      "item_id:locale","link.getAttribute('href')!==routes[locale]",
                      "homepage_language_switch","en_to_ko","ko_to_en",
+                     "content_type:'homepage_language_switch_'+localeRoute.direction",
                      "languageSwitch.getAttribute('hreflang')===localeRoute.hreflang"):
             self.assertIn(item,src)
         for dangerous in ('window.location=', 'preventDefault(', 'fetch(', 'localStorage', 'navigator.sendBeacon'):
@@ -37,6 +38,8 @@ class HomeRecognitionLanguageEntryTests(unittest.TestCase):
         self.assertIn('homepage language switch',PRIVACY)
         self.assertIn('en_to_ko',PRIVACY)
         self.assertIn('ko_to_en',PRIVACY)
+        self.assertIn('homepage_language_switch_en_to_ko',PRIVACY)
+        self.assertIn('homepage_language_switch_ko_to_en',PRIVACY)
         result=subprocess.run(["node",str(ROOT/"tests/home_recognition_language_selection_runtime.cjs")],
                               cwd=ROOT,check=False,capture_output=True,text=True,timeout=15)
         self.assertEqual(result.returncode,0,result.stderr)

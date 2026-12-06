@@ -181,7 +181,7 @@ with sync_playwright() as p:
               return {enabled,afterDnt,afterMissingGa4,href:switchLink.getAttribute('href')};
             }""")
             assert selection_check['enabled'] == [['event','select_content',{
-                'content_type':'homepage_language_switch',
+                'content_type':'homepage_language_switch_'+('ko_to_en' if lang == 'ko' else 'en_to_ko'),
                 'item_id':'ko_to_en' if lang == 'ko' else 'en_to_ko'
             }]], (viewport,route,'home locale event',selection_check)
             assert selection_check['afterDnt'] == 1 and selection_check['afterMissingGa4'] == 1, (
