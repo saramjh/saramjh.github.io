@@ -58,6 +58,15 @@ with sync_playwright() as p:
         assert browse.is_hidden(), ("full archive mixed with search", width)
         assert page.locator("#search-article-section").is_visible()
         assert page.locator("#search-results li").count() > 0
+        # The published 260-row archive has no genuine RAG entry. Previously
+        # its seven matches came only from storage/coverage inside other words.
+        field.fill("RAG")
+        page.wait_for_function(
+            "() => document.querySelector('#search-result-status').textContent.includes('No matching')"
+        )
+        assert page.locator("#search-results li").count() == 0, (
+            "RAG must not return unrelated storage or coverage articles", width
+        )
         field.fill("cokacremote github")
         page.wait_for_function(
             "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
@@ -270,7 +279,9 @@ with sync_playwright() as p:
             }.issubset(latin_urls), (
                 "source language records missing from original brand query", locale, width
             )
-            field.fill("AI")
+            # Spoonie has more than 20 original entries. Test the full page
+            # batch size without relying on broad substring false positives.
+            field.fill("Spoonie")
             more = reader.locator("#search-more-articles")
             more.wait_for(state="visible")
             assert more.inner_text() == (

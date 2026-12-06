@@ -154,6 +154,21 @@
     return item.url.startsWith(EVIDENCE_PREFIX);
   }
 
+  // Short Latin terms frequently denote technologies (RAG, API, AI). Keep
+  // prefix typing, but never match their letters inside an unrelated word.
+  // Longer terms and Hangul retain the existing substring search behavior.
+  function matchesTerm(text, term) {
+    if (!/^[a-z][a-z0-9+#.]{1,2}$/.test(term)) return text.includes(term);
+    let index = text.indexOf(term);
+    while (index !== -1) {
+      // The two-code-unit slice also preserves a preceding astral letter.
+      if (!/[\p{L}\p{N}]$/u.test(text.slice(Math.max(0, index - 2), index)))
+        return true;
+      index = text.indexOf(term, index + 1);
+    }
+    return false;
+  }
+
   function questionSubject(query) {
     // Only remove a complete question frame; keep the subject's AND terms.
     const englishDefinition = /^what\s+is\s+(.+?)\s*[?!]*$/i.exec(query);
@@ -199,9 +214,9 @@
     }
     const matched = records.filter(function (item) {
       return words.every(function (word) {
-        return item.searchText.includes(word) ||
+        return matchesTerm(item.searchText, word) ||
           (BRAND_ALIASES[word] || []).some(function (alias) {
-            return item.searchText.includes(alias);
+            return matchesTerm(item.searchText, alias);
           });
       });
     });

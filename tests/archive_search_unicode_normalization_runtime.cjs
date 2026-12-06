@@ -26,6 +26,11 @@ const originalRows = [
   {title: '스푸니 요리 기록', description: '한글 원문', tags: '요리', url: '/spoonie-korean/'},
   {title: 'Ｆｕｌｌｗｉｄｔｈ field guide', description: 'Source typography', tags: 'testing', url: '/unicode-width/'},
   {title: 'KoreAves taxonomy', description: 'Birds', tags: 'KoreAves', url: '/koreaves/'},
+  {title: 'Browser Storage', description: 'State persistence', tags: 'Web', url: '/storage/'},
+  {title: 'Regression coverage', description: 'Testing', tags: 'QA', url: '/coverage/'},
+  {title: 'RAG retrieval notes', description: 'Original example', tags: 'RAG', url: '/rag/'},
+  {title: 'AI coding notes', description: 'Developer guide', tags: 'AI', url: '/ai/'},
+  {title: 'Email handling', description: 'Inbox management', tags: 'Mail', url: '/email/'},
   {title: 'Spoonie directory', description: 'Directory listing', tags: 'Spoonie',
     url: '/portfolio/recognition/#evidence-spoonie'}
 ];
@@ -51,6 +56,14 @@ function search(text) {
     'index text must normalize as well as the query');
   assert.deepEqual(search('KoreAves').articles, ['/koreaves/'],
     'unrelated original project search remains isolated');
-  assert.equal(nodes['search-input'].value, 'KoreAves', 'visible field untouched');
+  assert.deepEqual(search('RAG').articles, ['/rag/'],
+    'Acronym RAG must not match mid-word storage or coverage');
+  assert.deepEqual(search('rag').articles, ['/rag/'],
+    'Lowercase acronym has the same boundary semantics');
+  assert.deepEqual(search('AI').articles, ['/ai/'],
+    'Short token AI must not match the middle of email');
+  assert.deepEqual(search('SPO').articles, ['/spoonie-recipe/'],
+    'Short Latin prefix typing still finds original Spoonie articles');
+  assert.equal(nodes['search-input'].value, 'SPO', 'visible field untouched');
   console.log('PASS Unicode NFKC search: fullwidth Latin, Hangul NFD, source normalization, AND and evidence isolation');
 })().catch(error => { console.error(error); process.exitCode = 1; });

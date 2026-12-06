@@ -35,7 +35,8 @@ class BalancedSearch(unittest.TestCase):
         self.assertIn('document.createElement', text)
         self.assertIn('.textContent', text)
         self.assertNotIn('results.innerHTML', text)
-        self.assertIn('item.searchText.includes(word)', text)
+        self.assertIn('function matchesTerm(text, term)', text)
+        self.assertIn('matchesTerm(item.searchText, word)', text)
         self.assertIn('.map(readable).join(', text)
         self.assertNotIn("[item.title, item.description, item.tags].join(' ')", text)
 
