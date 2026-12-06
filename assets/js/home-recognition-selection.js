@@ -36,7 +36,7 @@
       if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.msDoNotTrack==='1')return;
       if(typeof window.gtag!=='function')return;
       window.gtag('event','select_content',{
-        content_type:'homepage_language_switch',
+        content_type:'homepage_language_switch_'+localeRoute.direction,
         item_id:localeRoute.direction
       });
     });

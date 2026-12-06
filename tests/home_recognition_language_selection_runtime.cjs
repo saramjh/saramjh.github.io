@@ -52,13 +52,13 @@ function setup({dnt='0',ga=true,route='/',invalidLink=false}={}){
   s.elements[1].handlers.click();
   assert.deepEqual(JSON.parse(JSON.stringify(s.calls)),[['event','select_content',{content_type:'homepage_recognition_archive',item_id:'en'}],['event','select_content',{content_type:'homepage_recognition_archive',item_id:'ko'}]]);
   s.localeSwitch.handlers.click();
-  assert.deepEqual(JSON.parse(JSON.stringify(s.calls[2])),['event','select_content',{content_type:'homepage_language_switch',item_id:'en_to_ko'}]);
+  assert.deepEqual(JSON.parse(JSON.stringify(s.calls[2])),['event','select_content',{content_type:'homepage_language_switch_en_to_ko',item_id:'en_to_ko'}]);
 }
 {
   const s=setup({route:'/ko/'});
   assert.equal(s.calls.length,0,'Korean page initial load cannot emit selection');
   s.localeSwitch.handlers.click();
-  assert.deepEqual(JSON.parse(JSON.stringify(s.calls)),[['event','select_content',{content_type:'homepage_language_switch',item_id:'ko_to_en'}]]);
+  assert.deepEqual(JSON.parse(JSON.stringify(s.calls)),[['event','select_content',{content_type:'homepage_language_switch_ko_to_en',item_id:'ko_to_en'}]]);
 }
 {
   const s=setup({dnt:'1'});
