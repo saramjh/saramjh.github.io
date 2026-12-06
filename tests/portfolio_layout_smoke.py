@@ -109,6 +109,47 @@ with sync_playwright() as p:
             bounds = switch.bounding_box()
             assert bounds and bounds['height'] >= 44 and bounds['x'] >= 0
             assert bounds['x'] + bounds['width'] <= viewport + 2
+            light_style = switch.evaluate("""el => {
+                const style = getComputedStyle(el);
+                const rgb = value => value.match(/[0-9.]+/g).slice(0, 3).map(Number).map(v => v / 255);
+                const luminance = value => {
+                    const [r, g, b] = rgb(value).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+                    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                };
+                const fg = luminance(style.color);
+                const bg = luminance(getComputedStyle(document.body).backgroundColor);
+                return {
+                    paddingLeft: style.paddingLeft,
+                    paddingRight: style.paddingRight,
+                    color: style.color,
+                    contrast: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+                };
+            }""")
+            assert light_style['paddingLeft'] == '8px' and light_style['paddingRight'] == '8px', (
+                viewport, route, 'language switch spacing must follow the 4px grid', light_style)
+            assert light_style['contrast'] >= 4.5, (
+                viewport, route, 'light-theme language link contrast', light_style)
+            page.evaluate("document.body.setAttribute('data-theme', 'dark')")
+            dark_style = switch.evaluate("""el => {
+                const style = getComputedStyle(el);
+                const rgb = value => value.match(/[0-9.]+/g).slice(0, 3).map(Number).map(v => v / 255);
+                const luminance = value => {
+                    const [r, g, b] = rgb(value).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+                    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                };
+                const fg = luminance(style.color);
+                const bg = luminance(getComputedStyle(document.body).backgroundColor);
+                return {
+                    color: style.color,
+                    background: getComputedStyle(document.body).backgroundColor,
+                    contrast: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+                };
+            }""")
+            assert dark_style['color'] == 'rgb(255, 82, 119)', (
+                viewport, route, 'existing dark theme link token not applied', dark_style)
+            assert dark_style['contrast'] >= 4.5, (
+                viewport, route, 'dark-theme language link contrast', dark_style)
+            page.evaluate("document.body.removeAttribute('data-theme')")
             if lang == 'ko':
                 assert page.get_by_role('navigation', name='주 탐색', exact=True).count() == 1
                 assert page.locator('.post-item-title a').evaluate_all(

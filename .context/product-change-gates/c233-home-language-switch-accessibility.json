@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "project_root": "/private/tmp/dev-c233-korean-home-language-switch-20261206",
+  "task": "c233-home-language-switch-accessibility",
+  "requested_user_job": "Keep the existing Korean/English homepage language switch easy to tap and readable in both light and dark themes.",
+  "decision": "LEAF_EXTENSION",
+  "ui_change": true,
+  "baseline": {
+    "kind": "deployed",
+    "runtime_url": "https://saramjh.github.io/ko/",
+    "observed_at": "2026-12-06T01:34:13.846322Z",
+    "desktop_evidence_file": ".context/product-change-gates/evidence/c233-before-desktop-browser-runtime.log",
+    "mobile_evidence_file": ".context/product-change-gates/evidence/c233-before-mobile-browser-runtime.log",
+    "current_user_flow": "A visitor opens /ko/, follows one of seven project links or one of the latest Korean posts, and can switch to the English root. Existing Korean articles continue to link home to /.",
+    "first_viewport_and_viewer_constraints": "The current homepage keeps its original author section, project directory and recent-post list. The language link sits in the project heading. Preserve 44px touch height, mobile width at 390px, tablet at 768px and desktop at 1440px; do not add another hero or content block.",
+    "release_lineage": "C232 was already merged and deployed as main 79d6d038051b97409a77c01ae62ac70a82069604 (PR #399, Pages run 47591852475). This C233 audit is a preflight for a separate corrective spacing/contrast patch only; it does not retroactively satisfy C232’s missed preflight.",
+    "desktop_evidence_file_note": "Existing GitHub Actions real-Chrome runtime log for 768px and 1440px; this is runtime evidence, not a screenshot.",
+    "mobile_evidence_file_note": "Existing GitHub Actions real-Chrome runtime log for 390px and JavaScript-disabled fallback; this is runtime evidence, not a screenshot."
+  },
+  "existing_surfaces": [
+    {
+      "surface": "Existing Jekyll homepage / and static Korean homepage /ko/",
+      "user_question": "How can Korean-first visitors discover the owner's projects and Korean development posts, then move to the English homepage?",
+      "code_or_component_owner": "_layouts/home.html, .project-showcase-heading, .home-language-switch in _sass/klise/_layout.scss, and the shared dark theme in _sass/klise/_dark.scss",
+      "existing_capability": "The language link already exists; the two static homepages already contain their locale-specific project and post links.",
+      "intended_change": "Correct only the language link's 4px-grid spacing and dark-theme contrast."
+    }
+  ],
+  "recursion_answers": {
+    "unmet_task_vs_existing": "The language-switch task is already solved. The remaining defects are 5.6px horizontal padding, which misses the 4px grid, and a light-blue link on the dark background with insufficient contrast.",
+    "correct_surface_owner": "The existing home-language-switch selector in _sass/klise/_layout.scss owns its geometry; the established dark palette in _sass/klise/_dark.scss owns its dark-mode color.",
+    "duplication_across_surfaces": "There is one language switch on each homepage. No new component or second navigation control is needed.",
+    "smallest_alternative": "Change 0.35rem to 0.5rem and add one dark-theme override using the existing $dark-text-link-blue token.",
+    "mobile_and_accessibility_impact": "Keep min-height 44px and visible focus outline. At 390, 768 and 1440px check no overflow, and verify the dark link contrast exceeds 4.5:1.",
+    "regression_and_rights": "No route, copy, data, source, media, external account or third-party rights change. Preserve existing Korean article home links and all seven project URLs."
+  },
+  "recursion_rounds": [
+    {
+      "challenge": "Is horizontal padding needed, or should the link have no side padding?",
+      "evidence": "The existing link already has a 44px minimum height but 0.35rem equals 5.6px, outside the 4px grid. Removing padding narrows the touch area and gives the text no breathing room.",
+      "revised_decision": "Keep the native link and 44px height; use 0.5rem (8px) horizontal padding."
+    },
+    {
+      "challenge": "Can the existing light blue link token be reused unchanged in dark mode?",
+      "evidence": "The light token #003fff on the dark background #131418 measures 2.77:1. The existing dark token #ff5277 on #131418 measures 5.89:1 and is already used by the site's dark theme.",
+      "revised_decision": "Keep #003fff in light mode and apply the existing $dark-text-link-blue token to the language switch and focus outline in dark mode."
+    }
+  ],
+  "duplication_audit": [
+    {
+      "proposed_feature": "A new language-switch control",
+      "existing_owner_or_none": "Existing .home-language-switch anchor in the homepage project heading",
+      "verdict": "EXTEND_EXISTING",
+      "evidence_and_reason": "The control already exists and has reciprocal URLs. Only its spacing and theme-specific color require correction."
+    }
+  ],
+  "design_fit": {
+    "existing_design_source": "Existing Jekyll theme tokens in _sass/_tokens.scss and the current shared layout/dark styles in _sass/klise/_layout.scss and _sass/klise/_dark.scss.",
+    "shared_components_to_reuse": [
+      ".project-showcase-heading",
+      ".home-language-switch a",
+      "$text-link-blue",
+      "$dark-text-link-blue"
+    ],
+    "language_and_content_rules": "Keep html lang, canonical, en-US/ko hreflang, x-default, Korean-only post filtering and reciprocal language URLs unchanged.",
+    "desktop_mobile_composition": "Retain the inline native anchor in the existing project heading. Keep 44px height and use 8px horizontal padding; no layout or component change.",
+    "first_viewport_impact": "Only a small horizontal padding adjustment and a dark-mode text/focus color correction; no added content or changed section order.",
+    "unslop_direction": {
+      "product": "A bilingual developer homepage that helps readers find the owner’s projects and technical posts.",
+      "character": "measured, direct, bilingual",
+      "world": "The existing editorial Jekyll site and its established theme",
+      "moments": "The existing project directory and chronological post list",
+      "signature": "An explicit language switch backed by reciprocal locale links"
+    },
+    "unslop_audit": [
+      "No gradients, glows, decorative icons, emoji or badges were introduced.",
+      "Existing Roboto typography, theme surfaces, project directory and post order remain unchanged.",
+      "The original 5.6px side padding was the only spacing-grid violation found in the new control.",
+      "The light blue link on the dark background measured 2.77:1; the existing dark token measures 5.89:1 and is used for the correction."
+    ]
+  },
+  "change_plan": {
+    "touchpoints": [
+      "_sass/klise/_layout.scss",
+      "_sass/klise/_dark.scss",
+      "tests/test_c232_korean_static_home.py",
+      "tests/portfolio_layout_smoke.py"
+    ],
+    "before_flow": "The link has a 44px minimum height, 5.6px horizontal padding and #003fff text in both themes.",
+    "after_flow": "The link keeps 44px height, uses 8px horizontal padding, uses #003fff on light surfaces and the existing #ff5277 dark token on dark surfaces, with a theme-matched focus outline.",
+    "smallest_diff_rationale": "Two narrowly scoped CSS declarations and focused regression assertions; no markup, route, copy or content changes.",
+    "rejected_alternatives": [
+      "Remove all horizontal padding",
+      "Replace the native anchor with a button component",
+      "Add a new color token or redesign the theme",
+      "Change the homepage layout or project directory"
+    ],
+    "regression_risks": [
+      "Mobile horizontal overflow",
+      "Dark-mode contrast",
+      "Keyboard focus visibility",
+      "44px touch target",
+      "Existing Korean article home navigation"
+    ],
+    "new_routes": [],
+    "new_route_reason": "No new route is needed; /ko/ already exists."
+  },
+  "owner_override": {
+    "exact_direct_quote": "",
+    "message_source": "",
+    "target": ""
+  },
+  "verification": {
+    "tests_run_with_result": [],
+    "desktop_browser_result": "Existing live-main Chrome browser tests on the deployed C232 build passed at 768px and 1440px for both / and /ko/; C233 will re-run after the CSS correction.",
+    "mobile_browser_result": "Existing live-main Chrome browser tests on the deployed C232 build passed at 390px and with JavaScript disabled; C233 will re-run after the CSS correction.",
+    "cross_surface_regression_result": "Existing C232 browser tests verified the English and Korean homepage routes, 7 project links, 100 post links, reciprocal language links, no-JS disclosure and preserved Korean article home route.",
+    "actual_release_lineage_result": "Current main 79d6d038051b97409a77c01ae62ac70a82069604 is deployed by Pages run 47591852475; live /ko/ and / both returned HTTP 200.",
+    "final_status": "NOT_RUN"
+  },
+  "process_deviation_from_c232": "C232 was implemented and deployed before the mandatory feature-scoped preflight was run. This is a recorded process deviation; C233 has its own preflight before the corrective source edit."
+}
