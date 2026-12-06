@@ -3,7 +3,7 @@ title: "AI 코딩 에이전트의 세션 맥락 이어가기: cokacremote"
 date: 2026-10-05
 modified: 2026-12-04
 last_modified_at: 2026-12-04
-tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI 코딩", "컨텍스트 유지", "세션 컨텍스트", "개발 에이전트", "프로젝트 메모리", "GitHub"]
+tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI 코딩", "컨텍스트 유지", "세션 컨텍스트", "개발 에이전트", "프로젝트 메모리", "GitHub", "Claude Code", "Cursor", "Codex", "프로젝트 규칙"]
 permalink: /ai-coding-context-continuity-cokacremote/
 layout: default
 lang: ko
