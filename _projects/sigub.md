@@ -22,7 +22,7 @@ Checking a payslip is difficult without a record of the hours and hourly rate th
 
 ## What I built
 
-I built Sigub to record clock-in and clock-out times across multiple jobs and estimate pay from those records. The public home page offers a seven-step demonstration with sample work entries, Google sign-in, and a separate hourly wage calculator. It also links to explanations of payslip deductions and basic employment rights.
+I built Sigub to record clock-in and clock-out times across multiple jobs and estimate pay from those records. The public home page offers a seven-step demonstration with sample work entries, Google sign-in, and a separate hourly wage calculator. The public landing page also introduces payslip deductions and basic employment rights.
 
 ## Checking older work records
 

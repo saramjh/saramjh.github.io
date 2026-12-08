@@ -25,6 +25,8 @@ class OriginalSigubPortfolioCase(unittest.TestCase):
         source = PROJECT.read_text(encoding="utf-8")
         self.assertIn("seven-step demonstration with sample work entries", source)
         self.assertIn("clock-in and clock-out times", source)
+        self.assertIn("introduces payslip deductions and basic employment rights", source)
+        self.assertNotIn("links to explanations", source)
         self.assertIn("hourly rates with effective dates", source)
         self.assertIn("do not verify a worker's actual payslip", source)
         self.assertIn(f"https://github.com/saramjh/szwagecalc/commit/{COMMIT}", source)
