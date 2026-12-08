@@ -55,7 +55,7 @@ class EpsonHeadingOutlineTests(unittest.TestCase):
                 self.assertIsNotNone(modified)
                 self.assertIsNotNone(updated)
                 self.assertEqual(modified.group(1), updated.group(1))
-                self.assertGreaterEqual(modified.group(1), "2026-12-02")
+                self.assertGreaterEqual(modified.group(1), "2026-12-08")
 
 
 if __name__ == "__main__":

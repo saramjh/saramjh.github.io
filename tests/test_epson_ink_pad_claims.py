@@ -23,9 +23,11 @@ class EpsonInkPadSafetyCopyTest(unittest.TestCase):
         self.assertIn("https://epson.com/support/epson-ink-pad-reset-utility-faqs", self.ko)
         self.assertIn("https://epson.com/support/epson-ink-pad-reset-utility-faqs", self.en)
 
-    def test_printed_success_is_not_printer_eeprom_verification(self):
-        self.assertIn("출력 메시지만으로 프린터의 실제 카운터 변경이 확인되지는 않습니다", self.ko)
-        self.assertIn("A printed success message alone does not prove the printer counter changed", self.en)
+    def test_reset_function_return_is_not_printer_eeprom_verification(self):
+        self.assertIn("출력문은 실제 카운터 변경의 증거가 아닙니다", self.ko)
+        self.assertIn("Check the actual printer status and model-specific service procedure", self.en)
+        self.assertIn("Operation unavailable", self.ko)
+        self.assertIn("Operation unavailable", self.en)
 
     def test_physical_steps_apply_to_documented_model_only(self):
         self.assertIn("아래 분해 단계는 작성자가 기록한 L3106 사례", self.ko)
