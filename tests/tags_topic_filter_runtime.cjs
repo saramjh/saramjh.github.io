@@ -21,7 +21,8 @@ assert.match(template, /tags-topic-filter\.js/);
 assert.match(template, /<h2 id=/, 'original tag deep links are retained');
 assert.match(template, /site\.tags\[name\]/, 'original grouped article list remains');
 
-function setup({state = null, rejectHistory = false, extraTopics = 0, hash = ''} = {}) {
+function setup({state = null, rejectHistory = false, extraTopics = 0, hash = '',
+  track = false, doNotTrack = '0', navigatorDnt = '0', navigatorMsDnt = '0'} = {}) {
   const panel = {hidden:true};
   const status = {textContent:''};
   const input = {
@@ -69,15 +70,18 @@ function setup({state = null, rejectHistory = false, extraTopics = 0, hash = ''}
     }
   };
   const events={};
-  const window = {history,location:{hash},addEventListener(name,fn){events[name]=fn;}};
-  vm.runInNewContext(source,{document:doc,window,Array,String}, {timeout:1000});
+  const recorded=[];
+  const window = {history,location:{hash},doNotTrack,addEventListener(name,fn){events[name]=fn;}};
+  if (track) window.gtag = (...args) => recorded.push(args);
+  const navigator={language:'en-US',doNotTrack:navigatorDnt,msDoNotTrack:navigatorMsDnt};
+  vm.runInNewContext(source,{document:doc,window,navigator,Array,String}, {timeout:1000});
   const type = value => {
     input.value = value;
     input.callbacks.input();
   };
   const visible = () => anchors.filter(x=>!x.hidden).map(x=>x.textContent);
   const visibleGroups = () => groups.filter(x=>!x.hidden).map(x=>x.tagName);
-  return {panel,input,status,anchors,groups,type,visible,visibleGroups,events,history,window,topicLinks,expandButton,
+  return {panel,input,status,anchors,groups,type,visible,visibleGroups,events,history,window,topicLinks,expandButton,recorded,navigator,
           reload:()=>setup({state:history.state})};
 }
 
@@ -189,3 +193,54 @@ const deepLinked=setup({extraTopics:30,hash:'#Topic29'});
 assert.equal(deepLinked.visible().length,35,'deep links keep all navigation chips');
 assert.equal(deepLinked.expandButton.hidden,true);
 console.log('PASS C241 clean first-screen disclosure, full reveal, search, clear and deep links');
+
+
+// C243: GA4 action events must have no raw query, tag label, URL or user identifier.
+const eventsFixture = setup({track:true,extraTopics:30});
+const action = (eventName) => ['event', eventName, {content_type:'blog_tag_navigation'}];
+const recordings = () => JSON.parse(JSON.stringify(eventsFixture.recorded));
+assert.deepEqual(recordings(), [], 'initial page view and render are not new action events');
+eventsFixture.type('K');
+eventsFixture.type('KO');
+eventsFixture.type('KoreAves');
+assert.deepEqual(recordings(), [action('tag_topic_search_started')], 'type counts only one search start');
+eventsFixture.type('');
+eventsFixture.type('Spoonie');
+assert.deepEqual(recordings(), [
+  action('tag_topic_search_started'),
+  action('tag_topic_search_started')
+], 'a genuinely new search can count again, without its text');
+eventsFixture.topicLinks.listeners.click({
+ target:{closest:()=>eventsFixture.anchors[1]},
+ ctrlKey:false,metaKey:false,shiftKey:false,altKey:false,defaultPrevented:false
+});
+assert.deepEqual(recordings()[2], action('tag_topic_select'), 'native chip selection counted once');
+eventsFixture.topicLinks.listeners.click({
+ target:{closest:()=>eventsFixture.anchors[2]},
+ ctrlKey:true,metaKey:false,shiftKey:false,altKey:false,defaultPrevented:false
+});
+assert.equal(recordings().length,3,'modified link click must not be counted as native selection');
+const expandMeasured=setup({track:true,extraTopics:30});
+expandMeasured.expandButton.callbacks.click();
+assert.deepEqual(JSON.parse(JSON.stringify(expandMeasured.recorded)),
+  [action('tag_topic_expand')], 'explicit full reveal measured once');
+assert.equal(expandMeasured.expandButton.hidden,true);
+const restoredTracked = setup({track:true,state:{__devTagTopicSearch:{query:'KoreAves'}}});
+assert.deepEqual(restoredTracked.recorded, [], 'restored history is not an actual new search');
+for (const opt of [
+  {doNotTrack:'1'}, {navigatorDnt:'1'}, {navigatorMsDnt:'1'}, {track:false}
+]) {
+  const v = setup({track:true,extraTopics:30,...opt});
+  v.type('KoreAves');
+  v.topicLinks.listeners.click({
+    target:{closest:()=>v.anchors[1]},
+    ctrlKey:false,metaKey:false,shiftKey:false,altKey:false,defaultPrevented:false
+  });
+  v.expandButton.callbacks.click();
+  assert.equal(v.recorded.length,0,'DNT or absent GA4 must suppress ALL three action types');
+}
+for (const item of recordings().concat(expandMeasured.recorded)) {
+  assert.deepEqual(Object.keys(item[2]),['content_type']);
+  assert.equal(item[2].content_type,'blog_tag_navigation');
+}
+console.log('PASS C243 three real topic actions, raw-query privacy, DNT and no GA4 fallback');
