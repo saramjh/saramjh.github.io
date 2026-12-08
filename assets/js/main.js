@@ -30,6 +30,8 @@
   const cbox = document.getElementById("menu-trigger");
 
   if (cbox) {
+    const navigation = typeof cbox.closest === "function"
+      ? cbox.closest("nav.menu") : null;
     const backgrounds = document.querySelectorAll(
       "body > .wrapper, body > .folio, body > .folio-footer, body > .folio-skip-link, body > .site-skip-link"
     );
@@ -47,7 +49,28 @@
 
     cbox.addEventListener("change", syncMenu);
     window.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !cbox.checked || !mobile.matches) return;
+      if (!cbox.checked || !mobile.matches) return;
+      if (event.key === "Tab" && navigation) {
+        // A full-screen menu must keep both Tab directions inside its visible
+        // controls. Inert background content alone does not stop focus from
+        // leaving the page after the final navigation link.
+        const stops = [...navigation.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter((element) =>
+          typeof element.getClientRects === "function" &&
+          element.getClientRects().length > 0
+        );
+        const first = stops[0];
+        const last = stops[stops.length - 1];
+        if (first && last &&
+            ((event.shiftKey && document.activeElement === first) ||
+             (!event.shiftKey && document.activeElement === last))) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+        return;
+      }
+      if (event.key !== "Escape") return;
       cbox.checked = false;
       syncMenu();
       cbox.focus();
