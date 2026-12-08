@@ -4,6 +4,12 @@ date: 2026-09-15
 modified: 2026-12-08
 last_modified_at: 2026-12-08
 tags: ["엡손프린터", "엡손잉크패드리셋", "폐잉크패드교체", "엡손리셋키없이", "맥북엡손리셋", "L3100", "L3106", "L3150", "L3160", "L1110", "L5190", "프린터자가수리", "reinkpy"]
+archive_search_terms:
+  - "L3156"
+  - "잉크패드 리셋"
+  - "잉크 패드 리셋 프로그램"
+  - "AdjProg"
+
 permalink: /epson-waste-ink-pad-reset-without-key/
 layout: default
 legacy_asset_url: /posts/epson-waste-ink-pad-reset-without-key/

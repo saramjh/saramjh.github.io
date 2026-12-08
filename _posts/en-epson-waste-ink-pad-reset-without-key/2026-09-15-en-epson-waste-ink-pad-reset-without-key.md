@@ -4,6 +4,11 @@ date: 2026-09-15
 modified: 2026-12-08
 last_modified_at: 2026-12-08
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
+archive_search_terms:
+  - "L3156"
+  - "AdjProg"
+  - "waste ink pad reset utility"
+
 permalink: /en-epson-waste-ink-pad-reset-without-key/
 layout: default
 legacy_asset_url: /posts/en-epson-waste-ink-pad-reset-without-key/
