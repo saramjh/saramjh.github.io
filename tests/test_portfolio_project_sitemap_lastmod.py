@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_LASTMOD = {
     "ai-agent-systems": "2026-11-19T00:31:29+09:00",
     "koreaves": "2026-12-03",
-    "sigub": "2026-11-02T16:29:10+09:00",
+    "sigub": "2026-12-09",
     "space-atlas": "2026-11-21",
     "spoonie": "2026-12-03",
 }
