@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-11-21
+last_modified_at: 2026-12-09
 title: "Space Atlas | Project case study"
 description: "Browser-based space-science models that let students change variables and inspect why textbook diagrams simplify reality."
 slug: space-atlas
@@ -48,6 +48,13 @@ In [PR #2](https://github.com/saramjh/space_atlas_student/pull/2), I corrected f
 Space Atlas also appears in the [NCASE Programs directory](https://ncase.org/programs/). Its [English record](/space-atlas-ncase-programs-en/) and [Korean record](/space-atlas-ncase-programs-ko/) explain the listing and its limits. I published a separate [Moon Phases activity on Share My Lesson](/space-atlas-share-my-lesson-en/) in October 2026, pairing the simulator with a prediction and explanation worksheet for grades 4 to 8. The [Korean activity note](/space-atlas-share-my-lesson-ko/) documents the same resource.
 
 These are verifiable publications and discovery routes. They do not establish school endorsement, classroom adoption or learning outcomes. For the original engineering overview, see [English](/space-atlas-student-en/) or [Korean](/space-atlas-student/).
+
+
+## Accepted open-source resource-list contributions
+
+Between October 16 and November 6, 2026, **six pull requests I submitted were merged into independently maintained education and science resource lists.** The edits made Space Atlas's working astronomy models easier to find in collections for study, home learning and science. The original records include [Awesome Study Resources PR #404](https://github.com/StudentSuite/awesome-study-resources/pull/404) and [Awesome Physics PR #19](https://github.com/wbierbower/awesome-physics/pull/19).
+
+The [English record of all six merges](/space-atlas-community-list-merges-en/) and [Korean explanation](/space-atlas-community-list-merges-ko/) link to each original pull request, including a later domain correction that was not counted as another placement. These merges document accepted resource-list edits; classroom use and learning outcomes have not been measured.
 
 ## Earth seasons activity
 
