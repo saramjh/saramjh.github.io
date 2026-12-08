@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Real keyboard-loop regression for the original fullscreen navigation."""
+import os
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -8,7 +9,7 @@ routes = ("/", "/archive/", "/tags/", "/portfolio/")
 selectors = "a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])"
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(headless=True)
+    browser = playwright.chromium.launch(headless=True, channel=os.getenv("BLOG_TEST_BROWSER_CHANNEL") or None)
     for route in routes:
         width = 280 if route in ("/", "/portfolio/") else 375
         context = browser.new_context(viewport={"width": width, "height": 840}, locale="en-US")
