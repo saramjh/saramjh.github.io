@@ -14,13 +14,14 @@ assert.match(template, /id="tag-topic-filter"/);
 assert.match(template, /id="tag-topic-query"/);
 assert.match(template, /id="tag-topic-status"/);
 assert.match(template, /id="tag-topic-links"/);
+assert.match(template, /id="tag-topic-expand-links"/);
 assert.match(template, /id="tag-topic-post-groups"/);
 assert.match(template, /class="tag-topic-group"/);
 assert.match(template, /tags-topic-filter\.js/);
 assert.match(template, /<h2 id=/, 'original tag deep links are retained');
 assert.match(template, /site\.tags\[name\]/, 'original grouped article list remains');
 
-function setup({state = null, rejectHistory = false} = {}) {
+function setup({state = null, rejectHistory = false, extraTopics = 0, hash = ''} = {}) {
   const panel = {hidden:true};
   const status = {textContent:''};
   const input = {
@@ -40,13 +41,15 @@ function setup({state = null, rejectHistory = false} = {}) {
     makeAnchor('한국어 학습','#한국어-학습'),
     makeAnchor('Data engineering','#Data-engineering')
   ];
+  for(let i=0;i<extraTopics;i++) anchors.push(makeAnchor('Topic'+i,'#Topic'+i));
   const groups = anchors.slice(1).map(anchor => ({hidden:false, tagName:anchor.textContent}));
   const topicLinks={listeners:{},contains(x){return anchors.includes(x);},
     addEventListener(name,fn){this.listeners[name]=fn;}};
+  const expandButton={hidden:true,textContent:'',callbacks:{},addEventListener(name,fn){this.callbacks[name]=fn;}};
   const doc = {
     getElementById(id) {
       return {'tag-topic-filter':panel, 'tag-topic-query':input, 'tag-topic-status':status,
-              'tag-topic-links':topicLinks}[id] || null;
+              'tag-topic-links':topicLinks,'tag-topic-expand-links':expandButton}[id] || null;
     },
     querySelectorAll(selector) {
       if (selector === '#tag-topic-links .tag-item') return anchors;
@@ -66,7 +69,7 @@ function setup({state = null, rejectHistory = false} = {}) {
     }
   };
   const events={};
-  const window = {history,location:{hash:''},addEventListener(name,fn){events[name]=fn;}};
+  const window = {history,location:{hash},addEventListener(name,fn){events[name]=fn;}};
   vm.runInNewContext(source,{document:doc,window,Array,String}, {timeout:1000});
   const type = value => {
     input.value = value;
@@ -74,7 +77,7 @@ function setup({state = null, rejectHistory = false} = {}) {
   };
   const visible = () => anchors.filter(x=>!x.hidden).map(x=>x.textContent);
   const visibleGroups = () => groups.filter(x=>!x.hidden).map(x=>x.tagName);
-  return {panel,input,status,anchors,groups,type,visible,visibleGroups,events,history,window,topicLinks,
+  return {panel,input,status,anchors,groups,type,visible,visibleGroups,events,history,window,topicLinks,expandButton,
           reload:()=>setup({state:history.state})};
 }
 
@@ -167,3 +170,22 @@ fragment.events.hashchange();
 assert.equal(fragment.input.value,'Spoonie');
 assert.deepEqual(fragment.visible(),['Spoonie']);
 console.log('PASS native hash navigation and Back/Forward restore each history entry');
+
+// C241: a clean, unfiltered visit should not force mobile readers to scan hundreds
+// of topic chips before they can reach the article directory.
+const large = setup({extraTopics:30});
+assert.equal(large.groups.length,34);
+assert.equal(large.visible().length,25,'all chip + 24 visible tags on clean entry');
+assert.equal(large.expandButton.hidden,false,'explicit reveal action is available');
+assert.equal(large.status.textContent,'24 of 34 topics shown');
+large.expandButton.callbacks.click();
+assert.equal(large.visible().length,35,'show all returns original full nav');
+assert.equal(large.expandButton.hidden,true);
+large.type('Topic2');
+assert.equal(large.visibleGroups().length,11,'query still sees all matching groups');
+large.type('');
+assert.equal(large.visible().length,35,'cleared user query restores all topics');
+const deepLinked=setup({extraTopics:30,hash:'#Topic29'});
+assert.equal(deepLinked.visible().length,35,'deep links keep all navigation chips');
+assert.equal(deepLinked.expandButton.hidden,true);
+console.log('PASS C241 clean first-screen disclosure, full reveal, search, clear and deep links');

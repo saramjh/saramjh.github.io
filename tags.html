@@ -20,6 +20,7 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
     <a class="tag-item" href="#{{ tag_id | url_encode }}">{{ name }}</a>
   {%- endfor -%}
 </div>
+<button type="button" class="tag-topic-show-all" id="tag-topic-expand-links" hidden>Show all topics</button>
 
 <details class="tag-topic-article-details" id="tag-topic-article-details" open>
   <summary>Browse articles by topic</summary>
