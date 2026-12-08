@@ -1,8 +1,8 @@
 ---
 title: "Epson Waste Ink Counter Reset Without a Key: L3106 Case and Model Checks"
 date: 2026-09-15
-modified: 2026-12-04
-last_modified_at: 2026-12-04
+modified: 2026-12-08
+last_modified_at: 2026-12-08
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
 permalink: /en-epson-waste-ink-pad-reset-without-key/
 layout: default
@@ -174,7 +174,7 @@ if not driver.spec.model:
 print("Connected Printer:", printer)
 print("Configured Model:", driver.spec.model)
 driver.reset_waste()
-print("Waste ink pad counter successfully reset to 0%!")
+print("Reset function returned. Verify the counter and printer status separately.")
 ```
 6. Do not run sudo venv/bin/python3 reinkpy/main.py yet. Wait until model support and physical pad service are confirmed and I authorize the counter write separately.
 ````
@@ -253,7 +253,7 @@ print("Configured Model:", driver.spec.model)
 
 # Reset waste ink counter to 0%
 driver.reset_waste()
-print("Waste ink pad counter successfully reset to 0%!")
+print("Reset function returned. Verify the counter and printer status separately.")
 ```
 
 ### Step 6 — Execute with Elevated Privileges
@@ -266,11 +266,11 @@ The documented command uses elevated privileges for raw USB access:
 sudo venv/bin/python3 reinkpy/main.py
 ```
 
-A printed success message alone does not prove the printer counter changed or that physical service was completed. The sample script may print the following text, but the output must not be used as an independent hardware verification:
+The script reports only that `reset_waste()` returned. [Upstream code](https://github.com/LeFZdev/reinkpy-fix/blob/588e2fb47fe4375ac2c258113ee6e5a801b9a02c/reinkpy/epson.py#L225-L236) can log `Operation unavailable` and return without running a counter-reset action. Check the actual printer status and model-specific service procedure before treating the operation as successful:
 ```text
 Connected Printer: <Device EPSON ...>
 Configured Model: L3106
-Waste ink pad counter successfully reset to 0%!
+Reset function returned. Verify the counter and printer status separately.
 ```
 
 If the waste ink counter action appears successful but the alert remains, avoid repeating writes and check the service procedure for the exact printer. A software result alone does not establish that the physical pad has been serviced.
@@ -329,7 +329,7 @@ Identical counter-reset behavior has not been established across these models. P
 <details style="margin-bottom: 1rem; border: 1px solid rgba(128,128,128,0.2); border-radius: 6px; padding: 12px 16px;">
   <summary style="font-weight: 700; cursor: pointer; color: inherit;">Q2. The red ink and paper lights are still alternately flashing after running the reset script.</summary>
   <p style="margin-top: 8px; font-size: 0.95rem; line-height: 1.6;">
-    <strong>Do not run the reset again</strong> simply because the warning remains. Verify the exact model, follow Epson pad-service instructions and contact authorized support if necessary. The example output text is produced by the script; it is not independent proof that the printer EEPROM changed or the physical waste pads are safe.
+    <strong>Do not run the reset again</strong> simply because the warning remains. Verify the exact model, follow Epson pad-service instructions and contact authorized support if necessary. The example reports that the reset function returned; it is not proof that the printer EEPROM changed or that the physical waste pads are safe.
   </p>
 </details>
 
