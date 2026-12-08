@@ -90,7 +90,8 @@
   var originalProjects={
     'https://koreaves.com/':'koreaves',
     'https://spaceatlasedu.org/':'space_atlas',
-    'https://spoonie.kr/':'spoonie'
+    'https://spoonie.kr/':'spoonie',
+    'https://sigub.kr/':'sigub'
   };
   Array.from(document.querySelectorAll('.folio-project-page .folio-project-header .folio-primary-cta[href]')).forEach(function(link){
     var href=link.getAttribute('href');
