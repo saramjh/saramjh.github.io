@@ -606,6 +606,22 @@ body:not(.portfolio-body) .site-skip-link {
   }
 }
 
+// The initial topic chip directory is shortened by JS. Keep the full list
+// in the server HTML for bookmarks and visitors without JavaScript.
+.tag-topic-show-all {
+  min-height: 44px;
+  margin: 0.85rem 0 0;
+  padding: 0.55rem 0.8rem;
+  color: inherit;
+  font: inherit;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  &[hidden] { display: none; }
+}
+
 // Home only: a compact editorial directory of independently hosted projects.
 .project-showcase {
   margin: 0 0 2.8rem;

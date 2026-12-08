@@ -1029,7 +1029,9 @@ with sync_playwright() as p:
         articles = page.locator('.post-item')
         article_count = articles.count()
         assert article_count > 900, (viewport, 'source articles removed', article_count)
-        assert page.locator('#tag-topic-status').inner_text() == f'{original - 1} topics'
+        assert page.locator('#tag-topic-status').inner_text() == f'24 of {original - 1} topics shown'
+        assert page.locator('#tag-topic-links .tag-item:visible').count() == 25
+        assert page.locator('#tag-topic-expand-links').is_visible()
         search = page.locator('#tag-topic-query')
         search.fill('koreaves')
         found = page.locator('#tag-topic-links .tag-item:visible')

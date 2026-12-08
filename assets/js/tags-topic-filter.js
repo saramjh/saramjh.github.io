@@ -9,6 +9,10 @@
   const all = links.find((link) => link.getAttribute("href") === "#");
   const topics = links.filter((link) => link !== all);
   const groups = [...document.querySelectorAll("#tag-topic-post-groups .tag-topic-group")];
+  const showAllButton = document.getElementById("tag-topic-expand-links");
+  const previewLimit = 24;
+  let userSearched = false;
+  let expandedLinks = false;
   if (!topics.length || topics.length !== groups.length) return;
 
   // The archive and tag browser share the same language convention.
@@ -25,6 +29,7 @@
     if (summary) { summary.textContent = "주제별 글 보기"; summary.lang = "ko"; }
     if (all) { all.textContent = "전체"; all.lang = "ko"; }
     status.lang = "ko";
+    if (showAllButton) showAllButton.lang = "ko";
   }
 
   const normalize = (value) => String(value).normalize("NFKC").toLocaleLowerCase().trim();
@@ -73,26 +78,45 @@
 
   const update = () => {
     const query = normalize(input.value);
-    // A real topic query needs its original article results in view.
+    // Preserve original search results, bookmarks and grouped article links.
     if (query && articleDetails) articleDetails.open = true;
+    const preview = Boolean(showAllButton) && !query && !userSearched &&
+      !expandedLinks && !window.location.hash && topics.length > previewLimit;
     let count = 0;
     topics.forEach((link, i) => {
       const matches = !query || names[i].includes(query);
-      link.hidden = !matches;
+      link.hidden = !matches || (preview && count >= previewLimit);
       groups[i].hidden = !matches;
       if (matches) count++;
     });
     if (all) all.hidden = Boolean(query);
-    status.textContent = koreanUI
-      ? (query ? "전체 " + topics.length + "개 주제 중 " + count + "개 표시"
-        : "주제 " + topics.length + "개")
-      : (query ? count + " of " + topics.length + " topics" : topics.length + " topics");
+    if (showAllButton) {
+      showAllButton.hidden = !preview;
+      if (preview) {
+        showAllButton.textContent = koreanUI
+          ? "전체 " + topics.length + "개 주제 보기"
+          : "Show all " + topics.length + " topics";
+      }
+    }
+    status.textContent = preview
+      ? (koreanUI ? "전체 " + topics.length + "개 주제 중 " + previewLimit + "개 표시"
+        : previewLimit + " of " + topics.length + " topics shown")
+      : (koreanUI
+        ? (query ? "전체 " + topics.length + "개 주제 중 " + count + "개 표시"
+          : "주제 " + topics.length + "개")
+        : (query ? count + " of " + topics.length + " topics" : topics.length + " topics"));
   };
 
   input.value = restoreQuery();
+  userSearched = Boolean(input.value);
   input.addEventListener("input", () => {
+    userSearched = true;
     update();
     rememberQuery();
+  });
+  if (showAllButton) showAllButton.addEventListener("click", () => {
+    expandedLinks = true;
+    update();
   });
   if (typeof window !== "undefined" && window.addEventListener) {
     // Chrome emits popstate with a null state BEFORE hashchange for a new

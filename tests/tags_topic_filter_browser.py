@@ -24,6 +24,13 @@ with sync_playwright() as playwright:
         expected_link_count = tag_links.count()
         assert expected_group_count == expected_link_count - 1
         assert expected_group_count > 100
+        reveal = page.locator("#tag-topic-expand-links")
+        assert reveal.is_visible()
+        assert page.locator("#tag-topic-links .tag-item:visible").count() == 25, "show only 24 topic chips plus all on first visit"
+        assert page.locator("#tag-topic-links").evaluate("node => node.getBoundingClientRect().height") < 900
+        reveal.click()
+        assert page.locator("#tag-topic-links .tag-item:visible").count() == expected_link_count
+        assert reveal.is_hidden()
         # The complete source is still present, while the new native summary
         # keeps the 634 article groups folded on an empty-query first visit.
         details = page.locator("#tag-topic-article-details")
@@ -85,6 +92,7 @@ with sync_playwright() as playwright:
         fallback = static.goto(base + "/tags/", wait_until="domcontentloaded", timeout=20000)
         assert fallback.status == 200
         assert static.locator("#tag-topic-filter").is_hidden()
+        assert static.locator("#tag-topic-expand-links").is_hidden()
         assert static.locator("#tag-topic-article-details").evaluate("node => node.open"), "no-JS source must remain fully expanded"
         assert static.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == expected_group_count
         assert static.locator("#tag-topic-links .tag-item:visible").count() == expected_link_count
