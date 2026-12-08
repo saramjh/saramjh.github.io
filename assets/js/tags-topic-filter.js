@@ -15,6 +15,16 @@
   let expandedLinks = false;
   if (!topics.length || topics.length !== groups.length) return;
 
+  // Record only explicit navigation actions, using the site's existing GA4.
+  // Never send the typed search text, tag name, fragment, URL or reader data.
+  const recordAction = (eventName) => {
+    if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+    if (window.doNotTrack === "1" ||
+      (typeof navigator !== "undefined" &&
+       (navigator.doNotTrack === "1" || navigator.msDoNotTrack === "1"))) return;
+    window.gtag("event", eventName, { content_type: "blog_tag_navigation" });
+  };
+
   // The archive and tag browser share the same language convention.
   // Keep server-rendered English controls for no-JS readers.
   const koreanUI = typeof navigator !== "undefined" &&
@@ -109,12 +119,17 @@
 
   input.value = restoreQuery();
   userSearched = Boolean(input.value);
+  let searchStarted = Boolean(normalize(input.value));
   input.addEventListener("input", () => {
+    const isSearching = Boolean(normalize(input.value));
+    if (isSearching && !searchStarted) recordAction("tag_topic_search_started");
+    searchStarted = isSearching;
     userSearched = true;
     update();
     rememberQuery();
   });
   if (showAllButton) showAllButton.addEventListener("click", () => {
+    if (!expandedLinks && !showAllButton.hidden) recordAction("tag_topic_expand");
     expandedLinks = true;
     update();
   });
@@ -132,6 +147,7 @@
           !event.defaultPrevented && !event.ctrlKey && !event.metaKey &&
           !event.shiftKey && !event.altKey);
         // Open before the browser follows the original #topic anchor.
+        if (nativeClick) recordAction("tag_topic_select");
         if (nativeClick && articleDetails) articleDetails.open = true;
         followingTagClick = nativeClick &&
           anchor.getAttribute("href") !== window.location.hash;
