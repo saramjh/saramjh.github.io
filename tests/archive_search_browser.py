@@ -58,6 +58,30 @@ with sync_playwright() as p:
         assert browse.is_hidden(), ("full archive mixed with search", width)
         assert page.locator("#search-article-section").is_visible()
         assert page.locator("#search-results li").count() > 0
+        # GSC final query/page evidence (Nov 20–Dec 5): these real Epson
+        # searches reached the existing cautionary L3106 case article, but
+        # the old title/description/tag-only internal index returned nothing.
+        for original_query in (
+            "l3156 잉크패드 리셋",
+            "엡손 l3100 잉크 패드 리셋 프로그램",
+            "엡손 l3150 잉크 패드 리셋 프로그램",
+            "adjprog l3100",
+        ):
+            field.fill(original_query)
+            page.wait_for_function(
+                "() => document.querySelector('#search-result-status').textContent.includes('Articles:')"
+            )
+            assert '/epson-waste-ink-pad-reset-without-key/' in (
+                page.locator('#search-results a').evaluate_all(
+                    "elements => elements.map(el => el.getAttribute('href'))"
+                )
+            ), ("actual source-backed Epson query not discoverable", width, original_query)
+        field.fill('l3256 잉크패드 리셋')
+        assert '/epson-waste-ink-pad-reset-without-key/' not in (
+            page.locator('#search-results a').evaluate_all(
+                "elements => elements.map(el => el.getAttribute('href'))"
+            )
+        ), ("never invent unsupported L3256 compatibility or model coverage", width)
         # The published 260-row archive has no genuine RAG entry. Previously
         # its seven matches came only from storage/coverage inside other words.
         field.fill("RAG")

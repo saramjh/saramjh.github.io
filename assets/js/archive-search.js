@@ -284,8 +284,10 @@
       records = items.filter(function (item) {
         return item && typeof item === 'object' && validLocalUrl(item.url);
       }).map(function (item) {
+        // Optional source-approved article lookup terms extend discoverability
+        // without altering reader-visible tags or implying model support.
         item.searchText = [item.title, item.description, item.tags,
-          item.descriptionKo, item.kindKo]
+          item.searchTerms, item.descriptionKo, item.kindKo]
           .map(readable).join(' ').normalize('NFKC').toLocaleLowerCase();
         return item;
       });

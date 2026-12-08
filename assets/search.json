@@ -12,6 +12,9 @@ layout: none
       "lang"     : {{ post.lang | default: site.lang | jsonify }},
       "description" : {{ post.description | jsonify }},
       "tags"     : {{ post.tags | join: ', ' | jsonify }},
+      {% if post.archive_search_terms %}
+      "searchTerms" : {{ post.archive_search_terms | join: ', ' | jsonify }},
+      {% endif %}
       "url"      : "{{ site.baseurl }}{{ post.url }}",
       "date"     : "{{ post.date }}"
     }
