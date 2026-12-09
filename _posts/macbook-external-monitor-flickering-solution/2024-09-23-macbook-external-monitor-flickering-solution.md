@@ -1,5 +1,7 @@
 ---
 title: "MacBook External Monitor Flickering Fix"
+modified: 2026-12-09
+last_modified_at: 2026-12-09
 description: "An archived 2024 MacBook external-monitor flickering guide covering cable checks and model-dependent reset procedures."
 date: 2024-09-23
 tags: ["MacBook External Monitor Flickering Fix", "MacBook Pro External Monitor Flickering Solution", "MacBook Air External Monitor Flickering Problem", "MacBook External Display Flickering Issue", "MacBook Pro External Display Flickering Solution", "iMac External Monitor Flickering Fix", "iMac External Display Flickering Solution"]
@@ -8,6 +10,9 @@ layout: default
 legacy_asset_url: /posts/macbook-external-monitor-flickering-solution/
 lang: en
 image: /macbook-external-monitor-flickering-solution/28d26ef777b3e7.webp
+social_image: /assets/images/social/macbook-display-flicker-en.png
+image_width: 1200
+image_height: 630
 alternate_lang: ko
 alternate_url: /kr-macbook-external-monitor-flickering-solution/
 ---
@@ -15,9 +20,12 @@ alternate_url: /kr-macbook-external-monitor-flickering-solution/
 <p style="background: rgba(0, 120, 212, 0.08); border-left: 4px solid #0078d4; padding: 10px 14px; margin-bottom: 24px; border-radius: 4px; font-size: 0.95rem;">
   🇰🇷 <strong>한국어 버전 안내:</strong> 이 글의 한국어 번역 및 국내 환경 가이드는 <a href="/kr-macbook-external-monitor-flickering-solution/"><strong>맥북 외장 모니터 깜빡임 문제 해결 가이드 (한국어)</strong></a>에서 확인하실 수 있습니다.
 </p>
+
+> **Model note (updated 9 December 2026):** The reset shortcuts in this 2024 guide are for some older Intel Macs. They are not universal fixes for external-display flickering. Apple says an SMC reset is unnecessary on Apple silicon, and its `Option` + `Command` + `P` + `R` NVRAM shortcut is for Intel Macs. Check your exact Mac model before trying the steps below. See [Apple's SMC guidance](https://support.apple.com/en-us/102623) and [startup key combinations](https://support.apple.com/en-us/102603).
+
 ## MacBook Air / MacBook Pro / MacBook Trackpad External Monitor Flickering Problem Solution
 
-If you're experiencing flickering issues with your external monitor connected to your MacBook Air, MacBook Pro, you're not alone. The issue is often caused by the battery being permanently attached to the device, leading to power supply problems.
+Flickering alone does not establish that a MacBook has a power-supply fault. Before attempting a reset, check the display cable, adapter and the supported resolution or refresh rate. Apple's [external-display troubleshooting guide](https://support.apple.com/en-us/102501) explains these connection checks; they are a starting point, not a diagnosis of every flicker.
 
 ## Solution
 
