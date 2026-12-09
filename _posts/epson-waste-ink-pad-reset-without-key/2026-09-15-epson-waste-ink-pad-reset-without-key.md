@@ -1,8 +1,8 @@
 ---
 title: "엡손 잉크패드 리셋키 없이 초기화하기: L3106 작업 사례와 모델별 주의"
 date: 2026-09-15
-modified: 2026-12-08
-last_modified_at: 2026-12-08
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 tags: ["엡손프린터", "엡손잉크패드리셋", "폐잉크패드교체", "엡손리셋키없이", "맥북엡손리셋", "L3100", "L3106", "L3150", "L3160", "L1110", "L5190", "프린터자가수리", "reinkpy"]
 archive_search_terms:
   - "L3156"
@@ -84,7 +84,7 @@ L3100, L3150 또는 L3156의 잉크패드 경고 때문에 이 글을 찾았다�
 </picture>
 <p style="font-size:0.8em; color:#888; margin-top:-10px;">Epson EcoTank Printer (Photo: Santeri Viinamäki, CC BY-SA 4.0 via Wikimedia Commons)</p>
 
-엡손 무한잉크 복합기(L3100~L3168, L1110, L5190 등)를 오래 사용하다 보면 갑자기 인쇄가 전면 중단되면서 **전원 램프와 잉크/용지 경고등(빨간불)이 번갈아 깜빡이는 상태(교차 점멸)**가 됩니다.
+잉크패드 수명 경고의 램프 패턴과 인쇄 가능 상태는 기종에 따라 다릅니다. [Epson L3110 공식 램프 상태 안내](https://files.support.epson.com/docid/cpd5/cpd55457/source/troubleshooting/reference/l3110/problem_light_status_l3110.html)는 **전원·용지 램프 동시 점멸**을 잉크패드 수명 경고로, **교차 점멸**을 여백 없는 인쇄용 패드 수명 경고로 구분합니다. 교차 점멸 때는 여백 없는 인쇄가 제한되며, PC에 계속 인쇄할 수 있다는 안내가 표시되면 안내된 버튼을 눌러 인쇄를 이어갈 수 있습니다. L3100·L3150·L3156 등 다른 기종에는 해당 모델의 공식 램프 상태 안내를 적용하세요.
 
 PC 모니터 화면과 엡손 상태 모니터(EPSON Status Monitor 3)에는 드라이버 버전에 따라 다음과 같은 **정확한 공식 경고 메시지**가 팝업됩니다:
 
