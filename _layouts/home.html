@@ -95,7 +95,7 @@ home: true
 </section>
 
 <h2 class="posts-item-note" aria-label="{% if page.lang == 'ko' %}최근 글{% else %}Recent Posts{% endif %}">{% if page.lang == 'ko' %}최근 글{% else %}Recent Posts{% endif %}</h2>
-<p class="home-archive-search"><a href="{{ '/archive/' | relative_url }}">{% if page.lang == 'ko' %}글·프로젝트 검색{% else %}Search articles and projects{% endif %}</a></p>
+<p class="home-archive-search"><a href="{% if page.lang == 'ko' %}{{ '/ko/archive/' | relative_url }}{% else %}{{ '/archive/' | relative_url }}{% endif %}">{% if page.lang == 'ko' %}글·프로젝트 검색{% else %}Search articles and projects{% endif %}</a></p>
 {%- assign recent_visible_limit = 20 -%}
 {%- assign older_posts_start = recent_visible_limit | plus: 1 -%}
 {%- assign home_posts = site.posts -%}

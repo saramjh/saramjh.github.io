@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (ROOT / "_layouts/home.html").read_text(encoding="utf-8")
-LITERAL = r"""<h2 class="posts-item-note"[^>]*>.*?</h2>\s*<p class="home-archive-search">\s*<a href="/archive/">([^<]+)</a>\s*</p>"""
+LITERAL = r"""<h2 class="posts-item-note"[^>]*>.*?</h2>\s*<p class="home-archive-search">\s*<a href="(/(?:ko/)?archive/)">([^<]+)</a>\s*</p>"""
 
 
 class HomeArchiveDiscoveryC303(unittest.TestCase):
@@ -14,8 +14,9 @@ class HomeArchiveDiscoveryC303(unittest.TestCase):
         heading_at = SOURCE.index('<h2 class="posts-item-note"')
         next_post_at = SOURCE.index("{%- assign recent_visible_limit = 20 -%}")
         block = SOURCE[heading_at:next_post_at]
-        self.assertIn('href="{{ \'/archive/\' | relative_url }}"', block)
+        self.assertIn("{{ '/archive/' | relative_url }}", block)
         self.assertEqual(SOURCE.count('class="home-archive-search"'), 1)
+        self.assertIn("'/ko/archive/' | relative_url", block)
         self.assertIn('글·프로젝트 검색', block)
         self.assertIn('Search articles and projects', block)
         self.assertNotIn('target="_blank"', block)
@@ -33,9 +34,10 @@ class HomeArchiveDiscoveryC303(unittest.TestCase):
                 html = (root / entry).read_text(encoding="utf-8")
                 match = re.search(LITERAL, html, re.S)
                 self.assertIsNotNone(match, "missing contextual link after recent posts")
-                self.assertEqual(match.group(1).strip(), expected)
+                self.assertEqual(match.group(1), "/ko/archive/" if locale == "ko" else "/archive/")
+                self.assertEqual(match.group(2).strip(), expected)
                 self.assertEqual(html.count('class="home-archive-search"'), 1)
-                self.assertIn('href="/archive/"', html)
+                self.assertIn('href="/ko/archive/"' if locale == "ko" else 'href="/archive/"', html)
                 self.assertNotIn('\ufffd', match.group(0))
 
 
