@@ -10,6 +10,7 @@ name: Sigub
 subtitle: Shift records and hourly wage calculations
 field: Work records and pay utilities
 summary: A free work log for recording shifts across multiple jobs, estimating pay and comparing work records with payslips.
+archive_description_ko: "여러 직업의 근무시간과 시급 이력을 기록하고, 급여 계산 결과를 명세서와 비교하도록 돕는 무료 근무 기록 서비스입니다."
 archive_search_terms:
   - '시급이요'
   - '근무 기록'
