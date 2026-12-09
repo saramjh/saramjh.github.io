@@ -260,8 +260,8 @@
     articleSection.hidden = articleMatches.length === 0;
     if (matched.length === 0) {
       status.textContent = koreanUI
-        ? '일치하는 글이나 외부 기록이 없습니다.'
-        : 'No matching articles or verified external records.';
+        ? '일치하는 프로젝트, 글 또는 외부 기록이 없습니다.'
+        : 'No matching projects, articles or verified external records.';
       return;
     }
     const projectCount = projectMatches.length

@@ -43,6 +43,6 @@ vm.runInNewContext(source,{document,fetch:async()=>({ok:true,json:async()=>rows}
  assert.equal(x.evidence[0].children[0].href,'/portfolio/recognition/#evidence-daily-korea');
  x=query('not-found-very-unique');
  assert.equal(x.evidence.length,0);assert.equal(x.articles.length,0);
- assert.match(x.status,/No matching articles/);
+ assert.match(x.status,/No matching projects, articles or verified external records/);
  console.log('PASS Korean external source search, first-party locale deep links, original titles, no duplicates, EN fallback, article isolation and zero results');
 })().catch(e=>{console.error(e);process.exitCode=1});

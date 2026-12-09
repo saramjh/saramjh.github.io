@@ -321,8 +321,8 @@ with sync_playwright() as p:
             )
             field.fill("c129-very-unlikely-original-archive-result")
             assert status.inner_text() == (
-                "일치하는 글이나 외부 기록이 없습니다."
-                if korean else "No matching articles or verified external records."
+                "일치하는 프로젝트, 글 또는 외부 기록이 없습니다."
+                if korean else "No matching projects, articles or verified external records."
             )
             assert reader.evaluate(
                 "() => document.documentElement.scrollWidth <= innerWidth"
