@@ -5,6 +5,11 @@ date: 2026-12-10
 modified: 2026-12-10
 last_modified_at: 2026-12-10
 tags: ["FreshExpire", "Food Information", "Next.js", "Data Provenance", "Developer Portfolio"]
+archive_search_terms:
+  - "expiry date"
+  - "food expiration"
+  - "storage conditions"
+
 permalink: /freshexpire-source-first-food-lookup-en/
 layout: default
 lang: en
