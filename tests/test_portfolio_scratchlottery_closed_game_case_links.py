@@ -43,7 +43,7 @@ class ScratchLotteryCaseDiscoveryTests(unittest.TestCase):
                 self.assertIn("https://github.com/saramjh/scratchLottery/pull/1", content)
                 self.assertIn("2026-11-30", content)
         self.assertEqual(text.count('data-case-id="jekyll_eu_consent_revocation"'), 1)
-        self.assertEqual(text.count('class="folio-writing-card"'), 7)
+        self.assertEqual(text.count('class="folio-writing-card"'), 8)
 
     def test_original_preview_image_exists_and_is_not_third_party(self):
         path = ROOT / "_posts" / f"{CASE}-en" / "tracker-20261130-og.png"
