@@ -10,6 +10,7 @@ name: Space Atlas
 subtitle: Interactive astronomy for learners
 field: Education / scientific visualisation
 summary: Browser-based space-science models that let students change variables and inspect why textbook diagrams simplify reality.
+archive_description_ko: "학생이 달의 위상, 지구의 계절, 행성 크기 등을 직접 조작하며 살펴볼 수 있는 우주 과학 학습 도구입니다."
 archive_search_terms:
   - '우주 교육'
   - '우주 과학'

@@ -124,23 +124,29 @@
     items.forEach(function (item) {
       const li = document.createElement('li');
       const link = document.createElement('a');
+      // Keep the original source-ledger evidence route exact.
       const originalEvidenceInKorean = koreanEvidenceQuery && isEvidence(item) &&
         typeof item.descriptionKo === 'string' && item.descriptionKo.trim().length > 0;
+      // Korean project notes do not redirect or alter the evidence route.
+      const originalProjectInKorean = koreanEvidenceQuery && isProject(item) &&
+        typeof item.descriptionKo === 'string' && item.descriptionKo.trim().length > 0;
+      const localizedDescription = originalEvidenceInKorean || originalProjectInKorean;
       link.href = originalEvidenceInKorean
         ? item.url.replace(EVIDENCE_PREFIX, '/portfolio/recognition/ko/#evidence-')
         : item.url;
       link.textContent = readable(item.title);
       if (item.lang === 'ko' || item.lang === 'en') link.lang = item.lang;
-      const description = readable(originalEvidenceInKorean
-        ? (item.descriptionKo || item.description) : item.description).trim();
+      const description = readable(localizedDescription
+        ? item.descriptionKo : item.description).trim();
       link.title = description;
       li.appendChild(link);
       if (description) {
-        // Existing Korean source notes stay outside the original title/link name.
+        // Keep the original title and link; localize only the source-owned note.
         const detail = document.createElement('p');
         detail.className = 'archive-result-description';
         detail.textContent = description;
         if (originalEvidenceInKorean) detail.lang = 'ko';
+        else if (originalProjectInKorean) detail.lang = 'ko';
         else if (item.lang === 'ko' || item.lang === 'en') detail.lang = item.lang;
         li.appendChild(detail);
       }
@@ -242,7 +248,7 @@
     // existing Korean evidence note and archive when the UI itself is Korean.
     // A Hangul query also opts into Korean source context on an English UI.
     renderList(evidenceList, evidenceMatches, koreanUI || /[가-힣]/.test(input.value));
-    if (projectList) renderList(projectList, projectMatches);
+    if (projectList) renderList(projectList, projectMatches, koreanUI || /[가-힣]/.test(input.value));
     const shownArticles = Math.min(articleMatches.length, visibleArticles);
     renderList(articleList, articleMatches.slice(0, shownArticles));
     moreArticles.hidden = shownArticles === articleMatches.length;

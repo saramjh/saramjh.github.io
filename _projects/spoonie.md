@@ -10,6 +10,7 @@ name: Spoonie
 subtitle: A social cooking and recipe project
 field: Consumer product / content design
 summary: A cooking-oriented web product exploring useful recipe discovery, personal recipe records, and community participation.
+archive_description_ko: "레시피를 찾고 인분을 조절하며, 직접 만든 요리 기록을 참고한 원본 레시피와 연결하도록 설계한 요리 서비스입니다."
 archive_search_terms:
   - '레시피 검색'
   - '요리 기록'

@@ -29,6 +29,9 @@ layout: none
         "kind"        : "project",
         "title"       : {{ project.name | jsonify }},
         "description" : {{ project.summary | jsonify }},
+        {% if project.archive_description_ko %}
+        "descriptionKo" : {{ project.archive_description_ko | jsonify }},
+        {% endif %}
         "tags"        : {{ project.slug | append: ' ' | append: project.subtitle | append: ' ' | append: project.field | jsonify }},
         {% if project.archive_search_terms %}
         "searchTerms" : {{ project.archive_search_terms | join: ', ' | jsonify }},

@@ -10,6 +10,7 @@ name: AI Agent Systems
 subtitle: Browser-based agent operations and continuity
 field: AI systems / operational reliability
 summary: Local orchestration experiments around browser AI sessions, context continuity, deduplicated actions, and project-specific agent workflows.
+archive_description_ko: "브라우저 AI 세션을 로컬 하네스와 수퍼바이저로 관리하며 컨텍스트 승계와 작업 중복 방지를 실험한 개발 프로젝트입니다."
 archive_search_terms:
   - 'AI 에이전트'
   - '개발 에이전트'
