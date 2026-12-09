@@ -220,6 +220,12 @@ with sync_playwright() as p:
         assert offline.locator("#archive-browse-section").is_visible(), (
             "index failure removed the no-JS browse fallback", width
         )
+        assert offline.locator("#archive-static-projects a").count() == 5, (
+            "index failure hid the five original project cases", width
+        )
+        assert offline.locator(
+            '#archive-browse-section a[href="/portfolio/recognition/"]'
+        ).count() == 1, ("external evidence hub lost when search failed", width)
         offline.close()
 
         no_js = browser.new_context(
@@ -231,6 +237,23 @@ with sync_playwright() as p:
         assert static.locator("#archive-browse-section").is_visible(), (
             "dated archive missing without JS", width
         )
+        assert static.locator(".search-article").is_hidden(), (
+            "nonfunctional search input shown without JavaScript", width
+        )
+        projects = set(static.locator("#archive-static-projects a").evaluate_all(
+            "nodes => nodes.map(node => node.getAttribute('href'))"
+        ))
+        assert projects == {
+            "/portfolio/koreaves/",
+            "/portfolio/space-atlas/",
+            "/portfolio/ai-agent-systems/",
+            "/portfolio/spoonie/",
+            "/portfolio/sigub/",
+        }, ("the five source-owned project pages are missing without JS", width, projects)
+        assert static.locator(
+            '#archive-browse-section a[href="/portfolio/recognition/"]'
+        ).count() == 1, ("recognition hub missing without JS", width)
+        assert static.locator("#archive-browse-section article.post-item").count() > 200
         no_js.close()
     # Existing single archive route: Korean browser readers should understand the
     # search field, outcome count and failure feedback, without translating titles.

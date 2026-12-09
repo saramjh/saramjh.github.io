@@ -42,7 +42,7 @@ class BalancedSearch(unittest.TestCase):
 
     def test_search_has_separate_browse_fallback_and_no_javascript_archive(self):
         self.assertIn('id="archive-browse-section"', ARCHIVE)
-        self.assertIn('aria-label="Browse articles by year"', ARCHIVE)
+        self.assertIn('aria-label="Browse projects, verified external records and articles by year"', ARCHIVE)
         self.assertIn("document.getElementById('archive-browse-section')", SCRIPT.read_text('utf8'))
         self.assertIn('archiveBrowse.hidden', SCRIPT.read_text('utf8'))
 
