@@ -285,6 +285,27 @@
     const nextLink = articleList.children[firstNewArticleIndex]?.firstElementChild;
     if (nextLink && typeof nextLink.focus === 'function') nextLink.focus();
   });
+  // Only a deliberate click on an existing project result is measurable.
+  // No search query, tag text, project name, URL or personal value is sent.
+  // The existing site analytics loader already honours Do Not Track.
+  if (projectList) projectList.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey ||
+        (typeof event.button === 'number' && event.button !== 0)) return;
+    const target = event.target;
+    const link = target && typeof target.closest === 'function'
+      ? target.closest('a[href]') : null;
+    if (!link || typeof projectList.contains !== 'function' ||
+        !projectList.contains(link) ||
+        !/^\/portfolio\/[a-z0-9-]+\/$/.test(link.getAttribute('href') || '')) return;
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    if (window.doNotTrack === '1' ||
+        (typeof navigator !== 'undefined' &&
+         (navigator.doNotTrack === '1' || navigator.msDoNotTrack === '1'))) return;
+    window.gtag('event', 'archive_project_select', {
+      content_type: 'blog_archive_project_navigation'
+    });
+  });
   if (typeof window === 'object' && window &&
       typeof window.addEventListener === 'function') {
     window.addEventListener('popstate', function () {
