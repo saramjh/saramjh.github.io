@@ -33,7 +33,7 @@ class C187EguExternalEducationEvidence(unittest.TestCase):
             body = p.read_text("utf8")
             self.assertIn(EGU, body)
             self.assertIn(ID, body)
-            self.assertIn("2026-12-05", body)
+            self.assertIn("December 5, 2026" if language == "en" else "2026년 12월 5일", body)
             self.assertIn("https://koreaves.com/guide/", body)
             self.assertIn("https://koreaves.com/gis/", body)
             self.assertIn("16", body)

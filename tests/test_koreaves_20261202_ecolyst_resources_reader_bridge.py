@@ -18,8 +18,8 @@ class EcolystResourceBridge(unittest.TestCase):
    with self.subTest(lang=lang):
     s=p.read_text(encoding="utf8")
     self.assertIn("date: 2026-11-02",s)
-    self.assertIn("modified: 2026-12-05",s)
-    self.assertIn("last_modified_at: 2026-12-05",s)
+    self.assertIn("modified: 2026-12-10",s)
+    self.assertIn("last_modified_at: 2026-12-10",s)
     self.assertEqual(s.count(SOURCE),1)
     self.assertEqual(s.count(f"/koreaves-ecolyst-public-qa-{lang}/"),1)
     self.assertTrue(PUBLIC[lang].is_file())

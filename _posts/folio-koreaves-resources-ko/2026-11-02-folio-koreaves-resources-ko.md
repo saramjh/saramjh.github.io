@@ -3,8 +3,8 @@ layout: milestone
 portfolio_ui: true
 published: true
 date: 2026-11-02
-modified: 2026-12-05
-last_modified_at: 2026-12-05
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 lang: ko
 alternate_lang: en
 alternate_url: /koreaves-external-resources-en/
@@ -44,7 +44,7 @@ KoreAves는 한국 조류의 이름과 분류, 지역별 출현 기록, 데이�
 - **[Nav-AI](https://nav-ai.net/ai/koreaves)**: 소프트웨어 디렉터리에 KoreAves 소개와 공식 사이트로 향하는 링크가 있다. 설명은 공개 홈페이지 정보를 기반으로 작성돼 실제 기능의 독립 평가나 이용자 증가를 입증하지는 않는다.
 
 - **[Bird Album 한국 페이지](https://birdalbum.com/countries/kr/)** (birdalbum-koreaves-further-reading): *Further reading* 항목에서 KoreAves 공식 사이트를 연결한다. 실제 공개 화면에서 [영어](https://birdalbum.com/countries/kr/), [한국어](https://birdalbum.com/ko/countries/kr/), [일본어](https://birdalbum.com/ja/countries/kr/), [프랑스어](https://birdalbum.com/fr/countries/kr/) 네 언어판의 링크를 확인했다. 네 언어에서 보인다고 별도 추천 네 건으로 계산하지 않는다.
-- **[GREENUS Resources & Tools](https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201)** (greenus-koreaves-community-tool): KoreAves가 독립 개발자 Jihun Oh의 *Mapping Tool*로 등록돼 있다. 자료 설명은 조류 관찰 근거를 지도로 살피고, 기록의 빈칸과 출처를 질문하는 환경 데이터 읽기 활동을 제안한다. *LEAF Pillars*에는 *Learning*으로 분류돼 있다. 이 등재는 공개된 교육 자료 목록에 관한 사실이며 실제 수업 도입이나 기관의 공식 검증을 뜻하지 않는다. 원문 페이지의 **Open Tool** 버튼은 현재 이전 `/explorer/` 경로(HTTP 404)를 사용하므로, [작동하는 KoreAves GIS 탐색기](https://koreaves.com/gis/)로 직접 이동해 [지도 표현 기준](https://koreaves.com/methodology/)을 함께 확인할 수 있다.
+- **[GREENUS Resources & Tools](https://greenus.upb.ro/share.php?t=t_35802c3c02e2be7201)** (greenus-koreaves-community-tool): KoreAves가 독립 개발자 Jihun Oh의 *Mapping Tool*로 등록돼 있다. 자료 설명은 조류 관찰 근거를 지도로 살피고, 기록의 빈칸과 출처를 질문하는 환경 데이터 읽기 활동을 제안한다. *LEAF Pillars*에는 *Learning*으로 분류돼 있다. 이 등재는 공개된 교육 자료 목록에 관한 사실이며 실제 수업 도입이나 기관의 공식 검증을 뜻하지 않는다. **2026년 12월 10일** 다시 확인한 결과, 원문 페이지의 **Open Tool** 버튼은 여전히 예전 `/explorer/` 주소를 사용하지만, 해당 주소는 **HTTP 301**로 [정상 작동하는 KoreAves GIS 탐색기](https://koreaves.com/gis/)(HTTP 200)로 이동한다. [지도 표현 기준](https://koreaves.com/methodology/)도 함께 확인할 수 있다.
 - **[유럽지구과학연합(EGU)의 교육 자료 목록](https://www.egu.eu/education/resources/595/koreaves-explore-south-korean-bird-evidence-using-regional-gis/)** (egu-koreaves-regional-gis-educational-resource): KoreAves가 *생물지구과학(BG)* 및 *지구·우주과학 정보학(ESSI)* 관련 자료로 수록돼 있다. 원문은 영어로 이용하는 **16~18세·성인 대상 교실 활동**으로 분류하며 [KoreAves 가이드](https://koreaves.com/guide/)를 연결한다. 지역별 GIS 기록과 출처를 비교하고 기록의 공백을 생물학적 부재로 해석하지 않도록 토론하는 용도다. 최초 수록일이나 실제 수업 적용 실적은 표시되지 않았고, EGU의 인증이나 공식 추천을 뜻하지 않는다.
 - **[Kantorilode의 Birds of Japan 링크 목록](https://kantorilode.com/links.html)** (kantorilode-koreaves-legacy-links): 2026년 11월 15일, 기본 도메인과 [web.app 페이지](https://kantorilode.web.app/links.html)에서 *SOUTH KOREAN BIRDING*이라는 링크가 [KoreAves](https://koreaves.com/)로 연결되는 것을 직접 확인했다. [기존 Weebly 목록](https://kantorilode.weebly.com/links.html)에는 *KOREAVES (South Korean bird database)*라는 이름으로 남아 있다. 이전에 기본 도메인에는 링크가 없다고 적었던 부분을 바로잡는다. 같은 목록의 여러 주소를 별도 등재나 실제 방문으로 계산하지 않는다.
 

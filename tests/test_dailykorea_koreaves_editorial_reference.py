@@ -13,7 +13,7 @@ class DailyKoreaKoreAvesEditorialReferenceTest(unittest.TestCase):
             self.assertEqual(text.count(URL_BY_LANG[lang]),1,lang)
             self.assertNotIn(URL_BY_LANG["en" if lang=="ko" else "ko"], text)
             self.assertIn("alternate_url:",text)
-            self.assertIn("modified: 2026-12-05",text)
+            self.assertIn("modified: 2026-12-10",text)
             self.assertIn("2026",text)
 
     def test_current_publisher_date_not_presented_as_original_release_date(self):
@@ -23,8 +23,8 @@ class DailyKoreaKoreAvesEditorialReferenceTest(unittest.TestCase):
         self.assertIn("currently dated November 19, 2026 by the publisher",en)
         self.assertNotIn("Daily Korea의 2026년 11월 15일",ko)
         self.assertNotIn("Daily Korea's November 15, 2026",en)
-        self.assertIn("last_modified_at: 2026-12-05",ko)
-        self.assertIn("last_modified_at: 2026-12-05",en)
+        self.assertIn("last_modified_at: 2026-12-10",ko)
+        self.assertIn("last_modified_at: 2026-12-10",en)
 
     def test_exact_first_party_resource_links_in_both_languages(self):
         for path in POSTS.values():
