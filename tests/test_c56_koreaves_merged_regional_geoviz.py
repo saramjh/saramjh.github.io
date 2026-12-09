@@ -44,7 +44,7 @@ class MergedMapContributionEvidence(unittest.TestCase):
                 self.assertIn(README, text)
                 self.assertEqual(text.count(EVIDENCE_ID), 2)  # exactly once in frontmatter and once in the source-linked body
                 self.assertIn('https://koreaves.com/gis/', text)
-                self.assertIn('modified: 2026-12-05', text)
+                self.assertIn('modified: 2026-12-10', text)
                 self.assertIn('permalink: ' + permalink, text)
 
     def test_count_updated_without_separate_duplicated_achievement_posts(self):
