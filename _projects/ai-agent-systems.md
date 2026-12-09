@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-11-19T00:31:29+09:00
+last_modified_at: 2026-12-09T23:15:14+09:00
 title: "AI Agent Systems | Project case study"
 description: "Local orchestration experiments around browser AI sessions, context continuity, deduplicated actions, and project-specific agent workflows."
 slug: ai-agent-systems
@@ -18,6 +18,9 @@ archive_search_terms:
   - '컨텍스트 유지'
   - '세션 컨텍스트'
 image: /assets/images/portfolio/agent-architecture.svg
+social_image: /assets/images/portfolio/agent-architecture-social.png
+image_width: 1200
+image_height: 630
 image_alt: Conceptual diagram of a local Session Supervisor coordinating five separately scoped project workers, including Dev
 writing_url: /web-chatgpt-browser-harness-orchestration-en/
 status: Evolving engineering work

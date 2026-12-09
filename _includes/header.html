@@ -101,7 +101,9 @@
         | truncate: 200
         | escape
     }}" />
-  {% if page.image %}
+  {% if page.social_image %}
+  <meta property="og:image" content="{{ page.social_image | absolute_url }}" />
+  {% elsif page.image %}
   <meta property="og:image" content="{{ page.image | absolute_url }}" />
   {% else %}
   <meta property="og:image" content="{{ site.image | absolute_url }}" />
@@ -130,7 +132,9 @@
         | truncate: 200
         | escape
     }}" />
-  {% if page.image %}
+  {% if page.social_image %}
+  <meta name="twitter:image" content="{{ page.social_image | absolute_url }}" />
+  {% elsif page.image %}
   <meta name="twitter:image" content="{{ page.image | absolute_url }}" />
   {% else %}
   <meta name="twitter:image" content="{{ site.image | absolute_url }}" />
