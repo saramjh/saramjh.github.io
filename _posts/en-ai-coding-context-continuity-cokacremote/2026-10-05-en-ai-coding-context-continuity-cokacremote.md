@@ -1,8 +1,8 @@
 ---
 title: "Keep AI Coding Context Across Sessions with cokacremote"
 date: 2026-10-05
-modified: 2026-12-04
-last_modified_at: 2026-12-04
+modified: 2026-12-09
+last_modified_at: 2026-12-09
 tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI coding", "context continuity", "coding agent memory", "project memory", "GitHub", "Claude Code", "Cursor", "Codex", "project conventions"]
 permalink: /en-ai-coding-context-continuity-cokacremote/
 layout: default
@@ -56,7 +56,7 @@ This sequence involves three different kinds of context:
 | **Instruction file** | Repeatable rules in files such as `AGENTS.md` or `CLAUDE.md` | Yes, when the client reloads the file |
 | **Persistent project memory** | Decisions, rejected approaches, blockers, verification state and next actions | Only if you build a capture-and-restore lifecycle |
 
-A larger context window does **not** replace persistent memory, and a repository instruction file does **not** automatically represent the current state of an in-progress project. That distinction is also the dominant pattern in current search results about coding-agent memory and cross-session continuity.
+A larger context window does **not** replace persistent memory, and a repository instruction file does **not** automatically represent the current state of an in-progress project.
 
 After I [connected the ChatGPT web app to my Mac through MCP](/en-chatgpt-mcp-local-development-setup/), this became more than an inconvenience. Being able to see the repository is not the same as carrying intent, rejected approaches, constraints and verification state into a new conversation.
 

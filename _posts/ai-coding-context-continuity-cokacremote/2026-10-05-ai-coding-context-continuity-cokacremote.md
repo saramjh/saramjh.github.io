@@ -1,8 +1,8 @@
 ---
 title: "AI 코딩 에이전트의 세션 맥락 이어가기: cokacremote"
 date: 2026-10-05
-modified: 2026-12-04
-last_modified_at: 2026-12-04
+modified: 2026-12-09
+last_modified_at: 2026-12-09
 tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI 코딩", "컨텍스트 유지", "세션 컨텍스트", "개발 에이전트", "프로젝트 메모리", "GitHub", "Claude Code", "Cursor", "Codex", "프로젝트 규칙"]
 permalink: /ai-coding-context-continuity-cokacremote/
 layout: default
@@ -56,7 +56,7 @@ MCP 도구 자체는 [cokacremote GitHub 저장소](https://github.com/kstost/co
 | **Instruction file** | `AGENTS.md`, `CLAUDE.md` 같은 반복 규칙·명령 | 파일이 다시 로드되면 유지 가능 |
 | **Persistent project memory** | 결정, 폐기안, blocker, 검증 결과, 다음 작업처럼 이어져야 할 의미 상태 | 별도 저장·복구 lifecycle이 있어야 함 |
 
-즉 **큰 컨텍스트 윈도우가 persistent memory를 대신하지 않고, instruction file도 진행 중인 프로젝트 상태 전체를 대신하지 않습니다.** 검색 상위 결과들도 이 차이를 중심으로 설명하고 있었고, 제 경우 실제 실패 지점도 정확히 여기였습니다.
+즉 **큰 컨텍스트 윈도우가 persistent memory를 대신하지 않고, instruction file도 진행 중인 프로젝트 상태 전체를 대신하지 않습니다.** 제 경우 실제 실패 지점도 정확히 여기였습니다.
 
 [웹 ChatGPT를 MCP로 제 Mac에 붙여 로컬 프로젝트를 직접 다루게 만든 뒤](/chatgpt-mcp-local-development-setup/), 이 문제는 더 위험해졌습니다. 도구가 프로젝트 파일을 볼 수 있어도 새 채팅이 이전 세션의 의도·금지사항·폐기안·검증 결과를 정확히 이어받는 것은 별개이기 때문입니다.
 
