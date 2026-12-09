@@ -41,4 +41,16 @@
       });
     });
   }
+  // Count only a reader selecting the contextual archive link beside recent
+  // posts. Reuse the existing first-party GA4 and DNT rules, with no query,
+  // destination, locale, identity or other visitor data in the event.
+  var archiveSearchLink=document.querySelector('.home-archive-search a');
+  if(localeRoute&&archiveSearchLink&&
+      archiveSearchLink.getAttribute('href')==='/archive/'){
+    archiveSearchLink.addEventListener('click',function(){
+      if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.msDoNotTrack==='1')return;
+      if(typeof window.gtag!=='function')return;
+      window.gtag('event','home_archive_search_select');
+    });
+  }
 })();
