@@ -10,6 +10,12 @@ name: AI Agent Systems
 subtitle: Browser-based agent operations and continuity
 field: AI systems / operational reliability
 summary: Local orchestration experiments around browser AI sessions, context continuity, deduplicated actions, and project-specific agent workflows.
+archive_search_terms:
+  - 'AI 에이전트'
+  - '개발 에이전트'
+  - '프로젝트 메모리'
+  - '컨텍스트 유지'
+  - '세션 컨텍스트'
 image: /assets/images/portfolio/agent-architecture.svg
 image_alt: Conceptual diagram of a local Session Supervisor coordinating five separately scoped project workers, including Dev
 writing_url: /web-chatgpt-browser-harness-orchestration-en/

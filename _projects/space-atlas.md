@@ -10,6 +10,12 @@ name: Space Atlas
 subtitle: Interactive astronomy for learners
 field: Education / scientific visualisation
 summary: Browser-based space-science models that let students change variables and inspect why textbook diagrams simplify reality.
+archive_search_terms:
+  - '우주 교육'
+  - '우주 과학'
+  - '천문학'
+  - '과학교육'
+  - '인터랙티브 학습'
 image: /assets/images/portfolio/space-atlas-desktop.jpg
 image_alt: Screenshot of the Space Atlas Moon phases learning simulator
 site_url: https://spaceatlasedu.org/

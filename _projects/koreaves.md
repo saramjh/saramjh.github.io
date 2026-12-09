@@ -10,6 +10,12 @@ name: KoreAves
 subtitle: Evidence atlas for South Korean birds
 field: Biodiversity / data provenance
 summary: An independent source-linked reference connecting taxon identities, regional occurrence evidence, and media provenance without equating records with populations.
+archive_search_terms:
+  - '한국 조류'
+  - '한국의 새'
+  - '조류 지도'
+  - '조류 기록'
+  - '탐조'
 image: /assets/images/portfolio/koreaves-desktop.jpg
 image_alt: Screenshot of the KoreAves bird evidence atlas
 site_url: https://koreaves.com/

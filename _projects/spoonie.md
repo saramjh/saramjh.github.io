@@ -10,6 +10,12 @@ name: Spoonie
 subtitle: A social cooking and recipe project
 field: Consumer product / content design
 summary: A cooking-oriented web product exploring useful recipe discovery, personal recipe records, and community participation.
+archive_search_terms:
+  - '레시피 검색'
+  - '요리 기록'
+  - '인분 조절'
+  - '레시피드'
+  - '집밥 레시피'
 image: /assets/images/portfolio/spoonie-desktop.jpg
 image_alt: Screenshot of the Spoonie cooking and recipes homepage
 site_url: https://spoonie.kr/
