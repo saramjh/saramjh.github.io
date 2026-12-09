@@ -58,6 +58,7 @@ class KoreanPrimaryNavigation(unittest.TestCase):
         cases = [
             ("koreaves-female-anatomy-guide-20261203-ko", "ko", KOREAN),
             ("spoonie-public-cache-freshness-20261203-ko", "ko", KOREAN),
+            ("ko/archive", "ko", KOREAN),
             ("koreaves-female-anatomy-guide-20261203-en", "en", ENGLISH),
             ("archive", "en-US", ENGLISH),
         ]
@@ -68,7 +69,10 @@ class KoreanPrimaryNavigation(unittest.TestCase):
                 parser = PrimaryMenuParser()
                 parser.feed(page.read_text(encoding="utf-8"))
                 self.assertEqual(parser.lang, lang)
-                self.assertEqual([item["href"] for item in parser.links[:5]], EXPECTED_URLS)
+                expected_urls = EXPECTED_URLS.copy()
+                if lang == "ko":
+                    expected_urls[2] = "/ko/archive/"
+                self.assertEqual([item["href"] for item in parser.links[:5]], expected_urls)
                 self.assertEqual([item["text"] for item in parser.links[:5]], labels)
 
 
