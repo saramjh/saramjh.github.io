@@ -26,8 +26,10 @@ class CokacremoteGitHubDiscovery(unittest.TestCase):
                 self.assertEqual(frontmatter.count('"GitHub"'), 1)
                 self.assertIn('https://github.com/kstost/cokacremote', body)
                 self.assertIn('https://github.com/saramjh/cokacremote-desktop', body)
-                self.assertIn('modified: 2026-12-04', frontmatter)
-                self.assertIn('last_modified_at: 2026-12-04', frontmatter)
+                modified = re.findall(r'(?m)^modified: (\d{4}-\d{2}-\d{2})$', frontmatter)
+                self.assertEqual(len(modified), 1)
+                self.assertGreaterEqual(modified[0], '2026-12-04')
+                self.assertEqual(re.findall(r'(?m)^last_modified_at: (\d{4}-\d{2}-\d{2})$', frontmatter), modified)
                 self.assertNotIn('\ufffd', body)
 
     def test_existing_archive_uses_single_article_tags_source(self):

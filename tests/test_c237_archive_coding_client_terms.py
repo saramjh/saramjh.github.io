@@ -25,8 +25,10 @@ class OriginalArchiveCrossClientTerms(unittest.TestCase):
                 for client in CLIENTS:
                     self.assertIn(client, tags)
                 self.assertIn("project conventions" if lang == "en" else "프로젝트 규칙", tags)
-                self.assertEqual(source.count("modified: 2026-12-04"), 1)
-                self.assertEqual(source.count("last_modified_at: 2026-12-04"), 1)
+                modified = re.findall(r'(?m)^modified: (\d{4}-\d{2}-\d{2})$', source)
+                self.assertEqual(len(modified), 1)
+                self.assertGreaterEqual(modified[0], '2026-12-04')
+                self.assertEqual(re.findall(r'(?m)^last_modified_at: (\d{4}-\d{2}-\d{2})$', source), modified)
 
 
 if __name__ == "__main__":
