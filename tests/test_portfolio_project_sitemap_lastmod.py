@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Dates of the last verified _projects/* source changes (not deployment times).
 SOURCE_LASTMOD = {
-    "ai-agent-systems": "2026-11-19T00:31:29+09:00",
+    "ai-agent-systems": "2026-12-09T23:15:14+09:00",
     "koreaves": "2026-12-03",
     "sigub": "2026-12-09",
     "space-atlas": "2026-12-09",
