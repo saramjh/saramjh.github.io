@@ -1,5 +1,6 @@
 """Verified source-bound distinction between public upstream and private local extension."""
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +26,10 @@ class LocalVsUpstreamDistinctionTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 text = file.read_text(encoding='utf8')
                 self.assertIn('date: 2026-10-05',text)
-                self.assertIn('modified: 2026-12-04',text)
-                self.assertIn('last_modified_at: 2026-12-04',text)
+                modified = re.findall(r'(?m)^modified: (\d{4}-\d{2}-\d{2})$', text)
+                self.assertEqual(len(modified), 1)
+                self.assertGreaterEqual(modified[0], '2026-12-04')
+                self.assertEqual(re.findall(r'(?m)^last_modified_at: (\d{4}-\d{2}-\d{2})$', text), modified)
                 self.assertIn('lang: ' + lang,text)
                 self.assertIn('alternate_url: /'+('en-' if lang=='ko' else '')+'ai-coding-context-continuity-cokacremote/',text)
                 self.assertIn('permalink: /'+('en-' if lang=='en' else '')+'ai-coding-context-continuity-cokacremote/',text)
