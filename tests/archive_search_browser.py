@@ -255,24 +255,25 @@ with sync_playwright() as p:
         ).count() == 1, ("recognition hub missing without JS", width)
         assert static.locator("#archive-browse-section article.post-item").count() > 200
         no_js.close()
-    # Existing single archive route: Korean browser readers should understand the
-    # search field, outcome count and failure feedback, without translating titles.
-    for locale in ("en-US", "ko-KR"):
+    # A reader's chosen archive URL determines UI language, even when their
+    # browser locale differs. Both pages retain the same original source URLs.
+    for locale, route in (("en-US", "/archive/"), ("ko-KR", "/ko/archive/"),
+                          ("en-US", "/ko/archive/"), ("ko-KR", "/archive/")):
         for width in (390, 1440):
             localized = browser.new_context(
                 viewport={"width": width, "height": 844}, locale=locale
             )
             reader = localized.new_page()
-            response = reader.goto(BASE + "/archive/", wait_until="domcontentloaded")
+            response = reader.goto(BASE + route, wait_until="domcontentloaded")
             assert response.status == 200
             field = reader.locator("#search-input")
-            korean = locale.startswith("ko")
+            korean = route.startswith("/ko/")
             expected_label = (
                 "프로젝트, 글, 외부 기록 검색" if korean
                 else "Search projects, articles and verified external records"
             )
             assert field.get_attribute("aria-label") == expected_label, (
-                "reader locale not applied to existing search accessibility", locale, width
+                "selected archive route locale not applied to search accessibility", locale, route, width
             )
             assert field.get_attribute("placeholder") == expected_label
             assert field.get_attribute("lang") == ("ko" if korean else None)
@@ -353,7 +354,7 @@ with sync_playwright() as p:
             if korean:
                 unavailable = localized.new_page()
                 unavailable.route("**/assets/search.json", lambda route: route.abort())
-                unavailable.goto(BASE + "/archive/", wait_until="domcontentloaded")
+                unavailable.goto(BASE + route, wait_until="domcontentloaded")
                 unavailable.locator("#search-input").fill("시급이요")
                 unavailable.wait_for_function(
                     "() => document.querySelector('#search-result-status').textContent.includes('검색을 사용할 수 없습니다.')"
