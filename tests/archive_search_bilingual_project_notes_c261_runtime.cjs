@@ -54,10 +54,42 @@ function makeApp(locale,rows){
   };
 }
 (async()=>{
-  const idx=JSON.parse(fs.readFileSync(process.argv[2]||path.join(root,'_site/assets/search.json'),'utf8'));
+  // GitHub Actions runs this suite before Jekyll build. In that phase, use
+  // the exact authored frontmatter as fixtures; verify rendered JSON separately
+  // when a production build path is explicitly supplied.
+  const sourceProjects=['ai-agent-systems','koreaves','sigub','space-atlas','spoonie'].map(slug=>{
+    const source=fs.readFileSync(path.join(root,'_projects',slug+'.md'),'utf8');
+    function property(key){
+      const match=source.match(new RegExp('^'+key+': ?(.+)$','m'));
+      assert.ok(match,'missing first-party '+key+': '+slug);
+      return match[1].replace(/^"|"$/g,'');
+    }
+    const terms=source.match(/^archive_search_terms:\n((?:  - '[^\n]+'\n)+)/m);
+    assert.ok(terms,'missing first-party Korean terms: '+slug);
+    return {
+      kind:'project',title:property('name'),
+      description:property('summary'),
+      descriptionKo:property('archive_description_ko'),
+      searchTerms:terms[1].split('\n').filter(Boolean).map(x=>x.slice(5,-1)).join(', '),
+      tags:slug,url:'/portfolio/'+slug+'/'
+    };
+  });
+  const hasBuiltIndex=!!process.argv[2];
+  const idx=hasBuiltIndex
+    ?JSON.parse(fs.readFileSync(process.argv[2],'utf8'))
+    :sourceProjects;
   const projects=idx.filter(x=>x.kind==='project');
-  assert.equal(idx.length,265);
+  if(hasBuiltIndex) assert.equal(idx.length,265);
   assert.equal(projects.length,5);
+  if(hasBuiltIndex){
+    for(const original of sourceProjects){
+      const actual=projects.find(x=>x.url===original.url);
+      assert.ok(actual,'rendered Jekyll index missing: '+original.url);
+      for(const key of ['title','description','descriptionKo','searchTerms']){
+        assert.equal(actual[key],original[key],'source/built index mismatch: '+original.url+':'+key);
+      }
+    }
+  }
   for(const p of projects){
     assert.ok(/[가-힣]/.test(p.descriptionKo),p.url);
     assert.match(p.description,/^[A-Z]/,'original English copy preserved');
