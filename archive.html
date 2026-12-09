@@ -31,7 +31,21 @@ comments: false
   <button type="button" id="search-more-articles" aria-controls="search-results" hidden>Show more articles</button>
 </section>
 
-<section id="archive-browse-section" aria-label="Browse articles by year">
+<section id="archive-browse-section" aria-label="Browse projects, verified external records and articles by year">
+  <section id="archive-static-projects" aria-labelledby="archive-static-projects-heading">
+    <h2 id="archive-static-projects-heading">Projects</h2>
+    {%- assign archive_browse_projects = site.projects | sort: 'order' -%}
+    {%- for project in archive_browse_projects -%}
+      {%- if project.portfolio_ui and project.name and project.summary -%}
+        <article class="post-item">
+          <h3 class="post-item-title">
+            <a href="{{ project.url | relative_url }}">{{ project.name | escape }}</a>
+          </h3>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+  <p><a href="{{ '/portfolio/recognition/' | relative_url }}">Browse verified external records</a></p>
 {%- for post in site.posts -%}
   {%- unless post.layout == 'redirect' -%}
   {%- capture current_year -%}{{ post.date | date: "%Y" }}{%- endcapture -%}
