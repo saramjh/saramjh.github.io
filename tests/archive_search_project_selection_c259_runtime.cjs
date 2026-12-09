@@ -23,7 +23,8 @@ function item(type) {
 const ids=[
  'search-input','search-result-status','search-evidence-section','search-project-section',
  'search-article-section','evidence-search-results','project-search-results','search-results',
- 'search-more-articles','archive-browse-section','search-project-heading'
+ 'search-more-articles','archive-browse-section','archive-static-projects',
+ 'search-project-heading'
 ];
 function prepare({dnt=false,hasGtag=true}={}) {
   const elements=Object.fromEntries(ids.map(id=>[id,item(id)]));
@@ -39,6 +40,13 @@ function prepare({dnt=false,hasGtag=true}={}) {
     {title:'KoreAves external record',description:'Third-party listing',tags:'KoreAves',
       url:'/portfolio/recognition/#evidence-koreaves-test'}
   ];
+  // The original server-rendered archive now lists the same five case URLs.
+  const staticList=elements['archive-static-projects'];
+  staticList.children=casePaths.map(slug=>{
+    const link=item('a');
+    link.href='/portfolio/'+slug+'/';
+    return link;
+  });
   const emitted=[];
   const win={
     history:{state:null,replaceState(next){this.state=next;}},
@@ -70,7 +78,20 @@ function prepare({dnt=false,hasGtag=true}={}) {
     });
     return link;
   }
-  return {elements,emitted,search,click};
+  function staticClick({href='/portfolio/sigub/',prevented=false,button=0,
+      ctrlKey=false,shiftKey=false,altKey=false,metaKey=false,other=false}={}) {
+    const list=elements['archive-static-projects'];
+    const link=other
+      ? Object.assign(item('a'),{href:'/portfolio/unlisted/'})
+      : list.children.find(el=>el.getAttribute('href')===href);
+    if(!link)throw new Error('STATIC_PROJECT_SOURCE_LINK_MISSING');
+    list.listeners.click({
+      defaultPrevented:prevented,button,ctrlKey,shiftKey,altKey,metaKey,
+      target:{closest:()=>link}
+    });
+    return link;
+  }
+  return {elements,emitted,search,click,staticClick};
 }
 (async()=>{
   const normal=prepare();
@@ -91,15 +112,30 @@ function prepare({dnt=false,hasGtag=true}={}) {
   normal.click({button:2});
   normal.click({other:true});
   assert.equal(normal.emitted.length,1,'ignored interactions must emit nothing');
+  const staticLink=normal.staticClick();
+  assert.equal(staticLink.getAttribute('href'),'/portfolio/sigub/');
+  assert.deepEqual(JSON.parse(JSON.stringify(normal.emitted[1])),
+    ['event','archive_project_select',{content_type:'blog_archive_project_navigation'}],
+    'static original project links share the existing constant privacy-safe event');
+  for(const flags of [{ctrlKey:true},{metaKey:true},{altKey:true},
+      {shiftKey:true},{prevented:true},{button:2},{other:true}])
+    normal.staticClick(flags);
+  assert.equal(normal.emitted.length,2,
+    'modified, prevented and unlisted static clicks must not emit');
+  assert.ok(!JSON.stringify(normal.emitted).includes('sigub') &&
+            !JSON.stringify(normal.emitted).includes('koreaves'),
+    'project names and navigation URLs cannot enter analytics payloads');
   const dnt=prepare({dnt:true});
   await new Promise(resolve=>setImmediate(resolve));
   dnt.search('sigub');
   dnt.click();
-  assert.equal(dnt.emitted.length,0,'DNT must prevent optional measurement');
+  dnt.staticClick();
+  assert.equal(dnt.emitted.length,0,'DNT prevents both optional measurement paths');
   const unconfigured=prepare({hasGtag:false});
   await new Promise(resolve=>setImmediate(resolve));
   unconfigured.search('spoonie');
   unconfigured.click();
+  unconfigured.staticClick();
   assert.equal(unconfigured.emitted.length,0,'no gtag means no fallback sender');
   assert.equal(normal.elements['search-article-section'].hidden,true,
     'separate original article results remain protected from project-only queries');

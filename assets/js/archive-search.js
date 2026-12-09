@@ -291,26 +291,34 @@
     const nextLink = articleList.children[firstNewArticleIndex]?.firstElementChild;
     if (nextLink && typeof nextLink.focus === 'function') nextLink.focus();
   });
-  // Only a deliberate click on an existing project result is measurable.
-  // No search query, tag text, project name, URL or personal value is sent.
-  // The existing site analytics loader already honours Do Not Track.
-  if (projectList) projectList.addEventListener('click', function (event) {
+  // Measure only a reader's normal click on an existing source-owned
+  // project case. Both filtered results and the new static browse fallback
+  // share the same anonymous event and opt-out checks.
+  function trackOriginalProjectSelection(event, sourceList) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey ||
         (typeof event.button === 'number' && event.button !== 0)) return;
     const target = event.target;
     const link = target && typeof target.closest === 'function'
       ? target.closest('a[href]') : null;
-    if (!link || typeof projectList.contains !== 'function' ||
-        !projectList.contains(link) ||
+    if (!link || typeof sourceList.contains !== 'function' ||
+        !sourceList.contains(link) ||
         !/^\/portfolio\/[a-z0-9-]+\/$/.test(link.getAttribute('href') || '')) return;
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
     if (window.doNotTrack === '1' ||
         (typeof navigator !== 'undefined' &&
          (navigator.doNotTrack === '1' || navigator.msDoNotTrack === '1'))) return;
+    // Never send the query, project name, destination or visitor data.
     window.gtag('event', 'archive_project_select', {
       content_type: 'blog_archive_project_navigation'
     });
+  }
+  if (projectList) projectList.addEventListener('click', function (event) {
+    trackOriginalProjectSelection(event, projectList);
+  });
+  const staticProjects = document.getElementById('archive-static-projects');
+  if (staticProjects) staticProjects.addEventListener('click', function (event) {
+    trackOriginalProjectSelection(event, staticProjects);
   });
   if (typeof window === 'object' && window &&
       typeof window.addEventListener === 'function') {
