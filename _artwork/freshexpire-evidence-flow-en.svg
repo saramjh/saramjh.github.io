@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">Which evidence applies to this package?</title><desc id="desc">Food dates, storage conditions, and recall notices are different checks. A storage reference does not extend a printed consume-by date.</desc>
+<g transform="translate(0 285)">
+<rect width="1200" height="630" fill="#f6faf7"/>
+<rect x="0" y="0" width="1200" height="13" fill="#4b9473"/>
+<text x="62" y="77" fill="#3a7359" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">FRESHEXPIRE · INFORMATION FLOW</text>
+<text x="62" y="137" fill="#173d31" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="43" font-weight="700">Which evidence applies to this package?</text>
+<text x="62" y="184" fill="#526e61" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="23">Food dates, storage conditions, and recall notices are different checks.</text>
+
+  <rect x="62" y="231" width="318" height="240" rx="15" fill="#ffffff" stroke="#b7d6c6" stroke-width="2"/>
+  <rect x="84" y="251" width="52" height="38" rx="9" fill="#d5f0df"/>
+  <text x="110" y="278" text-anchor="middle" fill="#164b39" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22" font-weight="700">01</text>
+  <text x="84" y="332" fill="#183c32" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="30" font-weight="700">Read the label</text>
+  <path d="M84 360H358" stroke="#dfe9e1" stroke-width="2"/>
+  <text x="84" y="392" fill="#3a514a" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="20">Exact product and printed date</text>
+  <text x="84" y="426" fill="#62766d" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="19">Start with the package</text>
+
+  <rect x="441" y="231" width="318" height="240" rx="15" fill="#ffffff" stroke="#b7d6c6" stroke-width="2"/>
+  <rect x="463" y="251" width="52" height="38" rx="9" fill="#d5f0df"/>
+  <text x="489" y="278" text-anchor="middle" fill="#164b39" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22" font-weight="700">02</text>
+  <text x="463" y="332" fill="#183c32" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="30" font-weight="700">Check conditions</text>
+  <path d="M463 360H737" stroke="#dfe9e1" stroke-width="2"/>
+  <text x="463" y="392" fill="#3a514a" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="20">Opened or sealed? Temperature?</text>
+  <text x="463" y="426" fill="#62766d" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="19">Keep the source and scope</text>
+
+  <rect x="820" y="231" width="318" height="240" rx="15" fill="#ffffff" stroke="#b7d6c6" stroke-width="2"/>
+  <rect x="842" y="251" width="52" height="38" rx="9" fill="#d5f0df"/>
+  <text x="868" y="278" text-anchor="middle" fill="#164b39" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22" font-weight="700">03</text>
+  <text x="842" y="332" fill="#183c32" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="30" font-weight="700">Read the notice</text>
+  <path d="M842 360H1116" stroke="#dfe9e1" stroke-width="2"/>
+  <text x="842" y="392" fill="#3a514a" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="20">Company, date, and batch</text>
+  <text x="842" y="426" fill="#62766d" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="19">Compare the official record</text>
+<path d="M385 355H433M425 347L434 355L425 363" fill="none" stroke="#45876a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M764 355H813M805 347L814 355L805 363" fill="none" stroke="#45876a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 523H1138" stroke="#c4d9cb" stroke-width="2"/>
+<text x="62" y="575" fill="#385e4b" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22">A storage reference does not extend a printed consume-by date.</text>
+<text x="1138" y="606" text-anchor="end" fill="#668474" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="15">freshexpire.com</text>
+</g>
+</svg>
