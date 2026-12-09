@@ -1,8 +1,8 @@
 ---
 title: "AI 코딩 에이전트의 세션 맥락 이어가기: cokacremote"
 date: 2026-10-05
-modified: 2026-12-09
-last_modified_at: 2026-12-09
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI 코딩", "컨텍스트 유지", "세션 컨텍스트", "개발 에이전트", "프로젝트 메모리", "GitHub", "Claude Code", "Cursor", "Codex", "프로젝트 규칙"]
 permalink: /ai-coding-context-continuity-cokacremote/
 layout: default
@@ -286,7 +286,7 @@ CLAUDE.md
 
 팀이 공유할 규칙은 저장소에 커밋해 두는 편이 안전합니다. 여러 저장소에서 쓸 개인 기본값은 도구별 사용자 설정에 둡니다. Codex는 `~/.codex/AGENTS.md`, Claude Code는 `~/.claude/CLAUDE.md`, Cursor는 Customize의 User Rules를 사용합니다. 세 설정은 서로 자동으로 공유되지 않습니다. Cursor User Rules는 계정과 함께 동기화되지만 Codex와 Claude의 홈 디렉터리 파일은 해당 환경에 저장됩니다. Claude Code의 auto memory도 로컬 머신에 저장되며 다른 컴퓨터나 클라우드 환경과 공유되지 않습니다. 진행 중인 작업 상태는 별도의 checkpoint에 기록하세요.
 
-지침 파일은 모델의 행동을 안내합니다. 반드시 지켜야 하는 검사는 CI, hook, 도구의 권한 설정으로 강제해야 합니다. 자세한 내용은 공식 [Codex AGENTS.md 안내](https://developers.openai.com/codex/guides/agents-md), [Cursor Rules 안내](https://cursor.com/docs/rules), [Claude Code 메모리 안내](https://code.claude.com/docs/en/memory)를 참고하세요.
+지침 파일은 모델의 행동을 안내합니다. 반드시 지켜야 하는 검사는 CI, hook, 도구의 권한 설정으로 강제해야 합니다. 자세한 내용은 공식 [Codex AGENTS.md 안내](https://developers.openai.com/codex/guides/agents-md), [Cursor의 Rules 모범 사례](https://cursor.com/blog/agent-best-practices), [Claude Code 메모리 안내](https://code.claude.com/docs/en/memory)를 참고하세요.
 
 제 환경에서는 cokacremote가 이런 저장과 복구 중 일부를 자동화합니다. 연동되지 않은 다른 코딩 도구로 옮길 때도 위와 같은 메모를 직접 전달할 수 있습니다.
 

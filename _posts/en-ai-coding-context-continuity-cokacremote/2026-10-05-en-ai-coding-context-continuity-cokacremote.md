@@ -1,8 +1,8 @@
 ---
 title: "Keep AI Coding Context Across Sessions with cokacremote"
 date: 2026-10-05
-modified: 2026-12-09
-last_modified_at: 2026-12-09
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 tags: ["Serena", "Ponytail", "claude-mem", "cokacremote", "ChatGPT MCP", "AI coding", "context continuity", "coding agent memory", "project memory", "GitHub", "Claude Code", "Cursor", "Codex", "project conventions"]
 permalink: /en-ai-coding-context-continuity-cokacremote/
 layout: default
@@ -288,7 +288,7 @@ Put `@AGENTS.md` at the top of the project `CLAUDE.md`, then add only Claude-spe
 
 Keep stable team conventions in files committed with the repository. For personal defaults across repositories, use each client's own user-level store: `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, or Cursor's User Rules in Customize. These settings are separate; Cursor syncs its User Rules with the account, while the Codex and Claude files live in their respective home directories. Claude Code's auto memory is also local to the machine and is not shared across machines or cloud environments. Continue to record the current task state in a checkpoint.
 
-Use instruction files for behavioral guidance. Enforce mandatory checks in CI, hooks, or the tool's permission controls. See the official [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), [Cursor Rules guide](https://cursor.com/docs/rules), and [Claude Code memory guide](https://code.claude.com/docs/en/memory).
+Use instruction files for behavioral guidance. Enforce mandatory checks in CI, hooks, or the tool's permission controls. See the official [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md), [Cursor's best practices for Rules](https://cursor.com/blog/agent-best-practices), and [Claude Code memory guide](https://code.claude.com/docs/en/memory).
 
 My cokacremote setup automates some of this capture and reload. The plain-text note is a manual fallback when a different coding client has no connection to that lifecycle.
 
