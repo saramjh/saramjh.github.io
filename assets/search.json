@@ -30,6 +30,9 @@ layout: none
         "title"       : {{ project.name | jsonify }},
         "description" : {{ project.summary | jsonify }},
         "tags"        : {{ project.slug | append: ' ' | append: project.subtitle | append: ' ' | append: project.field | jsonify }},
+        {% if project.archive_search_terms %}
+        "searchTerms" : {{ project.archive_search_terms | join: ', ' | jsonify }},
+        {% endif %}
         "url"         : {{ project.url | relative_url | jsonify }}
       }
       {% assign search_separator = ',' %}
