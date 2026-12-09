@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">이 제품에 적용되는 근거는 무엇일까?</title><desc id="desc">포장 표시와 보관 참고자료, 회수 공고는 서로 다른 정보입니다. 보관 참고기간은 제품에 표시된 소비기한을 연장하지 않습니다.</desc>
+<g transform="translate(0 285)">
+<rect width="1200" height="630" fill="#f6faf7"/>
+<rect x="0" y="0" width="1200" height="13" fill="#4b9473"/>
+<text x="62" y="77" fill="#3a7359" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">먹어도? · 정보 확인 순서</text>
+<text x="62" y="137" fill="#173d31" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="43" font-weight="700">이 제품에 적용되는 근거는 무엇일까?</text>
+<text x="62" y="184" fill="#526e61" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="23">포장 표시와 보관 참고자료, 회수 공고는 서로 다른 정보입니다.</text>
+
+  <rect x="62" y="231" width="318" height="240" rx="15" fill="#ffffff" stroke="#b7d6c6" stroke-width="2"/>
+  <rect x="84" y="251" width="52" height="38" rx="9" fill="#d5f0df"/>
+  <text x="110" y="278" text-anchor="middle" fill="#164b39" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22" font-weight="700">01</text>
+  <text x="84" y="332" fill="#183c32" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="30" font-weight="700">포장 표시 확인</text>
+  <path d="M84 360H358" stroke="#dfe9e1" stroke-width="2"/>
+  <text x="84" y="392" fill="#3a514a" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="20">제품명과 표시된 날짜</text>
+  <text x="84" y="426" fill="#62766d" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="19">실제 제품부터 확인</text>
+
+  <rect x="441" y="231" width="318" height="240" rx="15" fill="#ffffff" stroke="#b7d6c6" stroke-width="2"/>
+  <rect x="463" y="251" width="52" height="38" rx="9" fill="#d5f0df"/>
+  <text x="489" y="278" text-anchor="middle" fill="#164b39" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22" font-weight="700">02</text>
+  <text x="463" y="332" fill="#183c32" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="30" font-weight="700">보관 조건 확인</text>
+  <path d="M463 360H737" stroke="#dfe9e1" stroke-width="2"/>
+  <text x="463" y="392" fill="#3a514a" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="20">개봉 여부와 보관 온도</text>
+  <text x="463" y="426" fill="#62766d" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="19">근거의 적용 범위 확인</text>
+
+  <rect x="820" y="231" width="318" height="240" rx="15" fill="#ffffff" stroke="#b7d6c6" stroke-width="2"/>
+  <rect x="842" y="251" width="52" height="38" rx="9" fill="#d5f0df"/>
+  <text x="868" y="278" text-anchor="middle" fill="#164b39" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22" font-weight="700">03</text>
+  <text x="842" y="332" fill="#183c32" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="30" font-weight="700">공식 공고 대조</text>
+  <path d="M842 360H1116" stroke="#dfe9e1" stroke-width="2"/>
+  <text x="842" y="392" fill="#3a514a" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="20">업체·표시기한·제조 정보</text>
+  <text x="842" y="426" fill="#62766d" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="19">공식 원문 조건 확인</text>
+<path d="M385 355H433M425 347L434 355L425 363" fill="none" stroke="#45876a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M764 355H813M805 347L814 355L805 363" fill="none" stroke="#45876a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 523H1138" stroke="#c4d9cb" stroke-width="2"/>
+<text x="62" y="575" fill="#385e4b" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="22">보관 참고기간은 제품에 표시된 소비기한을 연장하지 않습니다.</text>
+<text x="1138" y="606" text-anchor="end" fill="#668474" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Helvetica Neue, sans-serif" font-size="15">freshexpire.com</text>
+</g>
+</svg>
