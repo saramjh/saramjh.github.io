@@ -25,6 +25,10 @@ EXPECTED = [
         "/assets/images/portfolio/spoonie-desktop.jpg",
     ),
     (
+        "/freshexpire-source-first-food-lookup-en/",
+        "/assets/images/dev/freshexpire-evidence-flow-en.png",
+    ),
+    (
         "/utf8-caption-hash-is-not-text-quality-en/",
         "/assets/img/dev-utf8-caption-integrity-20261110/audit-en-og.png",
     ),
@@ -78,14 +82,14 @@ class NotesParser(HTMLParser):
 
 
 class PortfolioEngineeringNotesTest(unittest.TestCase):
-    def test_seven_distinct_source_linked_notes(self):
+    def test_eight_distinct_source_linked_notes(self):
         parser = NotesParser()
         parser.feed(PORTFOLIO.read_text(encoding="utf-8"))
-        self.assertEqual(len(parser.cards), 7)
+        self.assertEqual(len(parser.cards), 8)
         self.assertEqual(
             [(card["href"], card["img"]) for card in parser.cards], EXPECTED
         )
-        self.assertEqual(len(set(card["href"] for card in parser.cards)), 7)
+        self.assertEqual(len(set(card["href"] for card in parser.cards)), 8)
         self.assertEqual(
             [card["id"] for card in parser.cards],
             [
@@ -93,12 +97,13 @@ class PortfolioEngineeringNotesTest(unittest.TestCase):
                 "koreaves_published_contributions",
                 "koreaves_resource_lists",
                 "spoonie_privacy_cache_transition",
+                "freshexpire_source_first_public",
                 "utf8_caption_integrity",
                 "jekyll_dnt_analytics_loader",
                 "playwright_runner_chrome_ci",
             ],
         )
-        self.assertEqual(len(set(card["id"] for card in parser.cards)), 7)
+        self.assertEqual(len(set(card["id"] for card in parser.cards)), 8)
         for card in parser.cards:
             self.assertTrue(card["alt"])
             self.assertEqual(card["loading"], "lazy")
@@ -112,7 +117,12 @@ class PortfolioEngineeringNotesTest(unittest.TestCase):
             if href in external_cases:
                 continue
             slug = href.strip("/")
-            post_date = "2026-11-12-" if slug == "spoonie-privacy-cache-transition-en" else ("2026-11-11-" if slug == "space-atlas-eusci-diagrams-en" else "2026-11-10-")
+            post_date = (
+                "2026-12-10-" if slug == "freshexpire-source-first-food-lookup-en"
+                else "2026-11-12-" if slug == "spoonie-privacy-cache-transition-en"
+                else "2026-11-11-" if slug == "space-atlas-eusci-diagrams-en"
+                else "2026-11-10-"
+            )
             post = ROOT / "_posts" / slug / (post_date + slug + ".md")
             self.assertTrue(post.is_file(), post)
             content = post.read_text(encoding="utf-8")

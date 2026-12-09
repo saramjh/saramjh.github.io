@@ -22,12 +22,12 @@ class LinkParser(HTMLParser):
             self.cards.append(attrs)
 
 class PortfolioConsentLinkTest(unittest.TestCase):
-    def test_contextual_link_is_native_and_not_an_eighth_card(self):
+    def test_contextual_link_remains_separate_from_eight_case_cards(self):
         src=PORTFOLIO.read_text(encoding="utf-8")
         parsed=LinkParser()
         parsed.feed(src)
         self.assertEqual(len(parsed.targets),1)
-        self.assertEqual(len(parsed.cards),7)
+        self.assertEqual(len(parsed.cards),8)
         self.assertTrue(all(card.get("href")!=TARGET for card in parsed.cards))
         self.assertRegex(src,re.compile(r'folio-section-end[^>]*><a[^>]*href="'+re.escape(TARGET)))
     def test_context_link_tracking_reuses_existing_dnt_safe_ga4_event(self):
@@ -46,7 +46,7 @@ class PortfolioConsentLinkTest(unittest.TestCase):
         result = subprocess.run(["node", str(test)], cwd=ROOT,
                                 capture_output=True, text=True, timeout=12)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("PASS 7 prior cards + 1 context link", result.stdout)
+        self.assertIn("PASS 8 prior cards + 1 context link", result.stdout)
 
     def test_actual_source_article_exists(self):
         path=ROOT / "_posts" / "jekyll-eu-consent-revocation-en" / "2026-11-10-jekyll-eu-consent-revocation-en.md"
