@@ -509,6 +509,7 @@ with sync_playwright() as p:
                     'koreaves_published_contributions',
                     'koreaves_resource_lists',
                     'spoonie_privacy_cache_transition',
+                    'freshexpire_source_first_public',
                     'utf8_caption_integrity',
                     'jekyll_dnt_analytics_loader',
                     'playwright_runner_chrome_ci',
@@ -519,6 +520,7 @@ with sync_playwright() as p:
                     '/koreaves-published-contributions-en/',
                     '/koreaves-external-resources-en/',
                     '/spoonie-privacy-cache-transition-en/',
+                    '/freshexpire-source-first-food-lookup-en/',
                     '/utf8-caption-hash-is-not-text-quality-en/',
                     '/jekyll-dnt-analytics-compress-regression-en/',
                     '/playwright-github-actions-runner-chrome-en/',
@@ -527,14 +529,14 @@ with sync_playwright() as p:
                 assert len(set(tracked['ids'])) == len(ids), (viewport, 'duplicate case ID')
                 assert tracked['contextId'] == 'jekyll_eu_consent_revocation', (viewport, 'contextual ID', tracked)
                 assert tracked['contextHref'] == '/jekyll-eu-consent-revocation-en/', (viewport, 'contextual target', tracked)
-                assert len(tracked['emitted']) == 8, (viewport, 'case events count', tracked)
+                assert len(tracked['emitted']) == 9, (viewport, 'case events count', tracked)
                 assert tracked['emitted'] == [
                     ['event', 'select_content', {
                         'content_type': 'portfolio_case_study', 'item_id': item_id
                     }] for item_id in ids + ['jekyll_eu_consent_revocation']
                 ], (viewport, 'case and contextual source IDs', tracked)
-                assert tracked['countAfterDnt'] == 8, (viewport, 'DNT guard failed', tracked)
-                assert tracked['totalCount'] == 8, (viewport, 'gtag unavailable guard failed', tracked)
+                assert tracked['countAfterDnt'] == 9, (viewport, 'DNT guard failed', tracked)
+                assert tracked['totalCount'] == 9, (viewport, 'gtag unavailable guard failed', tracked)
             if path == '/portfolio/space-atlas/':
                 # Exercise the original source URL in Chrome, without navigation
                 # or an actual GA4 provider request.
