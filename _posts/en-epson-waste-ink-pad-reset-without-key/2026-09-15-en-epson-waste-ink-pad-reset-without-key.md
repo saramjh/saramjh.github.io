@@ -1,8 +1,8 @@
 ---
 title: "Epson Waste Ink Counter Reset Without a Key: L3106 Case and Model Checks"
 date: 2026-09-15
-modified: 2026-12-08
-last_modified_at: 2026-12-08
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 tags: ["Epson", "L3100", "L3106", "L3110", "L3150", "L3160", "L1110", "L5190", "Waste Ink Pad Reset", "WIC Reset Alternative", "reinkpy", "Mac Epson Reset", "DIY Printer Repair"]
 archive_search_terms:
   - "L3156"
@@ -81,7 +81,7 @@ The steps below come from my L3106 work record. I have not verified that `reinkp
 </picture>
 <p style="font-size:0.8em; color:#888; margin-top:-10px;">Epson EcoTank Printer (Photo: Santeri Viinamäki, CC BY-SA 4.0 via Wikimedia Commons)</p>
 
-If you own an Epson EcoTank / L-Series printer (such as the L3100~L3168, L1110, L5190, ET-2710, ET-4700), after printing a certain threshold of pages, printing will suddenly halt with the **Power light and Ink/Paper warning lights flashing alternately**.
+Waste ink pad warnings vary by printer model and pad type. [Epson's official L3110 light-status guide](https://files.support.epson.com/docid/cpd5/cpd55457/source/troubleshooting/reference/l3110/problem_light_status_l3110.html) distinguishes **simultaneous flashing** of the power and paper lights (an ink pad service-life warning) from **alternating flashing** (a borderless printing ink pad warning). With the second warning, borderless printing is unavailable until the pad is replaced; Epson says printing may continue if the computer offers that option. Check the light-status instructions for your exact model before using the L3106 repair notes.
 
 Depending on your driver version and OS, EPSON Status Monitor 3 will throw one of these **exact verbatim warning messages**:
 
