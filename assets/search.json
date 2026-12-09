@@ -21,6 +21,20 @@ layout: none
     {% assign search_separator = ',' %}
     {% endunless %}
   {% endfor %}
+  {% assign original_portfolio_projects = site.projects | sort: 'order' %}
+  {% for project in original_portfolio_projects %}
+    {% if project.portfolio_ui and project.name and project.summary %}
+      {{ search_separator }}
+      {
+        "kind"        : "project",
+        "title"       : {{ project.name | jsonify }},
+        "description" : {{ project.summary | jsonify }},
+        "tags"        : {{ project.slug | append: ' ' | append: project.subtitle | append: ' ' | append: project.field | jsonify }},
+        "url"         : {{ project.url | relative_url | jsonify }}
+      }
+      {% assign search_separator = ',' %}
+    {% endif %}
+  {% endfor %}
   {% for record in site.data.recognitions %}
     {% if record.status == 'confirmed' %}
       {{ search_separator }}

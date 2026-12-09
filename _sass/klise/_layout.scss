@@ -490,7 +490,8 @@ body:not(.portfolio-body) .site-skip-link {
 }
 
 #search-results,
-#evidence-search-results {
+#evidence-search-results,
+#project-search-results {
   text-align: left;
   li {
     text-align: left;
@@ -536,6 +537,7 @@ body:not(.portfolio-body) .site-skip-link {
 }
 
 #search-evidence-section,
+#search-project-section,
 #search-article-section {
   margin: 0 0 22px;
   h2 { margin: 12px 0 9px; }
