@@ -245,8 +245,8 @@ with sync_playwright() as p:
             field = reader.locator("#search-input")
             korean = locale.startswith("ko")
             expected_label = (
-                "글과 외부 기록 검색" if korean
-                else "Search articles and verified external records"
+                "프로젝트, 글, 외부 기록 검색" if korean
+                else "Search projects, articles and verified external records"
             )
             assert field.get_attribute("aria-label") == expected_label, (
                 "reader locale not applied to existing search accessibility", locale, width
@@ -262,6 +262,14 @@ with sync_playwright() as p:
             field.fill("시급이요")
             source_links = reader.locator("#search-results a")
             source_links.first.wait_for(state="visible")
+            project_links = reader.locator("#project-search-results a")
+            assert project_links.count() == 1 and project_links.first.get_attribute("href") == "/portfolio/sigub/", (
+                "first-party Sigub project case not directly discoverable", locale, width
+            )
+            expected_project_heading = "프로젝트" if korean else "Projects"
+            assert reader.locator("#search-project-heading").inner_text().strip() == expected_project_heading, (
+                "project result heading locale mismatch", locale, width
+            )
             found_urls = source_links.evaluate_all(
                 "links => links.map(link => link.getAttribute('href'))"
             )
@@ -277,8 +285,8 @@ with sync_playwright() as p:
             status = reader.locator("#search-result-status")
             text = status.inner_text()
             pattern = (
-                r"확인된 외부 기록: 0건\. 글: 전체 (\d+)건 중 (\d+)건 표시\."
-                if korean else r"Verified external records: 0\. Articles: (\d+) of (\d+)\."
+                r"확인된 외부 기록: 0건\. (?:프로젝트: \d+건\. )?글: 전체 (\d+)건 중 (\d+)건 표시\."
+                if korean else r"Verified external records: 0\. (?:Projects: \d+\. )?Articles: (\d+) of (\d+)\."
             )
             counts = re.fullmatch(pattern, text)
             assert counts, ("localized count changed", locale, width, text)

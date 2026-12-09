@@ -1,5 +1,5 @@
-/* One source-bound index, two independently visible result groups.
- * External records are never hidden behind the blog's ten-result limit. */
+/* One source-bound index with separate project, article and external-record groups.
+ * Project cases and external records are never limited by article pagination. */
 (function () {
   'use strict';
   const MAX_ARTICLES = 10;
@@ -15,8 +15,10 @@
   const input = document.getElementById('search-input');
   const status = document.getElementById('search-result-status');
   const evidenceSection = document.getElementById('search-evidence-section');
+  const projectSection = document.getElementById('search-project-section');
   const articleSection = document.getElementById('search-article-section');
   const evidenceList = document.getElementById('evidence-search-results');
+  const projectList = document.getElementById('project-search-results');
   const articleList = document.getElementById('search-results');
   const moreArticles = document.getElementById('search-more-articles');
   const archiveBrowse = document.getElementById('archive-browse-section');
@@ -29,16 +31,21 @@
   const koreanUI = typeof navigator !== 'undefined' &&
     /^ko(?:-|$)/i.test(navigator.language || '');
   if (koreanUI) {
-    input.placeholder = '글과 외부 기록 검색';
+    input.placeholder = '프로젝트, 글, 외부 기록 검색';
     input.setAttribute('aria-label', input.placeholder);
     input.setAttribute('lang', 'ko');
     status.setAttribute('lang', 'ko');
     moreArticles.setAttribute('lang', 'ko');
     const evidenceHeading = document.getElementById('search-evidence-heading');
+    const projectHeading = document.getElementById('search-project-heading');
     const articleHeading = document.getElementById('search-article-heading');
     if (evidenceHeading) {
       evidenceHeading.textContent = '확인된 외부 기록';
       evidenceHeading.setAttribute('lang', 'ko');
+    }
+    if (projectHeading) {
+      projectHeading.textContent = '프로젝트';
+      projectHeading.setAttribute('lang', 'ko');
     }
     if (articleHeading) {
       articleHeading.textContent = '글';
@@ -154,6 +161,10 @@
     return item.url.startsWith(EVIDENCE_PREFIX);
   }
 
+  function isProject(item) {
+    return item.kind === 'project' && /^\/portfolio\/[a-z0-9-]+\/$/.test(item.url);
+  }
+
   // Short Latin terms frequently denote technologies (RAG, API, AI). Keep
   // prefix typing, but never match their letters inside an unrelated word.
   // Longer terms and Hangul retain the existing substring search behavior.
@@ -193,11 +204,13 @@
     // the search index fails, but do not mix it with filtered results.
     archiveBrowse.hidden = words.length > 0 && !failed;
     evidenceSection.hidden = true;
+    if (projectSection) projectSection.hidden = true;
     articleSection.hidden = true;
     moreArticles.hidden = true;
     if (words.length === 0) {
       status.textContent = '';
       evidenceList.replaceChildren();
+      if (projectList) projectList.replaceChildren();
       articleList.replaceChildren();
       return;
     }
@@ -221,11 +234,15 @@
       });
     });
     const evidenceMatches = matched.filter(isEvidence);
-    const articleMatches = matched.filter(function (item) { return !isEvidence(item); });
+    const projectMatches = matched.filter(isProject);
+    const articleMatches = matched.filter(function (item) {
+      return !isEvidence(item) && !isProject(item);
+    });
     // English proper nouns are common Korean-browser searches. Prefer the
     // existing Korean evidence note and archive when the UI itself is Korean.
     // A Hangul query also opts into Korean source context on an English UI.
     renderList(evidenceList, evidenceMatches, koreanUI || /[가-힣]/.test(input.value));
+    if (projectList) renderList(projectList, projectMatches);
     const shownArticles = Math.min(articleMatches.length, visibleArticles);
     renderList(articleList, articleMatches.slice(0, shownArticles));
     moreArticles.hidden = shownArticles === articleMatches.length;
@@ -233,6 +250,7 @@
       ? '글 ' + Math.min(MAX_ARTICLES, articleMatches.length - shownArticles) + '개 더 보기'
       : 'Show ' + Math.min(MAX_ARTICLES, articleMatches.length - shownArticles) + ' more articles';
     evidenceSection.hidden = evidenceMatches.length === 0;
+    if (projectSection) projectSection.hidden = projectMatches.length === 0;
     articleSection.hidden = articleMatches.length === 0;
     if (matched.length === 0) {
       status.textContent = koreanUI
@@ -240,11 +258,16 @@
         : 'No matching articles or verified external records.';
       return;
     }
+    const projectCount = projectMatches.length
+      ? (koreanUI ? '프로젝트: ' + projectMatches.length + '건. '
+        : 'Projects: ' + projectMatches.length + '. ')
+      : '';
     status.textContent = koreanUI
       ? '확인된 외부 기록: ' + evidenceMatches.length +
-        '건. 글: 전체 ' + articleMatches.length + '건 중 ' + shownArticles + '건 표시.'
+        '건. ' + projectCount + '글: 전체 ' + articleMatches.length +
+        '건 중 ' + shownArticles + '건 표시.'
       : 'Verified external records: ' + evidenceMatches.length +
-        '. Articles: ' + shownArticles +
+        '. ' + projectCount + 'Articles: ' + shownArticles +
         ' of ' + articleMatches.length + '.';
   }
 
