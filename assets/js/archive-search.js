@@ -28,11 +28,17 @@
   if (!input || !status || !evidenceSection || !articleSection ||
       !evidenceList || !articleList || !moreArticles || !archiveBrowse) return;
 
-  // The original archive URL and index serve both article languages.
-  // Translate search controls, not source-authored article/evidence records.
-  // Browser language is read-only: no storage, query guessing or redirect.
-  const koreanUI = typeof navigator !== 'undefined' &&
-    /^ko(?:-|$)/i.test(navigator.language || '');
+  // Both archive routes use one original index. The page's selected language
+  // takes precedence over the browser language, which remains a fallback for
+  // embedded/legacy test contexts without an explicit document locale.
+  // No storage, query-string locale or redirect is needed.
+  const explicitPageLanguage = document.documentElement &&
+    typeof document.documentElement.lang === 'string'
+      ? document.documentElement.lang : '';
+  const koreanUI = explicitPageLanguage
+    ? /^ko(?:-|$)/i.test(explicitPageLanguage)
+    : typeof navigator !== 'undefined' &&
+      /^ko(?:-|$)/i.test(navigator.language || '');
   if (koreanUI) {
     input.placeholder = '프로젝트, 글, 외부 기록 검색';
     input.setAttribute('aria-label', input.placeholder);

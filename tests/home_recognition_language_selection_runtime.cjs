@@ -28,7 +28,7 @@ function setup({dnt='0',ga=true,route='/',invalidLink=false,invalidArchiveLink=f
   };
   const archiveSearchLink={
     handlers:{},
-    attrs:{href:invalidArchiveLink?'/not-the-archive/':'/archive/'},
+    attrs:{href:invalidArchiveLink?'/not-the-archive/':(route==='/ko/'?'/ko/archive/':'/archive/')},
     getAttribute(name){return this.attrs[name]??null;},
     addEventListener(name,callback){this.handlers[name]=callback;}
   };
