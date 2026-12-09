@@ -6,6 +6,9 @@
   // The same first-party project is named in both scripts. Keep this narrow:
   // unrelated Korean words must still match only their original index text.
   const BRAND_ALIASES = Object.freeze({
+    // One owner-used Korean spelling for the same KoreAves project.
+    '\uCF54\uB9AC\uC544\uBCA0\uC2A4': ['koreaves'],
+    'koreaves': ['\uCF54\uB9AC\uC544\uBCA0\uC2A4'],
     '\uC2A4\uD478\uB2C8': ['spoonie'],
     'spoonie': ['\uC2A4\uD478\uB2C8'],
     // Original project is Sigub; its first-party article title uses 시급이요.
