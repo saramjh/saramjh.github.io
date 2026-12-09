@@ -177,10 +177,15 @@
   function matchesTerm(text, term) {
     if (!/^[a-z][a-z0-9+#.]{1,2}$/.test(term)) return text.includes(term);
     let index = text.indexOf(term);
+    // Complete technical acronyms should not match unrelated Latin words:
+    // AI != Air/Aim and API != Apiculture. Keep Korean suffixes (AI코딩,
+    // API로) and shorter prefix typing such as "ap" -> "api" intact.
+    const completeAcronym = term === 'ai' || term === 'api';
     while (index !== -1) {
       // The two-code-unit slice also preserves a preceding astral letter.
-      if (!/[\p{L}\p{N}]$/u.test(text.slice(Math.max(0, index - 2), index)))
-        return true;
+      const startsAtWord = !/[\p{L}\p{N}]$/u.test(text.slice(Math.max(0, index - 2), index));
+      const hasLatinContinuation = /[a-z0-9]/.test(text.slice(index + term.length, index + term.length + 1));
+      if (startsAtWord && (!completeAcronym || !hasLatinContinuation)) return true;
       index = text.indexOf(term, index + 1);
     }
     return false;
