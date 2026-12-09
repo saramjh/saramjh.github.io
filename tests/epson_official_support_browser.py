@@ -122,6 +122,7 @@ with sync_playwright() as playwright:
     for lang, path in ARTICLES.items():
         for viewport in (320, 390, 1440):
             page = browser.new_page(viewport={"width": viewport, "height": 900})
+            page.add_init_script("Object.defineProperty(navigator, 'doNotTrack', {value:'0', configurable:true});")
             page.route("**/*", lambda route: route.continue_()
                        if route.request.url.startswith(BASE + "/")
                        else route.abort())
@@ -131,6 +132,11 @@ with sync_playwright() as playwright:
             assert nav.count() == 1 and nav.is_visible(), (lang, viewport, "model routes unavailable")
             links = nav.locator('a[href^="#"]')
             assert links.count() == 3, (lang, viewport, "model route count")
+            page.evaluate("""() => {
+              window.__epsonRouteEvents = [];
+              window.gtag = (...args) => window.__epsonRouteEvents.push(args);
+              window.doNotTrack = '0';
+            }""")
             for index in range(3):
                 link = links.nth(index)
                 href = link.get_attribute('href')
@@ -147,6 +153,17 @@ with sync_playwright() as playwright:
                     lang, viewport, "route did not select its exact anchor", href)
             assert page.evaluate('document.documentElement.scrollWidth') <= viewport + 2, (
                 lang, viewport, "model routes widened the document")
+            expected_routes = ['model_support_checks', 'official_service_guidance', 'l3106_work_record']
+            expected_events = [
+                ['event', 'epson_model_route_select', {'route_id': route, 'article_lang': lang}]
+                for route in expected_routes
+            ]
+            actual_events = page.evaluate('window.__epsonRouteEvents')
+            assert actual_events == expected_events, (lang, viewport, actual_events)
+            page.evaluate("window.doNotTrack = '1'")
+            links.first.click()
+            assert page.evaluate('window.__epsonRouteEvents') == expected_events, (
+                lang, viewport, "DNT must block route selection event")
             page.close()
             print('PASS Epson source-bound model routes', lang, viewport)
     browser.close()

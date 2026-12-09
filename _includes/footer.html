@@ -81,6 +81,12 @@
 {%- endif -%}
 {%- endif -%}
 
+{%- if site.google_analytics and page.tracking != false -%}
+{%- if page.url == '/epson-waste-ink-pad-reset-without-key/' or page.url == '/en-epson-waste-ink-pad-reset-without-key/' -%}
+<script src="/assets/js/epson-model-route-select.js" defer="defer"></script>
+{%- endif -%}
+{%- endif -%}
+
 {%- if page.tracking != false -%}
 <script>
   (function (w, d, name, id) {
