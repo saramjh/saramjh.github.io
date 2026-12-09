@@ -5,6 +5,11 @@ date: 2026-12-10
 modified: 2026-12-10
 last_modified_at: 2026-12-10
 tags: ["먹어도?", "FreshExpire", "소비기한", "식품 정보", "Next.js", "개발자 포트폴리오"]
+archive_search_terms:
+  - "유통기한"
+  - "보관방법"
+  - "식품 회수"
+
 permalink: /freshexpire-source-first-food-lookup-ko/
 layout: default
 lang: ko
