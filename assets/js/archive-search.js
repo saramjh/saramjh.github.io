@@ -345,7 +345,7 @@
     const link = target && typeof target.closest === 'function'
       ? target.closest('a[href]') : null;
     if (!link || !articleList.contains(link) ||
-        !/^\/[a-z0-9-]+\/$/.test(link.getAttribute('href') || '')) return;
+        !/^\/[a-z0-9-]+\/$/i.test(link.getAttribute('href') || '')) return;
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
     if (window.doNotTrack === '1' ||
         (typeof navigator !== 'undefined' &&
