@@ -2,6 +2,7 @@
 title: "When Search Console grew but my Jekyll blog pages didn't"
 description: "Two complete Search Console weeks looked stronger at the property level. Matching page URLs to the original Jekyll sitemap told a different story."
 date: 2026-12-02
+last_modified_at: 2026-12-10
 permalink: /gsc-shared-host-sitemap-ownership-en/
 layout: default
 lang: en
@@ -53,6 +54,27 @@ The second week's **181** Jekyll impressions plus **403** app impressions equal 
 Google explains that [property-level and page-level impressions use different counting rules](https://support.google.com/webmasters/answer/17011364). One property appearance can be counted once even if more than one of its pages appears in the results. [Search Console's API guide](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data) also warns that detailed page and query reports can omit data.
 
 That means page-group totals should not be adjusted to match the property total. Nor should a change in the property's average position be described as a ranking change for the original blog.
+
+## Looking beyond Google Search
+
+Search Console reports **Google Search** activity. It does not show whether people reached the same article through Naver or other sources. On 10 December 2026, I checked the original blog's GA4 property for the [Epson waste-ink-pad guide](/epson-waste-ink-pad-reset-without-key/). Both periods below cover nine days, using the property's `Asia/Seoul` time zone.
+
+| GA4 session source | Page views, Nov 22–30 | Page views, Dec 1–9 |
+|---|---:|---:|
+| `naver / organic` | 84 | 111 |
+| `m.search.naver.com / referral` | 49 | 66 |
+| `google / organic` | 19 | 16 |
+| `bing / organic` | 5 | 1 |
+| `(direct) / (none)` | 1 | — |
+| **Sum of returned source rows** | **158** | **194** |
+
+The two Naver-related rows accounted for 177 of the 194 page views in the second period, or roughly 91%. But **GA4 labels the mobile Naver row as a referral**. I keep that classification rather than reporting all 177 views as organic search.
+
+Engaged sessions were 112 in the first period and 149 in the second. Page views and engaged sessions measure different things; neither establishes the number of unique human readers. The report also cannot establish how much automated or self-testing traffic it contains, or whether a recent article change caused the increase.
+
+I found a useful query detail while checking these numbers. GA4's `pagePath` contained the trailing slash, but `landingPage` reported the same article **without it**. An exact `landingPage` filter that included the slash returned no rows. That empty result was a filtering mismatch, not proof of zero visits.
+
+The [aggregate GA4 source table (JSON)](/assets/data/dev-epson-ga4-search-source-20261210.json) records the dates, dimensions and returned rows without user-level data. **I do not add or directly compare GSC clicks with GA4 page views**: the search-engine scope and counting units differ.
 
 ## What I report now
 
