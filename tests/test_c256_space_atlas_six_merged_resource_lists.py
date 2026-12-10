@@ -19,7 +19,7 @@ SIX = (
 class SpaceAtlasSixMergedLists(unittest.TestCase):
     def test_original_project_case_is_a_source_bound_summary(self):
         source = PROJECT.read_text(encoding="utf8")
-        self.assertIn("last_modified_at: 2026-12-09", source)
+        self.assertIn("last_modified_at: 2026-12-11", source)
         self.assertIn("six pull requests I submitted were merged", source)
         self.assertIn("independently maintained education and science resource lists", source)
         self.assertIn("classroom use and learning outcomes have not been measured", source)
