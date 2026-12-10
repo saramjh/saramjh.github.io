@@ -91,7 +91,21 @@ function prepare({dnt=false,hasGtag=true}={}) {
     });
     return link;
   }
-  return {elements,emitted,search,click,staticClick};
+  function articleClick({href='/spoonie-article/',outside=false,prevented=false,
+      button=0,ctrlKey=false,shiftKey=false,altKey=false,metaKey=false}={}) {
+    const list=elements['search-results'];
+    const target=outside
+      ? Object.assign(item('a'),{href:'/unlisted-article/'})
+      : list.children.flatMap(li=>li.children)
+        .find(x=>x.getAttribute('href')===href);
+    if (!target) throw new Error('ARTICLE_TARGET_MISSING');
+    list.listeners.click({
+      defaultPrevented:prevented,button,ctrlKey,shiftKey,altKey,metaKey,
+      target:{closest:()=>target}
+    });
+    return target;
+  }
+  return {elements,emitted,search,click,staticClick,articleClick};
 }
 (async()=>{
   const normal=prepare();
@@ -137,6 +151,28 @@ function prepare({dnt=false,hasGtag=true}={}) {
   unconfigured.click();
   unconfigured.staticClick();
   assert.equal(unconfigured.emitted.length,0,'no gtag means no fallback sender');
+  // C463: real article result navigation has a fixed anonymous event.
+  normal.search('spoonie');
+  assert.equal(normal.emitted.length,2,'searching cannot send an event');
+  const articleLink=normal.articleClick();
+  assert.equal(articleLink.getAttribute('href'),'/spoonie-article/');
+  assert.deepEqual(JSON.parse(JSON.stringify(normal.emitted[2])),[
+    'event','archive_article_select',
+    {content_type:'blog_archive_article_navigation'}
+  ]);
+  for(const flags of [{ctrlKey:true},{metaKey:true},{altKey:true},
+      {shiftKey:true},{prevented:true},{button:2},{outside:true}])
+    normal.articleClick(flags);
+  assert.equal(normal.emitted.length,3,'other interactions cannot be counted');
+  assert.ok(!JSON.stringify(normal.emitted).includes('spoonie-article') &&
+            !JSON.stringify(normal.emitted).includes('spoonie'),
+    'no article name, URL or query in analytics');
+  dnt.search('spoonie');
+  dnt.articleClick();
+  assert.equal(dnt.emitted.length,0,'DNT also prevents article measurement');
+  unconfigured.articleClick();
+  assert.equal(unconfigured.emitted.length,0,'missing GA never triggers fallback');
+  normal.search('koreaves');
   assert.equal(normal.elements['search-article-section'].hidden,true,
     'separate original article results remain protected from project-only queries');
   console.log('PASS C259: only real project clicks, no query or PII payload, DNT/no GA/modified/native navigation protections');
