@@ -37,6 +37,8 @@ function prepare({dnt=false,hasGtag=true}={}) {
       url:'/portfolio/'+x+'/'})),
     {title:'Spoonie article',description:'Original dated article',tags:'Spoonie',
       url:'/spoonie-article/'},
+    {title:'Calendar URL sharing guide',description:'Share a calendar by URL',
+      tags:'calendar',url:'/calendar-sharing-via-URL/'},
     {title:'KoreAves external record',description:'Third-party listing',tags:'KoreAves',
       url:'/portfolio/recognition/#evidence-koreaves-test'}
   ];
@@ -172,6 +174,16 @@ function prepare({dnt=false,hasGtag=true}={}) {
   assert.equal(dnt.emitted.length,0,'DNT also prevents article measurement');
   unconfigured.articleClick();
   assert.equal(unconfigured.emitted.length,0,'missing GA never triggers fallback');
+  // Exact original live article uses mixed-case URL slug; preserve it.
+  normal.search('calendar');
+  const calendarLink=normal.articleClick({href:'/calendar-sharing-via-URL/'});
+  assert.equal(calendarLink.getAttribute('href'),'/calendar-sharing-via-URL/');
+  assert.deepEqual(JSON.parse(JSON.stringify(normal.emitted[3])),[
+    'event','archive_article_select',
+    {content_type:'blog_archive_article_navigation'}
+  ]);
+  assert.ok(!JSON.stringify(normal.emitted).includes('calendar-sharing-via-URL'),
+    'mixed-case article route is never sent as analytics data');
   normal.search('koreaves');
   assert.equal(normal.elements['search-article-section'].hidden,true,
     'separate original article results remain protected from project-only queries');
