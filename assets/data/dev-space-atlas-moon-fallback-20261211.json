@@ -1,0 +1,59 @@
+{
+  "schema": "DEV_ORIGINAL_SPACE_ATLAS_MOON_PHASE_PROGRESSIVE_FALLBACK_SOURCE_V1",
+  "verifiedDateKST": "2026-12-11",
+  "project": "Space Atlas",
+  "originalFirstPartyRepository": "https://github.com/saramjh/space_atlas_student",
+  "originalFeatureCommit": {
+    "sha": "3f9c3af90653f383f7d0b81b796fd49eff9d93e0",
+    "committedUTC": "2026-12-05T14:48:54Z",
+    "url": "https://github.com/saramjh/space_atlas_student/commit/3f9c3af90653f383f7d0b81b796fd49eff9d93e0"
+  },
+  "originalSourceFiles": [
+    "assets/js/moon-phases.js",
+    "pages/moon/phases/content.html",
+    "ci/verify_moon_learning_geometry.mjs"
+  ],
+  "readOnlyLiveReadback": {
+    "lesson": {
+      "url": "https://spaceatlasedu.org/moon/phases/",
+      "httpStatus": 200,
+      "sha256": "61bc5fac2097483f7f6b85d32a6d81531da2aee46d521fa61d3346067523118a",
+      "canonical": "https://spaceatlasedu.org/moon/phases/"
+    },
+    "localScript": {
+      "url": "https://spaceatlasedu.org/assets/js/moon-phases.js",
+      "httpStatus": 200,
+      "sha256": "f73f470091a96aacc11634575572483150bec72cba21fb6c6971363e1e28034d"
+    }
+  },
+  "observedSourceInvariants": {
+    "initialInlineSvg": "moonSystemFallback",
+    "initialStaticMoonSvg": "moonEarthStatic",
+    "initialHiddenThreeCanvas": "moonCanvas",
+    "nativeAngleRangeDegrees": [
+      0,
+      360
+    ],
+    "optionalImport": "three",
+    "quizInitializesBeforeOptional3D": true,
+    "reactsToWebGLContextLoss": true,
+    "staticSvgWithoutJavaScript": true,
+    "interactiveControlsNeedCoreJavaScript": true
+  },
+  "derivedFirstPartyStaticFigure": {
+    "path": "/assets/images/portfolio/space-atlas-moon-fallback-20261211.svg",
+    "sha256": "9530eb025baa25772c37335bd20c874d8745924335a0ed9b2633e4c2593a6bcf",
+    "derivation": "Live SVG element reused with explicit SVG namespace, 640x600 size and #0b1016 backing rectangle; original orbit geometry, labels and positions preserved",
+    "isInteractive": false
+  },
+  "scope": {
+    "firstPartyPublicSourceOnly": true,
+    "notANewSpaceAtlasRelease": true,
+    "notIndependentSchoolDeviceCompatibilityProof": true,
+    "notOfflineSitePromise": true,
+    "notMeasuredStudentAdoption": true,
+    "noThirdPartyMediaReused": true,
+    "noPersonalData": true,
+    "noNewAccountsOrPaidTools": true
+  }
+}
