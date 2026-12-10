@@ -55,7 +55,7 @@
   },
   "image": [{{ page_image | jsonify }}],
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.modified | default: page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.modified | default: page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
   "inLanguage": {{ page.lang | default: site.lang | jsonify }},
   "author": {
     "@type": "Person",

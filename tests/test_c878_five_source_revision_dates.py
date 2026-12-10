@@ -30,8 +30,8 @@ class FiveRevisionDates(unittest.TestCase):
                 self.assertNotIn("\ufffd",article)
 
     def test_existing_schema_and_og_templates_use_correct_key(self):
-        self.assertIn("page.modified | default: page.date",(ROOT/"_includes/seo_schema.html").read_text(encoding="utf-8"))
-        self.assertIn("page.modified | default: page.date",(ROOT/"_includes/header.html").read_text(encoding="utf-8"))
+        self.assertIn("page.modified | default: page.last_modified_at | default: page.date",(ROOT/"_includes/seo_schema.html").read_text(encoding="utf-8"))
+        self.assertIn("page.modified | default: page.last_modified_at | default: page.date",(ROOT/"_includes/header.html").read_text(encoding="utf-8"))
         self.assertIn("- jekyll-sitemap",(ROOT/"_config.yml").read_text(encoding="utf-8"))
 
 if __name__ == "__main__":

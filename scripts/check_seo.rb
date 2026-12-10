@@ -204,6 +204,13 @@ posts.each do |permalink, metadata|
   end
 
   if (blog = json_ld.find { |obj| Array(obj['@type']).include?('BlogPosting') })
+    # Both metadata formats are used by the original articles. Keep their
+    # reported revision date aligned with the rendered BlogPosting and OG data.
+    expected_modified = Date.parse((metadata['modified'] || metadata['last_modified_at'] || metadata['date']).to_s).iso8601
+    json_ld_modified = blog['dateModified'].to_s[0, 10]
+    og_modified = doc.at_css('meta[property="article:modified_time"]')&.[]('content').to_s[0, 10]
+    errors << "#{permalink}: BlogPosting revision date mismatch: #{json_ld_modified.inspect} != #{expected_modified.inspect}" unless json_ld_modified == expected_modified
+    errors << "#{permalink}: OG revision date mismatch: #{og_modified.inspect} != #{expected_modified.inspect}" unless og_modified == expected_modified
     author = blog['author'] || {}
     errors << "#{permalink}: BlogPosting author must link to /about/" unless author['url'] == 'https://saramjh.github.io/about/'
     same_as = Array(author['sameAs'])
