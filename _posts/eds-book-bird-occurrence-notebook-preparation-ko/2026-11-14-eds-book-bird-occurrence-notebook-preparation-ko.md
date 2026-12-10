@@ -1,6 +1,8 @@
 ---
 title: "EDS Book에서 조류 관측 지도 교육 노트북의 준비 단계로 진입한 과정"
 date: 2026-11-14
+modified: 2026-12-11
+last_modified_at: 2026-12-11
 tags: ["EDS Book", "환경 데이터 과학", "조류 관측", "GBIF", "재현 가능한 노트북", "Python", "데이터 출처"]
 permalink: /eds-book-bird-occurrence-notebook-preparation-ko/
 related_urls:
@@ -11,11 +13,11 @@ layout: default
 lang: ko
 alternate_lang: en
 alternate_url: /eds-book-bird-occurrence-notebook-preparation-en/
-description: "EDS Book 편집자가 조류 관측 지도 해석 수업 제안의 주제 적합성을 확인했다. 공개 Python 초안과 Binder 실행 검증, 아직 남아 있는 GBIF 데이터 DOI 문제를 정리한다."
+description: "EDS Book 조류 지도 준비 초안은 기존 GBIF 다운로드 DOI로 2024년 기록 3,207건을 집계한다. 이전 100건 시험과 좌표·분류 검증 및 Binder의 남은 과제를 구분한다."
 excerpt: "조류 관측 기록이 없는 지도 칸은 종의 부재를 증명할까? EDS Book 편집자의 후속 의견을 받아 실제 교육용 노트북을 만들면서 검증한 결과와 남은 과제를 설명한다."
 seo:
   title: "EDS Book 조류 지도 교육 노트북: 제안에서 실행 초안까지"
-  description: "EDS Book 편집자가 주제 적합성을 확인한 조류 관측 지도 노트북. Python·Binder로 구현한 실제 수업 초안, 공간 격자 비교, GBIF 다운로드 DOI의 미해결 과제를 정리했다."
+  description: "2026년 12월: 고정 GBIF DOI 기반 3,207건 조류 지도 교육 초안. 이전 100건 시험과 분류·좌표 불확실성, 남은 Binder·편집 검토를 구분한다."
   keywords:
     - EDS Book 노트북 제안
     - 조류 관측 지도
@@ -32,7 +34,7 @@ image_height: 341
 
 # EDS Book에서 조류 관측 지도 교육 노트북을 준비한 과정
 
-**EDS Book 편집자가 제가 제안한 교육용 노트북이 해당 매체의 주제 범위에 맞는다고 확인했고, 검토 가능한 실행 버전이 준비되면 알려 달라고 요청했습니다.** 이후 공개 Python 초안을 만들고 기본 오프라인 수업 경로를 Binder에서 실행했습니다. 아직 정식 편집 심사에 제출한 것은 아닙니다. GBIF 관측 기록의 입력 데이터가 재현 가능한 다운로드 인용으로 고정되지 않았기 때문입니다.
+**EDS Book 편집자가 제가 제안한 교육용 노트북의 주제 적합성을 확인하고, 실행 가능한 초안이 준비되면 알려 달라고 요청했습니다.** 이전 오프라인 버전은 Binder에서 실행했습니다. 2026년 12월 10일 기준 현재 준비 초안은 기존 GBIF 관측 다운로드 DOI에서 별도로 추린 자료를 사용합니다. 다만 현 버전의 Binder 실행과 EDS Book 정식 편집 심사는 아직 확인되지 않았습니다.
 
 <p style="border-left: 3px solid #5e9dde; padding: 10px 14px; margin: 14px 0 24px;">
   <strong>English:</strong> <a href="/eds-book-bird-occurrence-notebook-preparation-en/">EDS Book: A Bird-Map Notebook Idea Reached Preparation</a>
@@ -56,9 +58,27 @@ image_height: 341
 
 동일한 필터링 결과를 투영 좌표계의 10 km 격자와 50 km 격자로 각각 집계합니다. 어느 격자에 색이 칠해지지 않았다는 것은 **해당 조건을 만족하는 기록이 그 칸에 표시되지 않았다**는 뜻에 한정됩니다.
 
-### 제한된 시험에서 확인한 수치
 
-원본 준비 기록에서는 2024년 GBIF 사람 관측 기록 조회 결과의 첫 페이지 100건을 검사했습니다. 한국 전체 자료를 대표하도록 무작위 추출한 표본이 아닙니다.
+## 12월 10일 갱신: 현재 초안은 고정된 GBIF 다운로드를 사용
+
+[작성자 측 현재 준비 브랜치](https://github.com/saramjh/bird-records-not-absence-notebook/tree/9f05edeb2c2e841bbfe57edcccaa8a286b481864)에서는 **이미 발급된 GBIF 관측 다운로드 DOI**에서 만든 집계 자료를 사용합니다. [GBIF 다운로드 원본 기록](https://api.gbif.org/v1/occurrence/download/0015299-260903145123482)에 DOI [10.15468/dl.u7tcq5](https://doi.org/10.15468/dl.u7tcq5), 원본 기록 **3,359건**, 국립중앙과학관 원천 데이터셋 DOI [10.15468/ya2fjz](https://doi.org/10.15468/ya2fjz)가 확인됩니다. 이번에 새 다운로드를 요청하거나 DOI를 발급한 것은 아닙니다.
+
+| 현재 DOI 기반 입력 자료 | 작성자 측 검증 집계 |
+|---|---:|
+| 원본 다운로드 전체 기록 | 3,359건 |
+| 2024년 사람 관측으로 선별한 기록 | 3,207건 |
+| GBIF가 *Aves*(조강)로 해석한 기록 | 3,199건 |
+| 해석된 분류군·학명·분류 계급이 불분명한 기록 | 8건 |
+| 보고된 좌표 불확실성 값이 없는 기록 | 3,207건 |
+| 10 km / 50 km 격자에서 기록이 표시된 칸 | 206개 / 49개 |
+
+[공개된 집계 JSON](https://github.com/saramjh/bird-records-not-absence-notebook/blob/9f05edeb2c2e841bbfe57edcccaa8a286b481864/research/doi_nsmk_2024/verified_unknown_precision_grid_candidate.json)에는 원본 압축파일, 관측자 정보나 정밀 좌표를 옮기지 않았습니다. **좌표 불확실성 값을 모른다는 사실은 오차가 0이라는 뜻이 아닙니다.** 분류 해석이 불분명한 8건이 있어 조류만으로 검증된 표본이라고 단정할 수 없습니다. 격자 크기 역시 실제 좌표 정확도나 개체 수·부재를 증명하지 않습니다.
+
+현재 원본 노트북의 코드 셀 4개는 작성자 측에서 Python 3.13 및 별도로 검증한 Python 3.11 환경으로 실행했고, 생성된 SVG 체크섬이 일치했습니다. 하지만 **현재 브랜치의 Binder 실행이나 EDS Book 편집 심사는 확인되지 않았습니다.** GBIF 메타데이터에 표시된 원본 ZIP 보존 예정일은 2027년 3월 13일입니다. 해당 날짜까지 다운로드가 보장된다는 뜻은 아니며, 원본을 다시 처리하려면 별도 보관과 이용 조건 검증이 필요합니다.
+
+### 2026년 10월의 첫 페이지 시험
+
+아래 표와 그림은 **이전 API 첫 페이지 시험**입니다. 2024년 관측 기록 100건만 검사한 결과이며, 위의 **DOI 기반 3,207건 집계와 다른 자료**입니다. 무작위 추출도 아닙니다.
 
 | 작성자 측 시험 항목 | 그 페이지에서 관찰한 값 |
 |---|---:|
@@ -91,9 +111,7 @@ image_height: 341
 
 세 가지 잘못된 형식을 작성자 측 합성 테스트로 재현했고, 수정 후 전체 오프라인 테스트 **81개가 통과**했습니다. 이 변경은 앞으로 인용할 관측 파일을 검사하는 코드의 무결성을 높인 것입니다. 현재 수업의 입력 자료는 바꾸지 않았습니다.
 
-남은 핵심은 데이터입니다. 지금 수업 입력은 변경될 수 있는 GBIF API 첫 페이지에서 만든 제한된 자료입니다. 정식 검토를 요청하기 전에는 조회 조건과 데이터를 재현할 수 있도록 고정하고, 해당 관측 다운로드의 인용 정보와 원본 기여 데이터셋의 출처·이용 조건을 확인해야 합니다. 개별 데이터셋의 DOI만 있다고 해서 **이번에 선택한 관측 기록 자체가 DOI로 고정된 것은 아닙니다.**
-
-[GBIF의 인용 지침](https://www.gbif.org/citation-guidelines)은 데이터셋·관측 다운로드·파생 데이터의 인용 방법을 구분합니다. [공식 API 문서](https://techdocs.gbif.org/en/data-use/api-downloads)에 따르면 새 관측 다운로드를 요청하려면 등록된 GBIF 계정 인증도 필요합니다. 이번 초안에 그러한 다운로드가 이미 준비됐다고 주장하지 않습니다.
+이 내용은 **10월의 첫 페이지 시험 당시** 남아 있던 DOI 문제였습니다. 지금의 원본 준비 노트북은 위에서 검증한 별도의 고정 다운로드를 사용합니다. 이후 필요한 검증은 분류군 해석, 원본 데이터 보존과 재처리, 현 버전 Binder 실행과 편집용 빌드입니다. [GBIF 인용 지침](https://www.gbif.org/citation-guidelines)도 데이터셋 DOI와 관측 다운로드 DOI를 구분합니다. 둘을 혼용해서는 안 됩니다.
 
 ## 자동 채점 기능 없이도 가능한 해석 수업
 
@@ -113,8 +131,8 @@ image_height: 341
 
 이 주제를 생각하게 된 계기는 제가 개발한 [KoreAves 조류 근거 지도](/koreaves-bird-evidence-atlas/)였습니다. 다만 KoreAves는 이번 노트북의 원본 관측 데이터 공급자가 아니며, 참조 지도가 1차 관측 자료를 대신하지도 않습니다.
 
-다음 단계는 변경 가능한 첫 페이지 입력을 출처·이용 조건이 검증된 고정 데이터로 바꾸고, 노트북과 Binder 실행을 다시 검사하는 것입니다. 그 작업이 끝나야 EDS Book 편집자에게 정식 검토를 위한 준비가 됐다고 전달할 수 있습니다.
+현재 작성자 측 초안은 고정 DOI 집계 자료를 사용하며, 첫 페이지 시험은 과거 검증 기록으로 남겼습니다. 앞으로 분류 해석이 불확실한 8건과 원본의 보관·이용 조건을 확인하고, **현재 원본 노트북**을 Binder 및 편집용 빌드에서 검증해야 합니다. 로컬 코드 실행 성공을 EDS Book 심사 완료로 해석하지 않습니다.
 
 **근거:** [EDS Book 제안 및 편집자 대화](https://github.com/eds-book/notebooks-ideas/issues/14) · [공개 초안 PR](https://github.com/saramjh/bird-records-not-absence-notebook/pull/1) · [저자 가이드](https://edsbook.org/guidelines-authors) · [GBIF 출처 인용 지침](https://www.gbif.org/citation-guidelines).
 
-*2026년 11월 15일 확인. 정식 게재나 편집 승인으로 표현하지 않은 작성자 측 준비 사례입니다.*
+*최초 준비 기록은 2026년 11월 15일, 고정 DOI 및 준비 브랜치는 2026년 12월 11일 확인했습니다. 정식 게재·편집 승인·교육 현장 채택 사례는 아닙니다.*
