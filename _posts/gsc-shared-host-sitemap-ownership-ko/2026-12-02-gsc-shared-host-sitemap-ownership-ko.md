@@ -2,6 +2,7 @@
 title: "검색 노출은 늘었는데 블로그 노출은 줄었다: Search Console 집계 범위 분리"
 description: "하나의 GitHub Pages 도메인에 블로그와 별도 앱이 섞여 있었다. Search Console 2주 데이터를 원본 Jekyll 사이트맵과 대조해 실제 범위를 확인한 사례."
 date: 2026-12-02
+last_modified_at: 2026-12-10
 permalink: /gsc-shared-host-sitemap-ownership-ko/
 layout: default
 lang: ko
@@ -55,6 +56,27 @@ GitHub Pages에 블로그와 여러 서비스를 함께 배포한다면 호스�
 [Google의 Search Console 집계 설명](https://support.google.com/webmasters/answer/17011364)에 따르면 속성 단위와 페이지 단위의 검색 노출 집계 규칙은 다르다. 같은 검색 결과에 한 속성의 여러 페이지가 표시되더라도 속성 단위에서는 한 번만 셀 수 있다. [공식 API 안내](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data)는 페이지나 검색어별 세부 결과에 일부 데이터가 누락될 수 있다는 점도 명시한다.
 
 따라서 페이지별 합계와 속성 전체 값을 강제로 일치시켜서는 안 된다. 속성 전체 평균 게재순위의 변화만 보고 블로그 게시물의 순위가 떨어졌다고 판단할 수도 없다.
+
+## Google 검색 바깥의 유입도 확인했다
+
+Search Console은 **Google 검색 결과**를 보여준다. 같은 블로그 글을 사람들이 다른 검색 경로로 찾는지는 이 데이터만으로 알 수 없다. 그래서 2026년 12월 10일, 원본 블로그의 GA4에서 [엡손 잉크패드 작업 기록](/epson-waste-ink-pad-reset-without-key/)의 유입 출처를 조회했다. 속성 시간대는 `Asia/Seoul`이며, 각 기간은 9일이다.
+
+| GA4 세션 출처 | 11월 22~30일 페이지 조회 | 12월 1~9일 페이지 조회 |
+|---|---:|---:|
+| `naver / organic` | 84 | 111 |
+| `m.search.naver.com / referral` | 49 | 66 |
+| `google / organic` | 19 | 16 |
+| `bing / organic` | 5 | 1 |
+| `(direct) / (none)` | 1 | — |
+| **반환된 출처 행 합계** | **158** | **194** |
+
+둘째 기간의 네이버 관련 출처 조회는 177회(전체 194회의 약 91%)였다. 그러나 `m.search.naver.com / referral`은 **GA4에서 추천 유입으로 분류**된 항목이지 네이버 자연검색으로 분류된 항목이 아니다. 둘을 합쳐 '자연검색 177회'라고 보고하지 않는다.
+
+같은 조건의 **참여 세션**은 첫 기간 112회, 둘째 기간 149회로 기록됐다. GA4의 페이지 조회와 참여 세션은 서로 다른 측정 단위이며, 고유 독자 수를 뜻하지 않는다. 자체 점검이나 자동화 접근이 얼마나 포함됐는지도 이 집계만으로 판단할 수 없다. 최근 글 수정이 유입 변화를 일으켰다는 근거도 없다.
+
+쿼리에도 작은 함정이 있었다. GA4 `pagePath`에는 끝 슬래시가 포함됐지만, `landingPage` 차원에는 같은 글이 **끝 슬래시 없이** 나타났다. `landingPage`를 슬래시 포함 경로와 정확히 일치하도록 필터링하니 결과가 0행이 나왔다. 그 0행을 실제 방문 0회로 해석하면 안 된다.
+
+사용한 집계 행과 기간·측정 차원은 [비식별 GA4 출처별 데이터 표(JSON)](/assets/data/dev-epson-ga4-search-source-20261210.json)에 남겼다. **GSC 클릭 수와 GA4 페이지 조회를 더하거나 직접 비교하지 않는다.** 검색 엔진의 범위와 집계 단위가 다르기 때문이다.
 
 ## 이후 보고 방식을 바꿨다
 

@@ -1,0 +1,100 @@
+{
+  "schema": "DEV_BLOG_EPSON_GA4_SESSION_SOURCE_AGGREGATE_20261210_V1",
+  "measuredArticle": "https://saramjh.github.io/epson-waste-ink-pad-reset-without-key/",
+  "source": {
+    "provider": "Google Analytics Data API",
+    "account": "DevTestudinidae",
+    "propertyDisplayName": "blog",
+    "originalTimeZone": "Asia/Seoul",
+    "readOnly": true,
+    "collectedDate": "2026-12-10",
+    "retrieval": "authorized first-party connected GA4 property, manually transcribed aggregate query result",
+    "dimensions": [
+      "pagePath",
+      "sessionSourceMedium"
+    ],
+    "metrics": [
+      "screenPageViews",
+      "sessions",
+      "engagedSessions"
+    ],
+    "pagePathFilter": "/epson-waste-ink-pad-reset-without-key/"
+  },
+  "periods": [
+    {
+      "from": "2026-11-22",
+      "through": "2026-11-30",
+      "sources": [
+        {
+          "sourceMedium": "naver / organic",
+          "pageViews": 84,
+          "sessions": 80,
+          "engagedSessions": 58
+        },
+        {
+          "sourceMedium": "m.search.naver.com / referral",
+          "pageViews": 49,
+          "sessions": 42,
+          "engagedSessions": 36
+        },
+        {
+          "sourceMedium": "google / organic",
+          "pageViews": 19,
+          "sessions": 19,
+          "engagedSessions": 13
+        },
+        {
+          "sourceMedium": "bing / organic",
+          "pageViews": 5,
+          "sessions": 5,
+          "engagedSessions": 5
+        },
+        {
+          "sourceMedium": "(direct) / (none)",
+          "pageViews": 1,
+          "sessions": 1,
+          "engagedSessions": 0
+        }
+      ]
+    },
+    {
+      "from": "2026-12-01",
+      "through": "2026-12-09",
+      "sources": [
+        {
+          "sourceMedium": "naver / organic",
+          "pageViews": 111,
+          "sessions": 110,
+          "engagedSessions": 92
+        },
+        {
+          "sourceMedium": "m.search.naver.com / referral",
+          "pageViews": 66,
+          "sessions": 58,
+          "engagedSessions": 42
+        },
+        {
+          "sourceMedium": "google / organic",
+          "pageViews": 16,
+          "sessions": 17,
+          "engagedSessions": 14
+        },
+        {
+          "sourceMedium": "bing / organic",
+          "pageViews": 1,
+          "sessions": 1,
+          "engagedSessions": 1
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Only returned rows are included; an absent source row is not an independently measured zero.",
+    "Page views can include multiple views per user and unverified automated/self-testing visits.",
+    "GA4 calls mobile Naver a referral; this report does not relabel it as organic.",
+    "Search Console Google clicks and GA4 cross-channel page views use different scopes and units.",
+    "No causal attribution to recent article edits, and no confirmed human adoption.",
+    "Values are a point-in-time observation and may be revised by the provider.",
+    "No user-level or private event identifiers are published."
+  ]
+}
