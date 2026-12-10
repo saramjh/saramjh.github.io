@@ -1,0 +1,94 @@
+{
+  "schema": "DEV_ORIGINAL_GSC_SHARED_HOST_20261206_08_AGGREGATE_V1",
+  "observedDateKST": "2026-12-11",
+  "originalSource": "Read-only connected Google Search Console Search Analytics, owner-scoped original URL-prefix property",
+  "siteUrl": "https://saramjh.github.io/",
+  "query": {
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-08",
+    "searchType": "web",
+    "dataState": "final",
+    "independentDimensions": [
+      [
+        "date",
+        "page"
+      ],
+      [
+        "date"
+      ]
+    ],
+    "independentPropertyAggregation": "byProperty",
+    "pageAggregation": "byPage"
+  },
+  "sourceEvidence": {
+    "originalSnapshotSha256": "b16469751e6ac2172dde30544dc2bedbbd4e5706d4d986b720844324dc6b5f2c",
+    "originalScopeAuditSha256": "318d79b6dfe6d444cbe6a5303789e6b1513e941c1fe99e24d2ded6e6a46a10da",
+    "originalJekyllSitemapSha256": "d70119ed00278a069b540732cc5292b43152a791ba5124a75274eaf17764a475",
+    "originalSitemapCanonicalUrlCount": 239,
+    "providerSourcePrivate": true
+  },
+  "propertyByDay": [
+    {
+      "date": "2026-12-06",
+      "clicks": 6,
+      "impressions": 111
+    },
+    {
+      "date": "2026-12-07",
+      "clicks": 9,
+      "impressions": 79
+    },
+    {
+      "date": "2026-12-08",
+      "clicks": 8,
+      "impressions": 61
+    }
+  ],
+  "propertyTotal": {
+    "clicks": 23,
+    "impressions": 251
+  },
+  "returnedPageRows": {
+    "rows": 24,
+    "clicks": 23,
+    "impressions": 251
+  },
+  "pageOwnershipGroups": {
+    "originalJekyll": {
+      "rows": 12,
+      "clicks": 3,
+      "impressions": 67
+    },
+    "independentApps": {
+      "rows": 10,
+      "clicks": 20,
+      "impressions": 181
+    },
+    "unverifiedSharedHost": {
+      "rows": 2,
+      "clicks": 0,
+      "impressions": 3
+    },
+    "legacyRedirect": {
+      "rows": 0,
+      "clicks": 0,
+      "impressions": 0
+    },
+    "queryVariant": {
+      "rows": 0,
+      "clicks": 0,
+      "impressions": 0
+    }
+  },
+  "interpretationLimits": {
+    "differentNovemberPeriodLengths": true,
+    "propertyAndPageAggregationsAreNotAlwaysAdditive": true,
+    "onlyReturnedRowsIncluded": true,
+    "unverifiedPathsNotAssignedToAppsOrBlog": true,
+    "notHumanUniqueUsers": true,
+    "notAppAdoptionOrConversions": true,
+    "notProofOfSeoUpliftOrCausation": true,
+    "noPerQueryPrivateData": true,
+    "noPersonalData": true
+  }
+}
