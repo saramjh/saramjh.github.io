@@ -2,10 +2,12 @@
 title: "점프데스크톱 한글 입력 오류 해결: 웨일 ChatGPT·뤼튼과 ABC 자동 전환"
 description: "아이패드 Jump Desktop Fluid로 맥 웨일에 접속할 때 ChatGPT·뤼튼에서 한글이 안 써지거나 사라지나요? 증상 판별, 웨일 확장 설치, ABC 자동 전환 앱과 실측 이벤트 분석을 정리했습니다."
 date: 2026-10-13 23:00:00 +0900
-modified: 2026-10-14
-last_modified_at: 2026-10-14
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 layout: default
 lang: ko
+alternate_lang: en
+alternate_url: /en-jump-desktop-whale-korean-input-fix/
 tags: ["Jump Desktop", "웨일", "한글 입력", "아이패드", "맥", "ChatGPT", "원격 개발"]
 permalink: /jump-desktop-whale-korean-input-fix/
 image: /jump-desktop-whale-korean-input-fix/jump-whale-korean-cover.png
@@ -24,6 +26,8 @@ faq:
   - q: "웨일이나 Jump Desktop의 공식 패치인가요?"
     a: "개인 제작 우회 도구입니다. 소스와 검증 범위를 공개했고 웨일 공식 GitHub 저장소에 이슈 24번을 등록했습니다. 정확한 웨일 내부 원인은 아직 확정하지 못했습니다."
 ---
+
+> English guide: [Korean typing fix for Whale over Jump Desktop](/en-jump-desktop-whale-korean-input-fix/)
 
 # 점프데스크톱 한글 입력 오류: 웨일 ChatGPT·뤼튼에서 해결한 방법
 
