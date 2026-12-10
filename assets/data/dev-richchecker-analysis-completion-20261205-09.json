@@ -1,0 +1,120 @@
+{
+  "schema": "DEV_RICHCHECKER_FIRSTPARTY_GA4_COMPLETIONS_DEC05_09_V1",
+  "observedAt": "2026-12-10T16:10:18+09:00",
+  "period": {
+    "start": "2026-12-05",
+    "end": "2026-12-09",
+    "timezone": "Asia/Seoul"
+  },
+  "firstPartyApp": {
+    "url": "https://saramjh.github.io/richChecker/",
+    "repo": "saramjh/richChecker",
+    "verifiedLiveScriptSHA256": "6b99f5325f266cda4ea815c3e935827726f20b8fd1fb3244fcc4f61ca0c7958e"
+  },
+  "ga4": {
+    "source": "Owner-connected Google Analytics Data API, read-only",
+    "property": "richTester",
+    "propertyResource": "properties/457170548",
+    "hostname": "saramjh.github.io",
+    "pagePath": "/richChecker/",
+    "dimensions": [
+      "date",
+      "eventName",
+      "hostName",
+      "pagePath"
+    ],
+    "metrics": [
+      "eventCount",
+      "totalUsers"
+    ],
+    "daily": [
+      {
+        "date": "2026-12-05",
+        "analysis_started": 5,
+        "analysis_complete": 5,
+        "analysis_error": 0
+      },
+      {
+        "date": "2026-12-06",
+        "analysis_started": 9,
+        "analysis_complete": 8,
+        "analysis_error": 1
+      },
+      {
+        "date": "2026-12-07",
+        "analysis_started": 4,
+        "analysis_complete": 4,
+        "analysis_error": 0
+      },
+      {
+        "date": "2026-12-08",
+        "analysis_started": 2,
+        "analysis_complete": 2,
+        "analysis_error": 0
+      },
+      {
+        "date": "2026-12-09",
+        "analysis_started": 8,
+        "analysis_complete": 8,
+        "analysis_error": 0
+      }
+    ],
+    "totals": {
+      "analysis_started": 28,
+      "analysis_complete": 27,
+      "analysis_error": 1
+    },
+    "completionEventTotalUsers": 15,
+    "completionEventChannels": [
+      {
+        "channel": "Organic Search",
+        "eventCount": 21
+      },
+      {
+        "channel": "Direct",
+        "eventCount": 4
+      },
+      {
+        "channel": "Referral",
+        "eventCount": 1
+      },
+      {
+        "channel": "Unassigned",
+        "eventCount": 1
+      }
+    ]
+  },
+  "priorSeparatePeriods": [
+    {
+      "start": "2026-11-25",
+      "end": "2026-11-29",
+      "completionEvents": 12,
+      "publicSource": "/assets/data/dev-richchecker-organic-completion-20261125-29.json"
+    },
+    {
+      "start": "2026-11-30",
+      "end": "2026-12-03",
+      "completionEvents": 8,
+      "publicSource": "/assets/data/dev-richchecker-analysis-completion-20261130-1203.json"
+    }
+  ],
+  "originalSourceProof": {
+    "worker": "dev",
+    "cycleId": "dev-20261210-c360-richchecker-native-ga4-new-window",
+    "sha256": "7e23b06c7929396a95b68f76506652bc5df0dc3ea9bb818f680f2dfeaee37402"
+  },
+  "limits": {
+    "missingDecember4RowsNotZeroProof": true,
+    "GA4EventsNotDistinctPeople": true,
+    "completionEventTotalUsersNotVerifiedHumanCount": true,
+    "organicSearchEventsNotOneToOneGSCClicks": true,
+    "startedToCompletedRatioNotDeduplicatedSuccessRate": true,
+    "developerTestsAndBotsNotSeparated": true,
+    "noClaimsOfRevenueAdoptionOrRankingLift": true
+  },
+  "privacy": {
+    "visitorIdentifiersExcluded": true,
+    "uploadedPhotosExcluded": true
+  },
+  "providerWrites": 0
+}
