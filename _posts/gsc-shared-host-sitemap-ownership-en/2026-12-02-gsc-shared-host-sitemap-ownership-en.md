@@ -2,7 +2,7 @@
 title: "When Search Console grew but my Jekyll blog pages didn't"
 description: "Two complete Search Console weeks looked stronger at the property level. Matching page URLs to the original Jekyll sitemap told a different story."
 date: 2026-12-02
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 permalink: /gsc-shared-host-sitemap-ownership-en/
 layout: default
 lang: en
@@ -75,6 +75,23 @@ Engaged sessions were 112 in the first period and 149 in the second. Page views 
 I found a useful query detail while checking these numbers. GA4's `pagePath` contained the trailing slash, but `landingPage` reported the same article **without it**. An exact `landingPage` filter that included the slash returned no rows. That empty result was a filtering mismatch, not proof of zero visits.
 
 The [aggregate GA4 source table (JSON)](/assets/data/dev-epson-ga4-search-source-20261210.json) records the dates, dimensions and returned rows without user-level data. **I do not add or directly compare GSC clicks with GA4 page views**: the search-engine scope and counting units differ.
+
+## A three-day follow-up: where did the clicks go?
+
+I applied the same ownership check to **6–8 December 2026**, using Google Web Search data marked `final`. I queried the full property by date, then classified the 24 returned date-and-page rows against a pinned sitemap from the original Jekyll repository. That sitemap snapshot contained **239 canonical URLs**.
+
+| Scope | Clicks | Impressions |
+|---|---:|---:|
+| Whole host property (`byProperty`) | **23** | **251** |
+| Returned original Jekyll blog pages (12 rows) | **3** | **67** |
+| Returned independently deployed app pages (10 rows) | **20** | **181** |
+| Unverified shared-host paths (2 rows) | **0** | **3** |
+
+Only **3 of the 23 clicks** in these returned page rows belonged to the original blog. Reporting the other 20 app clicks as blog traffic would mix separately maintained projects. I left the two unverified paths outside both groups.
+
+This covers **three days**, not the seven-day windows above. The totals cannot be used as a like-for-like growth comparison. Here, the sum of the returned page rows happened to match the property total, but the two aggregation methods do not always agree. Search clicks are not unique readers or completed use of an app.
+
+I published the date-level property counts, classified returned-row totals and original sitemap digest as an [aggregate JSON record](/assets/data/dev-gsc-blog-vs-apps-final-20261206-08.json). The underlying Search Console property is private; this record does not grant access to its source reports or allow an independent replay.
 
 ## What I report now
 
