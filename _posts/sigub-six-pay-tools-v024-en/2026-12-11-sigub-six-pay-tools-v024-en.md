@@ -22,6 +22,8 @@ seo:
 
 Estimating a night-shift allowance and estimating take-home pay are different tasks. The [Sigub hourly-pay app](https://sigub.kr/) added **six public calculators** in its [10 December 2026 v0.2.4 source update](https://github.com/saramjh/szwagecalc/commit/cc35703a6e1e7855574160393f224427d5a62507). It also changed job-history queries so an archived job can remain available when someone needs to edit an older shift.
 
+**Start with an existing basic calculator if that is what you need:** [Hourly pay](https://sigub.kr/hourly-pay/?utm_source=saramjh_blog&utm_medium=referral&utm_campaign=sigub_c455_task_links&utm_content=hourly) uses your rate, shift times and unpaid break. [Worked hours](https://sigub.kr/work-time/?utm_source=saramjh_blog&utm_medium=referral&utm_campaign=sigub_c455_task_links&utm_content=worktime) checks the time alone; [weekly paid holiday](https://sigub.kr/weekly-holiday-pay/?utm_source=saramjh_blog&utm_medium=referral&utm_campaign=sigub_c455_task_links&utm_content=weeklyholiday) estimates that allowance from the entered conditions. These three earlier public tools are separate from the six additional v0.2.4 calculators below. The results are estimates, not verified payment records.
+
 I checked the public calculator URLs, the original [release notes](https://github.com/saramjh/szwagecalc/blob/cc35703a6e1e7855574160393f224427d5a62507/docs/releases/v0.2.4.md) and the deployment record. The useful distinction is what each calculator can estimate—and what still needs to be checked against a contract or actual payment records.
 
 <figure>
