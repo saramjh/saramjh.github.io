@@ -1,0 +1,92 @@
+{
+  "schema": "DEV_C452_SPACE_ATLAS_INLESSON_EDUCATOR_RESOURCE_NAV_SOURCE_V1",
+  "observed_at_date_kst": "2026-12-11",
+  "original_product": "Space Atlas Student",
+  "original_product_root": "https://spaceatlasedu.org/",
+  "first_party_original_source_repository": "https://github.com/saramjh/space_atlas_student",
+  "source_commit": "8830e3a40b00ac8a64bdfde3fe4f0820a05570e0",
+  "source_commit_utc": "2026-12-09T04:12:48Z",
+  "source_commit_message": "Make educator resources discoverable from relevant free lessons",
+  "original_product_code_changed_files": 7,
+  "verified_original_source_routes": [
+    {
+      "url": "https://spaceatlasedu.org/",
+      "html_sha256": "f8c22d7c3f4e8540501a23ff2fd60db0dd45af4e6538bb5d880fa0f88dc1641f",
+      "http": 200
+    },
+    {
+      "url": "https://spaceatlasedu.org/moon/phases/",
+      "html_sha256": "61bc5fac2097483f7f6b85d32a6d81531da2aee46d521fa61d3346067523118a",
+      "http": 200
+    },
+    {
+      "url": "https://spaceatlasedu.org/moon/eclipses/",
+      "html_sha256": "e158487094ebda533acc9893ab750b45568c68ad3c25356683da462b5e82be10",
+      "http": 200
+    },
+    {
+      "url": "https://spaceatlasedu.org/earth/seasons/",
+      "html_sha256": "4ca1c72a80bdb4b0fcaf8e3169cc978a051b8543983cbf79ba00af3198df538f",
+      "http": 200
+    },
+    {
+      "url": "https://spaceatlasedu.org/solar-system/distance-scale/",
+      "html_sha256": "0727198ce00f8d6222246de030c8c68647079793a393cd0e5a5c15b605692368",
+      "http": 200
+    },
+    {
+      "url": "https://spaceatlasedu.org/solar-system/gravity-and-orbits/",
+      "html_sha256": "af7cda911f7c0be77038fcf239d7ad52f7777460fd773ed7ff7f1f8319202c81",
+      "http": 200
+    }
+  ],
+  "original_page_browser_check": {
+    "viewports_px": [
+      390,
+      1280
+    ],
+    "route_count": 6,
+    "combinations": 12,
+    "http200": 12,
+    "in_page_entry_href": "#educator-resources",
+    "matching_unique_target_id": "educator-resources",
+    "browser_after_click_anchor": "#educator-resources",
+    "all_route_viewport_combinations_passed": true,
+    "all_route_viewports_no_horizontal_overflow": true,
+    "anonymous_read_only_browser": true,
+    "submitted_forms": 0,
+    "paid_transactions": 0
+  },
+  "first_party_original_free_handouts": [
+    {
+      "url": "https://spaceatlasedu.org/assets/handouts/moon-phases-cer.html",
+      "http": 200,
+      "bytes": 10197,
+      "sha256": "91411deaa15ee9d2dcec1555e02790aea9ac736439d9d57a61a07e9b9ddad336"
+    },
+    {
+      "url": "https://spaceatlasedu.org/assets/handouts/earth-seasons-no-tilt.html",
+      "http": 200,
+      "bytes": 8497,
+      "sha256": "2ac199409d75750c149271f02132467d7a25031c8db0d04d2270f0d797817165"
+    }
+  ],
+  "original_firstparty_image": {
+    "src": "/assets/images/dev/space-atlas-educator-navigation-20261211/moon-phases-resource-path-original.png",
+    "width": 1200,
+    "height": 630,
+    "bytes": 139691,
+    "sha256": "2a6606649ed654470253362e2fd6aefbf67577bd1fdcf2cad7aa4078fd1ab792",
+    "content": "Two cropped screenshots of original publicly deployed Moon Phases lesson elements (hero in-page resource link and top of existing educator section); assembled on a neutral background. No student or advertiser data."
+  },
+  "scope_and_limits": {
+    "new_site_features_claimed": "NONE: author blog describes a pre-existing 9 December Space Atlas source commit",
+    "teacher_adoption_claimed": "NOT_MEASURED",
+    "teacher_clicks_or_conversions": "NOT_MEASURED",
+    "school_learning_outcomes": "NOT_MEASURED",
+    "external_listing_status": "SEPARATE_PRIOR_BLOG_CASE",
+    "other_product_repository_modified": false,
+    "source_owner_packet_027": "UNCHANGED_HELD",
+    "provider_social_writes": 0
+  }
+}
