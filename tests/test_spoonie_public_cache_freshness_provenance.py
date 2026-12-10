@@ -80,7 +80,7 @@ class SpoonieCacheFreshnessSourceProvenance(unittest.TestCase):
 
  def test_portfolio_links_both_cases_and_preserves_previous_article(self):
   t=(ROOT/'_projects/spoonie.md').read_text('utf8')
-  self.assertIn('last_modified_at: 2026-12-03',t)
+  self.assertIn('last_modified_at: 2026-12-11',t)
   for lang in ('ko','en'):
    self.assertIn(f'/{PREFIX}-{lang}/',t)
    self.assertIn(f'/spoonie-rsc-prefetch-20261119-{lang}/',t)

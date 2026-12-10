@@ -1,0 +1,102 @@
+{
+  "schema": "DEV_C449_SPOONIE_ORIGINAL_HOME_FEED_RETURN_SOURCE_AND_READBACK_V1",
+  "observedDateKST": "2026-12-11",
+  "source": {
+    "repo": "saramjh/spoonie",
+    "pr": 65,
+    "prUrl": "https://github.com/saramjh/spoonie/pull/65",
+    "mergedAtUTC": "2026-12-06T03:24:17Z",
+    "mergeCommit": "7c7e7e7bfc8bb770322dd80081b7bead62b0194a",
+    "githubNavigationCIRun": 47601364909,
+    "githubNavigationCI": "SUCCESS",
+    "relevantOriginalPaths": [
+      "src/shared/lib/home-scroll.ts",
+      "src/components/items/SeamlessItemList.tsx",
+      "src/components/layout/ClientLayoutWrapper.tsx",
+      "src/features/feed/hooks/usePosts.ts",
+      "scripts/qa/home-feed-return.browser.cjs"
+    ]
+  },
+  "originalImplementation": {
+    "sameHistoryEntry": "history.state receives opaque spoonieHomeReturn token; original Next history state remains.",
+    "viewerScope": "In-memory anchor tied to same guest/account viewer and history entry.",
+    "anchor": "Visible card ID and top offset restored after cached cards are ready.",
+    "reuse": "Previously loaded SWRInfinite pages reused for a recent return (five-minute recency condition).",
+    "interruptibility": "At most 1200ms bounded restore attempt, stops upon user interaction.",
+    "explicitHome": "Normal Home navigation resets top."
+  },
+  "livePublicSource": {
+    "homepage": "https://spoonie.kr/",
+    "http": 200,
+    "htmlBytes": 147758,
+    "htmlSHA256": "a21a13d936e662532210bf1d4fa06be06fd4d53bf9a5ae0fc928a05f0ca528f9",
+    "sourceReadOnlyJsChecked": 30,
+    "scriptLoadFailures": 0,
+    "visibleHomeFeedItemAnchor": true,
+    "bundleMarkers": [
+      {
+        "url": "https://spoonie.kr/_next/static/chunks/7340-fb7d2d3258449284.js",
+        "sha256": "379bb4bfde09f2320eae8aa7a8905154b865e477ebb1c611ee154bd100ac5f84",
+        "originalTokens": [
+          "spoonieHomeReturn",
+          "data-home-feed-item"
+        ]
+      },
+      {
+        "url": "https://spoonie.kr/_next/static/chunks/app/page-6e95d9ceb6d8c97e.js",
+        "sha256": "74d2a7afd973722c6875050f5110dea32afb3dc33eb92795328ebcb47086026c",
+        "originalTokens": [
+          "spoonieHomeReturn",
+          "data-home-feed-item",
+          "optimized_feed_view"
+        ]
+      }
+    ],
+    "exactProductionCommitHashBound": "NOT_INDEPENDENTLY_PROVEN"
+  },
+  "observedMobileBrowser": {
+    "scope": "Single anonymous public read-only system Chrome run, 390x844 viewport, no submitted data or authenticated account",
+    "atDateKST": "2026-12-11",
+    "homepageHTTP": 200,
+    "cardsLoaded": 30,
+    "clickedCardZeroBasedIndex": 14,
+    "detailRouteType": "recipes",
+    "beforeScrollYPx": 9115,
+    "beforeCardTopPx": 83,
+    "afterCardsLoaded": 30,
+    "afterScrollYPx": 9115,
+    "afterCardTopPx": 83,
+    "cardTopDifferencePx": 0,
+    "extraOptimizedFeedRequestsOnReturn": 0,
+    "result": "PASS",
+    "providerWrites": 0,
+    "userRetention": "NOT_MEASURED",
+    "signedInTwoAccountSafety": "NOT_TESTED",
+    "crossDeviceReliability": "NOT_MEASURED"
+  },
+  "illustrations": {
+    "ko": {
+      "path": "/assets/images/dev/spoonie-home-feed-return-20261211/spoonie-home-feed-return-ko.png",
+      "sha256": "af603320e2663b031cec4c88cf683698b3a68148b0806bcacab9701b5bdf2d04",
+      "width": 1200,
+      "height": 630,
+      "bytes": 46357,
+      "source": "Original source-based conceptual flow; no user media"
+    },
+    "en": {
+      "path": "/assets/images/dev/spoonie-home-feed-return-20261211/spoonie-home-feed-return-en.png",
+      "sha256": "7f279790a6bb43610d27400b7d8b984cbb4c770bc762261aa3e834d759a0b86b",
+      "width": 1200,
+      "height": 630,
+      "bytes": 44946,
+      "source": "Original source-based conceptual flow; no user media"
+    }
+  },
+  "rightsAndVoice": {
+    "diagrams": "First-party original; conceptual, not a user screenshot",
+    "noUserImages": true,
+    "noUserIdentities": true,
+    "statsOnlyReproducedTest": true,
+    "originalPriorSearchFeatureDistinct": true
+  }
+}

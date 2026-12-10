@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-11
 title: "Spoonie | Project case study"
 description: "A cooking-oriented web product exploring useful recipe discovery, personal recipe records, and community participation."
 slug: spoonie
@@ -38,6 +38,8 @@ A community is difficult to build before users can consistently find something w
 Spoonie combines recipe discovery, recipe books, and community-oriented cooking records. Recent product decisions have focused on recipe usefulness and responsible curation rather than growth claims.
 
 ## Recent product work
+
+On December 6, 2026, [Spoonie PR #65](https://github.com/saramjh/spoonie/pull/65) fixed a separate home-feed history-return problem. A recent same-viewer browser Back action can keep previously loaded cards and the original visible card offset. In one read-only mobile Chrome check on December 11, 30 cards remained, the original card offset differed by 0px and there were no additional optimised feed-page requests. This is one browser observation, not a retention metric. The [English case study](/spoonie-home-feed-return-20261211-en/) and [Korean walkthrough](/spoonie-home-feed-return-20261211-ko/) explain the source and verification. Search URL state remains a separate feature.
 
 On November 16, 2026, I fixed Spoonie's search-state restoration and Home Screen update checks. Search queries and selected tabs now persist in the URL when a reader opens a recipe and returns with Back. Results show the loaded count as soon as the first page arrives, then use N+ while more pages remain. Installed Home Screen apps check for service-worker updates after registration, when the browser comes online, on `pageshow` and when the app returns to the foreground; checks are limited to once per minute. Read the [Korean case study](/spoonie-pwa-search-state-recovery-ko/) or the [English case study](/spoonie-pwa-search-state-recovery-en/) for the implementation and browser tests. The regressions passed in remote Chromium; no physical iPhone verification or usage-impact measurement was recorded.
 

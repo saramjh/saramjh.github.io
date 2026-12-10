@@ -12,7 +12,7 @@ SOURCE_LASTMOD = {
     "koreaves": "2026-12-03",
     "sigub": "2026-12-09",
     "space-atlas": "2026-12-11",
-    "spoonie": "2026-12-03",
+    "spoonie": "2026-12-11",
 }
 
 
