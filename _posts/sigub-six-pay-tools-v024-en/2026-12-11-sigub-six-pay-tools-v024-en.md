@@ -9,6 +9,14 @@ lang: en
 alternate_lang: ko
 alternate_url: /sigub-six-pay-tools-v024-ko/
 tags: ["Sigub", "Payroll Calculator", "Work Records", "Frontend Engineering", "Historical Data"]
+archive_search_terms:
+  - "night shift pay"
+  - "overtime pay"
+  - "holiday pay"
+  - "take-home pay"
+  - "withholding tax"
+  - "social insurance"
+  - "archived shifts"
 image: /assets/images/portfolio/sigub-desktop.jpg
 image_width: 1440
 image_height: 900

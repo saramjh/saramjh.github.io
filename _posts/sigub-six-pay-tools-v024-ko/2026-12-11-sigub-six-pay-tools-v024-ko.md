@@ -9,6 +9,13 @@ lang: ko
 alternate_lang: en
 alternate_url: /sigub-six-pay-tools-v024-en/
 tags: ["시급이요", "시급 계산기", "급여 계산", "근무 기록", "앱 개발", "소프트웨어 검증"]
+archive_search_terms:
+  - "4대보험"
+  - "근무기록"
+  - "연장수당"
+  - "휴일수당"
+  - "원천징수"
+  - "3.3% 세금"
 image: /assets/images/portfolio/sigub-desktop.jpg
 image_width: 1440
 image_height: 900
