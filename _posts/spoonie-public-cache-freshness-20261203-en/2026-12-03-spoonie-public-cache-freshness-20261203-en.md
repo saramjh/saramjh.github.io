@@ -1,9 +1,9 @@
 ---
 title: "Cache Spoonie's public pages without caching private reader state"
-description: "Five merged December 3 Spoonie changes separate cacheable public pages from account state and keep invalidation attempts after edits and privacy changes."
+description: "Spoonie public caching and edit freshness, with a December 11 source check of detail snapshot reuse and conditional Edge caching in PRs #63–64."
 date: 2026-12-03
-modified: 2026-12-04
-last_modified_at: 2026-12-04
+modified: 2026-12-11
+last_modified_at: 2026-12-11
 tags: ["Spoonie", "Next.js", "Performance", "Netlify"]
 permalink: /spoonie-public-cache-freshness-20261203-en/
 layout: default
@@ -16,7 +16,7 @@ image_height: 630
 published: true
 seo:
   title: "Spoonie: cache public pages while keeping edits fresh"
-  description: "How Spoonie PRs #57–61 separated public HTML from private sessions, removed speculative requests, and repaired cache invalidation after author changes."
+  description: "Spoonie PRs #57–64 cover public HTML caching, detail-read reuse and conditional Edge verification. No verified Edge hit was observed for the tested topic."
 ---
 
 > 한국어판: [Spoonie 공개 페이지는 재사용하고, 수정된 레시피는 갱신하기](/spoonie-public-cache-freshness-20261203-ko/)
@@ -77,3 +77,17 @@ The same change retained invalidation of a deleted item's former topic tags, wit
 The [GitHub checks for PR #62](https://github.com/saramjh/spoonie/actions/runs/47272580973) and the [Netlify Deploy Preview](https://deploy-preview-62--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D) were available. On December 4, read-only requests to the [live Korean-food topic](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D) and its Preview both returned HTTP 200. **I could not independently bind the live production deployment to PR #62's exact merge SHA or measure a change in billable Netlify Functions or Edge executions.** The verified outcome here is the merged source and its checks, the documented three-topic query comparison, and the publicly reachable pages.
 
 - [PR #62: fewer public topic queries and malformed-route handling](https://github.com/saramjh/spoonie/pull/62) · [merge commit](https://github.com/saramjh/spoonie/commit/3bae8e357091921cddbb5e67be8f95419c3c5eff)
+
+
+## December 11 follow-up: a shared detail read and the conditions for an Edge hit
+
+[PR #63](https://github.com/saramjh/spoonie/pull/63), merged on December 5, shares an anonymous public item read between metadata and page rendering for Recipes and Recipeed posts. React's render-scoped `cache` avoids repeating that item request within one render. It does not extend ISR freshness or cache a signed-in reader's state. The original instrumented Next server recorded one item REST request per render. Including other requests, the recipe example made six, and the post example made seven with comments. These are local test counts, not production hosting measurements.
+
+[PR #64](https://github.com/saramjh/spoonie/pull/64), merged the same day, adds conditional Netlify Edge reuse of canonical anonymous topic documents. Requests with cookies, authorisation, query parameters or RSC navigation bypass this route. Eligible snapshots contain at most 12 complete public items and 128 KiB of JSON. Before returning saved HTML, the Edge function compares its SHA-256 fingerprint with a fresh public snapshot. If that check fails, Next.js handles the request normally. The 12-hour internal Edge lifetime and existing 600-second ISR fallback are separate settings.
+
+I checked the public responses on December 11. Two anonymous requests to the live [Korean-food topic](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D) returned HTTP 200. Neither included `x-spoonie-topic-cache: hit-verified`, the header for a validated hit. Two requests to the [original PR #64 Deploy Preview](https://deploy-preview-64--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D) returned HTTP 200 with `x-spoonie-topic-probe: miss:marker`. No eligible snapshot marker appeared for that preview request. The response alone does not establish which condition prevented it.
+
+**I did not observe a verified Edge cache hit for this topic.** Source merges and passing CI establish the implementation. They do not establish a production hit across topics, nor does this sample prove a general failure. Netlify Functions savings and Supabase egress changes were not measured. The [first-party source and read-only HTTP record](/assets/data/dev-spoonie-cache-pr63-pr64-native-readback-20261211.json) separates original code from observed responses.
+
+- [PR #63 merge commit](https://github.com/saramjh/spoonie/commit/599c20b595a29c47c4fcb11dfa9366cf570392e6) · [original CI](https://github.com/saramjh/spoonie/actions/runs/47463699836)
+- [PR #64 merge commit](https://github.com/saramjh/spoonie/commit/f9b775bc66426c427ed750ecae22a2c0c1ccb0d5) · [original CI](https://github.com/saramjh/spoonie/actions/runs/47485577249)

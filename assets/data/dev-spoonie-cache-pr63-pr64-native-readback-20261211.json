@@ -1,0 +1,114 @@
+{
+  "schema": "DEV_C450_SPOONIE_PR63_PR64_ORIGINAL_SOURCE_PUBLIC_READBACK_V1",
+  "dateKST": "2026-12-11",
+  "sourceOwnerRepo": "saramjh/spoonie",
+  "pr63": {
+    "url": "https://github.com/saramjh/spoonie/pull/63",
+    "mergedAtUTC": "2026-12-05T02:40:30Z",
+    "mergeSHA": "599c20b595a29c47c4fcb11dfa9366cf570392e6",
+    "nativeCIRun": 47463699836,
+    "ci": "SUCCESS",
+    "sourcePaths": [
+      "src/features/feed/data/public-item-detail.ts",
+      "src/app/recipes/[id]/page.tsx",
+      "src/app/posts/[id]/page.tsx"
+    ],
+    "change": "Render-scoped React cache shares anonymous public item detail between metadata and page; not a persistent cache or viewer cache.",
+    "originalSourceLocalInstrumented": {
+      "itemsRestPerRender": 1,
+      "recipeAllRequests": 6,
+      "postAllRequestsWithComments": 7
+    },
+    "productionRequestsReduction": "NOT_MEASURED"
+  },
+  "pr64": {
+    "url": "https://github.com/saramjh/spoonie/pull/64",
+    "mergedAtUTC": "2026-12-05T06:09:33Z",
+    "mergeSHA": "f9b775bc66426c427ed750ecae22a2c0c1ccb0d5",
+    "nativeCIRun": 47485577249,
+    "ci": "SUCCESS",
+    "sourcePaths": [
+      "netlify/edge-functions/public-topic-html-cache.js",
+      "src/shared/lib/public-topic-cache.mjs",
+      "src/app/topics/[tag]/page.tsx",
+      "netlify.toml"
+    ],
+    "eligibility": "Canonical anonymous public topic document only, no cookies/auth/query/RSC/conditional request; require fresh complete public snapshot, max 12 rows and 128KiB, matching fingerprint before any Edge cached HTML reused.",
+    "publicRowsMax": 12,
+    "snapshotBytesMax": 131072,
+    "internalCacheTTLSeconds": 43200,
+    "existingNextISRSeconds": 600,
+    "hitHeader": "x-spoonie-topic-cache: hit-verified",
+    "previewDiagnosticHeader": "x-spoonie-topic-probe",
+    "snapshotMarker": "spoonie-public-topic-snapshot"
+  },
+  "publicReadOnlyDec11": {
+    "productionCanonical": {
+      "url": "https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D",
+      "http": [
+        200,
+        200
+      ],
+      "bytes": [
+        171020,
+        171020
+      ],
+      "bodySHA256": "5f8bbcd994038e240f83607edb70b6906bcc1e3e2ce65c9e78f0c0f7ca09e0c2",
+      "xSpoonieTopicCache": [
+        null,
+        null
+      ],
+      "cacheControl": [
+        "public,max-age=0,must-revalidate",
+        "public,max-age=0,must-revalidate"
+      ],
+      "verifiedEdgeHit": false
+    },
+    "productionQueryVariant": {
+      "url": "https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D?tab=post",
+      "http": [
+        200,
+        200
+      ],
+      "bodySHA256": "5f8bbcd994038e240f83607edb70b6906bcc1e3e2ce65c9e78f0c0f7ca09e0c2",
+      "verifiedEdgeHit": false,
+      "sourceIneligibility": "QUERY_PARAMS"
+    },
+    "originalPR64Preview": {
+      "url": "https://deploy-preview-64--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D",
+      "http": [
+        200,
+        200
+      ],
+      "bytes": [
+        171324,
+        171324
+      ],
+      "bodySHA256": "5796861c2f70aa4fbbe07a7ccc3df693627f9922173a85bbb44647323ba42be2",
+      "xSpoonieTopicProbe": [
+        "miss:marker",
+        "miss:marker"
+      ],
+      "xSpoonieTopicCache": [
+        null,
+        null
+      ],
+      "verifiedEdgeHit": false
+    },
+    "sourceOwnerVerified": true,
+    "providerWrites": 0,
+    "reasonMarkerMissing": "UNKNOWN",
+    "otherTopicResults": "NOT_TESTED",
+    "globalFailure": "NOT_ESTABLISHED",
+    "productionExactCommitHashBound": "NOT_VERIFIED",
+    "NetlifyBillableSavings": "NOT_MEASURED",
+    "SupabaseEgressSavings": "NOT_MEASURED"
+  },
+  "scope": {
+    "firstPartyPublicSource": true,
+    "personalData": false,
+    "SpoonieAppEdited": false,
+    "DevBlogOriginalOnly": true,
+    "oldDec3Dec4ArticleBodyPreserved": true
+  }
+}

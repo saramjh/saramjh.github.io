@@ -1,9 +1,9 @@
 ---
 title: "Spoonie 공개 페이지는 재사용하고, 수정된 레시피는 갱신하기"
-description: "12월 3일 병합한 Spoonie PR #57~#61에서 공개 페이지 캐싱, 계정 화면 분리, 콘텐츠 변경 시 캐시 무효화를 함께 다룬 과정."
+description: "Spoonie 공개 페이지 캐시와 갱신 사례. PR #63의 상세 조회 공유와 PR #64의 검증형 Edge 캐시 조건, 12월 11일 실제 응답을 추가 확인했다."
 date: 2026-12-03
-modified: 2026-12-04
-last_modified_at: 2026-12-04
+modified: 2026-12-11
+last_modified_at: 2026-12-11
 tags: ["Spoonie", "Next.js", "성능", "Netlify"]
 permalink: /spoonie-public-cache-freshness-20261203-ko/
 layout: default
@@ -16,7 +16,7 @@ image_height: 630
 published: true
 seo:
   title: "Spoonie: 공개 페이지 캐싱과 수정 내용 갱신을 함께 설계"
-  description: "Next.js 공개 토픽·계정 화면의 캐시 범위를 조정하고, 비공개 전환 후에도 오래된 공개 콘텐츠가 남지 않도록 캐시 무효화를 보완한 PR #57~#61 기록."
+  description: "Spoonie PR #57~#64 공개 캐시·갱신과 조건부 Edge 검증. 운영 한식 토픽에서 검증된 Edge 적중은 관찰되지 않았다."
 ---
 
 > English: [Cache the public page, not the reader's private state](/spoonie-public-cache-freshness-20261203-en/)
@@ -75,3 +75,17 @@ PR #60은 공유 탐색 링크 `IntentLink`의 hover·focus 사전 RSC 요청도
 [PR #62의 GitHub 검사](https://github.com/saramjh/spoonie/actions/runs/47272580973)와 [Netlify Deploy Preview](https://deploy-preview-62--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D)는 확인됐다. 12월 4일 읽기 전용 요청으로 [운영 한식 토픽](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D)과 Preview의 해당 페이지에서도 HTTP 200을 확인했다. **운영 사이트가 PR #62의 정확한 병합 커밋을 배포했는지는 별도로 확인되지 않았고, Netlify Functions·Edge 호출 감소량도 측정하지 못했다.** 따라서 여기서 검증한 성과는 원본 저장소의 병합·검사, 지정 토픽의 데이터 조회 비교, 공개 페이지의 응답이다.
 
 - [PR #62: 공개 토픽 조회와 잘못된 경로 처리](https://github.com/saramjh/spoonie/pull/62) · [병합 커밋](https://github.com/saramjh/spoonie/commit/3bae8e357091921cddbb5e67be8f95419c3c5eff)
+
+
+## 12월 11일 추가 확인: 공개 상세 조회 공유와 Edge 캐시 적중 조건
+
+12월 5일 병합된 [PR #63](https://github.com/saramjh/spoonie/pull/63)은 공개 레시피·레시피드 상세 페이지의 메타데이터와 본문 렌더링이 같은 항목을 별도로 조회하던 경로를 정리했다. React의 렌더링 범위 `cache`를 이용해 동일 요청 안에서 익명 공개 항목 정보를 공유한다. 로그인한 사용자의 개별 상태나 ISR 갱신 간격은 바꾸지 않았다. 원본 로컬 Next 서버 계측에서 항목 REST 조회는 렌더링당 1건이었다. 다른 요청까지 합하면 레시피는 6건, 댓글을 포함한 레시피드는 7건이다. 실제 Netlify 과금 호출 수는 측정하지 않았다.
+
+같은 날 병합된 [PR #64](https://github.com/saramjh/spoonie/pull/64)는 공개 토픽 HTML을 Netlify Edge 내부 캐시에서 재사용할 조건을 구현했다. 로그인 쿠키·인증·쿼리 매개변수·RSC 요청이 없는 정규 토픽 문서가 대상이다. 최신 공개 항목이 최대 12개이고 검증용 JSON이 128KiB 이하인 경우, 저장된 HTML의 SHA-256 지문을 새 공개 스냅샷과 비교한 뒤 일치할 때만 재사용한다. 그렇지 않으면 기존 Next.js 응답을 사용한다. 내부 Edge 항목의 12시간 보관과 기존 ISR 600초 설정은 서로 다른 기준이다.
+
+12월 11일 [운영 한식 토픽](https://spoonie.kr/topics/%ED%95%9C%EC%8B%9D)에 익명 HTTP 요청을 두 번 보냈다. 모두 HTTP 200이었지만 검증된 Edge 적중을 나타내는 `x-spoonie-topic-cache: hit-verified` 헤더는 없었다. [PR #64 원본 Deploy Preview](https://deploy-preview-64--spoonie-web.netlify.app/topics/%ED%95%9C%EC%8B%9D)도 두 요청 모두 HTTP 200과 `x-spoonie-topic-probe: miss:marker`를 반환했다. 이 토픽에서 적격 스냅샷 표시가 확인되지 않았으며, 어느 조건 때문인지는 응답만으로 알 수 없다.
+
+**이 토픽에서 검증된 Edge 캐시 적중은 관찰하지 못했다.** 원본 병합·검사 통과가 운영 캐시 적중이나 비용 절감을 보장하지는 않는다. 다른 토픽의 적중 여부, 전체 기능 장애, Netlify Functions 비용과 Supabase 전송량 감소도 판단하지 않았다. [원본 코드와 익명 HTTP 검증 기록](/assets/data/dev-spoonie-cache-pr63-pr64-native-readback-20261211.json)에 범위와 수치를 남겼다.
+
+- [PR #63 병합 커밋](https://github.com/saramjh/spoonie/commit/599c20b595a29c47c4fcb11dfa9366cf570392e6) · [원본 CI](https://github.com/saramjh/spoonie/actions/runs/47463699836)
+- [PR #64 병합 커밋](https://github.com/saramjh/spoonie/commit/f9b775bc66426c427ed750ecae22a2c0c1ccb0d5) · [원본 CI](https://github.com/saramjh/spoonie/actions/runs/47485577249)
