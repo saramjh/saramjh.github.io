@@ -334,25 +334,39 @@
   if (staticProjects) staticProjects.addEventListener('click', function (event) {
     trackOriginalProjectSelection(event, staticProjects);
   });
-  // Count a normal click from the filtered article results only. The event
-  // carries no search term, article title or destination; keep DNT and
-  // missing-analytics behavior identical to the project selection event.
-  articleList.addEventListener('click', function (event) {
+  // Measure article selection from either original archive path: filtered
+  // results or the dated no-search listing. Only original dated article rows
+  // count in the browse section; never count project or external-record links.
+  function trackOriginalArticleSelection(event, sourceList, datedBrowse) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey ||
         (typeof event.button === 'number' && event.button !== 0)) return;
     const target = event.target;
     const link = target && typeof target.closest === 'function'
       ? target.closest('a[href]') : null;
-    if (!link || !articleList.contains(link) ||
+    if (!link || typeof sourceList.contains !== 'function' ||
+        !sourceList.contains(link) ||
         !/^\/[a-z0-9-]+\/$/i.test(link.getAttribute('href') || '')) return;
+    if (datedBrowse) {
+      if (archiveBrowse.hidden || typeof link.closest !== 'function') return;
+      const article = link.closest('article.post-item');
+      if (!article || typeof article.querySelector !== 'function' ||
+          !article.querySelector('time.post-item-date')) return;
+    }
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
     if (window.doNotTrack === '1' ||
         (typeof navigator !== 'undefined' &&
          (navigator.doNotTrack === '1' || navigator.msDoNotTrack === '1'))) return;
+    // Both paths send the same constant. Do not send the query or URL.
     window.gtag('event', 'archive_article_select', {
       content_type: 'blog_archive_article_navigation'
     });
+  }
+  articleList.addEventListener('click', function (event) {
+    trackOriginalArticleSelection(event, articleList, false);
+  });
+  archiveBrowse.addEventListener('click', function (event) {
+    trackOriginalArticleSelection(event, archiveBrowse, true);
   });
   if (typeof window === 'object' && window &&
       typeof window.addEventListener === 'function') {
