@@ -12,8 +12,8 @@ alternate_url: /ai-coding-context-continuity-cokacremote/
 description: "A local way to resume AI coding work: check the current Git state and project checkpoint, then retrieve earlier decisions when needed. My cokacremote setup and limits."
 excerpt: "cokacremote gives my local coding workflow a defined starting point in a new session: check Git and project checkpoints, then retrieve older decisions when necessary."
 seo:
-  title: "Keep AI Coding Context Across Sessions | cokacremote"
-  description: "How I resume AI coding sessions by checking Git state and project checkpoints before recalling past decisions. A practical local setup with limits."
+  title: "Claude Code, Cursor & Codex: Session Handoff | cokacremote"
+  description: "A practical session handoff for Claude Code, Cursor and Codex: verify Git state, save decisions in a checkpoint, and restore only confirmed context."
   keywords:
     - AI coding context continuity
     - AI coding agent persistent memory
