@@ -1,0 +1,121 @@
+{
+  "schema": "DEV_C444_SIGUB_V024_ORIGINAL_PUBLIC_TOOLS_SOURCE_PROOF_V1",
+  "observedDateKST": "2026-12-11",
+  "project": "시급이요 (Sigub)",
+  "originalFirstPartyRepo": "https://github.com/saramjh/szwagecalc",
+  "originalSourceCommit": {
+    "sha": "cc35703a6e1e7855574160393f224427d5a62507",
+    "committedUTC": "2026-12-10T09:05:35Z",
+    "url": "https://github.com/saramjh/szwagecalc/commit/cc35703a6e1e7855574160393f224427d5a62507"
+  },
+  "originalSourceFiles": [
+    "docs/releases/v0.2.4.md",
+    "src/features/account/accountJobHistory.test.js",
+    "design/seo/advanced-tools-client.js",
+    ".github/workflows/deploy.yml"
+  ],
+  "originalGitHubDeploy": {
+    "run": 48510995312,
+    "commit": "cc35703a6e1e7855574160393f224427d5a62507",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/saramjh/szwagecalc/actions/runs/48510995312"
+  },
+  "latestSeparateGitHubReleaseTagObserved": "v0.2.3",
+  "v024IsSourceAndPagesDeploymentVersionNotTaggedRelease": true,
+  "publicCalculators": [
+    {
+      "type": "night-pay",
+      "url": "https://sigub.kr/night-pay/",
+      "httpStatus": 200,
+      "htmlSha256": "318226d0013b92372917bb79fa519e364d60325a57ee89e6d495475ff071a17c",
+      "byteLength": 8574,
+      "originalTitle": "야간수당 계산기",
+      "hasAdvancedCalculatorRoot": true
+    },
+    {
+      "type": "overtime-pay",
+      "url": "https://sigub.kr/overtime-pay/",
+      "httpStatus": 200,
+      "htmlSha256": "610e127ab32c211eeee95c793a162354cb453e766310f59740f04c88c9fed56a",
+      "byteLength": 8655,
+      "originalTitle": "연장근로수당 계산기",
+      "hasAdvancedCalculatorRoot": true
+    },
+    {
+      "type": "holiday-pay",
+      "url": "https://sigub.kr/holiday-pay/",
+      "httpStatus": 200,
+      "htmlSha256": "97870e6181cd2c2cfa4d24acf368d7336382570852bcf897954302a666be9acd",
+      "byteLength": 8620,
+      "originalTitle": "휴일근로수당 계산기",
+      "hasAdvancedCalculatorRoot": true
+    },
+    {
+      "type": "net-pay",
+      "url": "https://sigub.kr/net-pay/",
+      "httpStatus": 200,
+      "htmlSha256": "5ca535ee050af34475acc4dac61778dcc684d2a343a5aa06dfa70dc72c99c018",
+      "byteLength": 8558,
+      "originalTitle": "알바 실수령액 계산기",
+      "hasAdvancedCalculatorRoot": true
+    },
+    {
+      "type": "withholding-tax",
+      "url": "https://sigub.kr/withholding-tax/",
+      "httpStatus": 200,
+      "htmlSha256": "bbcf1d232e7b96f3d8fcabd30af668ad3c7c5d0ebf4def4a9790aa45a4b38218",
+      "byteLength": 8626,
+      "originalTitle": "3.3% 세금 계산기",
+      "hasAdvancedCalculatorRoot": true
+    },
+    {
+      "type": "social-insurance",
+      "url": "https://sigub.kr/social-insurance/",
+      "httpStatus": 200,
+      "htmlSha256": "c96316804ae55eab3d1cf15e633b9db256927a4fee21e57b837b38d354fcabad",
+      "byteLength": 8642,
+      "originalTitle": "4대보험 계산기",
+      "hasAdvancedCalculatorRoot": true
+    }
+  ],
+  "entryPoint": {
+    "url": "https://sigub.kr/",
+    "httpStatus": 200,
+    "htmlSha256": "240c1ca345b0e27e9e9a65a70c7d53bfbdf4b3e0c6645663abfa8f7ca55eeac2"
+  },
+  "originalVerifiedInvariant": {
+    "allSixStandalonePublicCalculators": true,
+    "previewLedgerUsesSessionStorage": true,
+    "previewHandoff": "/demo/?from=payroll-tool#/calendar",
+    "productionAdvancedPayrollWriteNotEnabled": true,
+    "legacyJobQueryIncludesArchivedJobs": true,
+    "normalNewShiftChoicesExcludeArchivedJobs": true,
+    "existingRecordEditorCanSelectOriginallyArchivedJob": true,
+    "unrelatedOwnerHistoryTestReturnsEmpty": true
+  },
+  "originalOwnReleaseNotesReportedQA": {
+    "jestTests": 535,
+    "publicURLs": 173,
+    "browserViewportCombos": 4,
+    "source": "https://github.com/saramjh/szwagecalc/blob/cc35703a6e1e7855574160393f224427d5a62507/docs/releases/v0.2.4.md",
+    "rerunByDevForThisBlog": false
+  },
+  "blogFirstPartyMedia": {
+    "path": "/assets/images/portfolio/sigub-desktop.jpg",
+    "sha256": "f0fdfffed3fd0678236fd8e16b26f638789dad18bea7da27ed76748c9894112b",
+    "isPriorInterfaceNotCurrentSixToolScreenshots": true
+  },
+  "claimScope": {
+    "publicReadOnlyEvidenceOnly": true,
+    "noRealUserPayRecordsAccessed": true,
+    "noProductionDatabaseSchemaChanged": true,
+    "noNewStoredPremiumClaims": true,
+    "noIndividualStatutoryPayClaims": true,
+    "noMeasuredUserAdoption": true,
+    "noCrossProjectAccountPermission": true,
+    "noThirdPartyMediaCopied": true,
+    "noNewPaidServices": true,
+    "noAutomationCreated": true
+  }
+}
