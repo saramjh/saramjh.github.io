@@ -17,7 +17,7 @@ function item(type) {
     addEventListener(k,fn){this.listeners[k]=fn;},
     appendChild(x){this.children.push(...(x.type==='fragment'?x.children:[x]));},
     replaceChildren(...items){this.children=items.flatMap(x=>x.type==='fragment'?x.children:[x]);},
-    contains(x){return this.children.some(child=>child===x||child.children.includes(x));}
+    contains(x){return this.children.some(child=>child===x||child.contains(x));}
   };
 }
 const ids=[
@@ -49,6 +49,30 @@ function prepare({dnt=false,hasGtag=true}={}) {
     link.href='/portfolio/'+slug+'/';
     return link;
   });
+  // Real server-rendered archive: each dated article has a time marker;
+  // project cards and the recognition link do not.
+  const browse=elements['archive-browse-section'];
+  const datedArticle=item('article');
+  datedArticle.className='post-item';
+  datedArticle.querySelector=(selector)=>selector==='time.post-item-date'
+    ? item('time') : null;
+  const datedLink=item('a');
+  datedLink.href='/calendar-sharing-via-URL/';
+  datedLink.closest=(selector)=>selector==='article.post-item'
+    ? datedArticle : selector==='a[href]' ? datedLink : null;
+  datedArticle.children=[datedLink];
+  const undatedArticle=item('article');
+  undatedArticle.querySelector=()=>null;
+  const undatedLink=item('a');
+  undatedLink.href='/not-an-article/';
+  undatedLink.closest=(selector)=>selector==='article.post-item'
+    ? undatedArticle : selector==='a[href]' ? undatedLink : null;
+  undatedArticle.children=[undatedLink];
+  const recognitionLink=item('a');
+  recognitionLink.href='/portfolio/recognition/';
+  const recognitionWrapper=item('p');
+  recognitionWrapper.children=[recognitionLink];
+  browse.children=[staticList,recognitionWrapper,datedArticle,undatedArticle];
   const emitted=[];
   const win={
     history:{state:null,replaceState(next){this.state=next;}},
@@ -107,7 +131,26 @@ function prepare({dnt=false,hasGtag=true}={}) {
     });
     return target;
   }
-  return {elements,emitted,search,click,staticClick,articleClick};
+  function datedArticleClick({href='/calendar-sharing-via-URL/',prevented=false,
+      button=0,ctrlKey=false,shiftKey=false,altKey=false,metaKey=false,
+      project=false,recognition=false,undated=false,outside=false}={}) {
+    const sourceList=elements['archive-browse-section'];
+    const link=outside
+      ? Object.assign(item('a'),{href:'/calendar-sharing-via-URL/'})
+      : project ? staticList.children[0]
+      : recognition ? recognitionLink
+      : undated ? undatedLink
+      : datedLink;
+    if (!link) throw new Error('STATIC_ARTICLE_SOURCE_LINK_MISSING');
+    if (href !== '/calendar-sharing-via-URL/' && !project && !recognition && !undated)
+      link.href=href;
+    sourceList.listeners.click({
+      defaultPrevented:prevented,button,ctrlKey,shiftKey,altKey,metaKey,
+      target:{closest:()=>link}
+    });
+    return link;
+  }
+  return {elements,emitted,search,click,staticClick,articleClick,datedArticleClick};
 }
 (async()=>{
   const normal=prepare();
@@ -184,6 +227,33 @@ function prepare({dnt=false,hasGtag=true}={}) {
   ]);
   assert.ok(!JSON.stringify(normal.emitted).includes('calendar-sharing-via-URL'),
     'mixed-case article route is never sent as analytics data');
+  // C469: no-query dated article navigation counts like filtered results.
+  normal.search('');
+  assert.equal(normal.elements['archive-browse-section'].hidden,false);
+  const dated = normal.datedArticleClick();
+  assert.equal(dated.getAttribute('href'),'/calendar-sharing-via-URL/');
+  assert.deepEqual(JSON.parse(JSON.stringify(normal.emitted[4])),[
+    'event','archive_article_select',
+    {content_type:'blog_archive_article_navigation'}
+  ]);
+  for (const flags of [{ctrlKey:true},{metaKey:true},{altKey:true},
+      {shiftKey:true},{prevented:true},{button:2},{project:true},
+      {recognition:true},{undated:true},{outside:true}])
+    normal.datedArticleClick(flags);
+  assert.equal(normal.emitted.length,5,
+    'only actual dated article navigation counts; project and recognition are excluded');
+  normal.search('spoonie');
+  normal.datedArticleClick();
+  assert.equal(normal.emitted.length,5,'hidden dated browse is never counted');
+  dnt.search('');
+  dnt.datedArticleClick();
+  assert.equal(dnt.emitted.length,0,'DNT protects dated article navigation');
+  unconfigured.search('');
+  unconfigured.datedArticleClick();
+  assert.equal(unconfigured.emitted.length,0,'dated list cannot send without GA');
+  assert.ok(!JSON.stringify(normal.emitted).includes('calendar-sharing-via-URL') &&
+            !JSON.stringify(normal.emitted).includes('not-an-article'),
+    'dated article URL never enters analytics');
   normal.search('koreaves');
   assert.equal(normal.elements['search-article-section'].hidden,true,
     'separate original article results remain protected from project-only queries');
