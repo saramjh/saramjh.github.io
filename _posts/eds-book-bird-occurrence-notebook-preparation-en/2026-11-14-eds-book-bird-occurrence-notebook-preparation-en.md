@@ -1,6 +1,8 @@
 ---
 title: "EDS Book: A Bird-Map Notebook Idea Reached Preparation"
 date: 2026-11-14
+modified: 2026-12-11
+last_modified_at: 2026-12-11
 tags: ["EDS Book", "environmental data science", "biodiversity", "GBIF", "reproducible notebooks", "Python", "data provenance"]
 permalink: /eds-book-bird-occurrence-notebook-preparation-en/
 related_urls:
@@ -11,11 +13,11 @@ layout: default
 lang: en
 alternate_lang: ko
 alternate_url: /eds-book-bird-occurrence-notebook-preparation-ko/
-description: "An EDS Book editor confirmed the teaching idea is in scope. I built an author-owned bird-records notebook and tested its offline Binder path; a citable GBIF selection is still needed."
+description: "EDS Book bird-map draft: a fixed GBIF download DOI now grounds 3,207 2024 teaching records. The old 100-row pilot, data limits and outstanding Binder review remain distinct."
 excerpt: "The editor asked to see a working version of a bird-observation map lesson. Here is the notebook I built, what the test records show, and why it is not yet ready for editorial review."
 seo:
   title: "EDS Book Bird-Map Notebook: From Idea to Working Draft"
-  description: "An EDS Book editor confirmed this bird-records teaching idea is in scope. How I built a Binder-tested draft, checked spatial-grid interpretations, and identified the missing GBIF download DOI."
+  description: "December update: fixed GBIF occurrence DOI for a 3,207-record EDS preparation draft, distinct from the old 100-row pilot. Taxonomy and Binder limits remain."
   keywords:
     - EDS Book notebook idea
     - bird occurrence map
@@ -32,7 +34,7 @@ image_height: 341
 
 # A bird-map notebook idea reached EDS Book's preparation stage
 
-**An EDS Book editor confirmed that my proposed lesson fits the publication's subject area and asked me to share a working notebook when it is ready for feasibility review.** I built a public, author-owned Python draft and ran its default offline teaching path in Binder. The draft is still in preparation: I have not submitted it for editorial review, and its GBIF occurrence selection does not yet have the frozen download citation it needs.
+**An EDS Book editor confirmed that my proposed lesson fits the publication's subject area and asked to see a working draft when ready.** I tested an earlier offline version on Binder. As of December 10, 2026, the current author preparation branch uses an existing, fixed GBIF occurrence-download DOI for a different teaching cohort. It remains a draft: current-head Binder execution and EDS Book editorial review have not been confirmed.
 
 <p style="border-left: 3px solid #5e9dde; padding: 10px 14px; margin: 14px 0 24px;">
   <strong>한국어:</strong> <a href="/eds-book-bird-occurrence-notebook-preparation-ko/">EDS Book에서 조류 관측 지도 교육 노트북을 준비한 과정</a>
@@ -56,9 +58,27 @@ The [public preparation repository](https://github.com/saramjh/bird-records-not-
 
 The pilot lets a reader examine the same screened records at two aggregation scales. For illustration, I used 10 km and 50 km grid cells in an appropriate projected coordinate system. A blank cell in either grid means only that no *qualifying record* was plotted there under the selected filtering rules.
 
-### What the bounded trial actually showed
 
-My original preparation notes record a first-page check of 100 GBIF human-observation records from a 2024 query, not a random sample of all South Korean observations.
+## December 10 update: the current draft uses a fixed GBIF download
+
+The [current author-owned preparation branch](https://github.com/saramjh/bird-records-not-absence-notebook/tree/9f05edeb2c2e841bbfe57edcccaa8a286b481864) uses an aggregate from a **previously issued, fixed GBIF occurrence download**. The [GBIF download record](https://api.gbif.org/v1/occurrence/download/0015299-260903145123482) identifies DOI [10.15468/dl.u7tcq5](https://doi.org/10.15468/dl.u7tcq5) and **3,359 original records** from a National Science Museum of Korea source dataset ([10.15468/ya2fjz](https://doi.org/10.15468/ya2fjz)). I did not request or create a new download for this update.
+
+| Current DOI-backed input | Author-side verified aggregate |
+|---|---:|
+| Records in the original downloaded archive | 3,359 |
+| Selected 2024 human observations | 3,207 |
+| Interpreted as class *Aves* by GBIF | 3,199 |
+| Rows without a resolved interpreted class, name or rank | 8 |
+| Rows with unreported coordinate uncertainty | 3,207 |
+| Occupied 10 km / 50 km grid cells | 206 / 49 |
+
+The [public derived JSON](https://github.com/saramjh/bird-records-not-absence-notebook/blob/9f05edeb2c2e841bbfe57edcccaa8a286b481864/research/doi_nsmk_2024/verified_unknown_precision_grid_candidate.json) records these results without distributing the raw archive, observer details or fine coordinates. **Unknown location uncertainty is not zero uncertainty.** Eight records have unresolved GBIF taxonomy interpretation, so the cohort is **not verified as a bird-only dataset**. Neither grid establishes true position accuracy, abundance or absence.
+
+The current root notebook's four code cells passed author-side **local** execution on Python 3.13 and a separately verified Python 3.11 runtime with a matching SVG checksum. The latest branch has **not** been verified on Binder or accepted by EDS Book. GBIF metadata lists an original ZIP retention time of March 13, 2027; that is a scheduled provider date, **not** a guarantee that the ZIP stays available. Reprocessing from the original requires a separately preserved, rights-checked archive.
+
+### Earlier first-page pilot (October 2026)
+
+The table and figure below belong to the **earlier mutable first-page pilot**: 100 GBIF human-observation records from a 2024 query, not a random sample. They are **not** the new 3,207-record DOI-backed cohort.
 
 | Original author-side check | Observed in that limited page |
 |---|---:|
@@ -91,9 +111,7 @@ While working toward a citable dataset, I also checked how the parser handled ma
 
 Three synthetic cases reproduced the problems. After the fix, the author's complete **81-test offline suite passed**. This improves the archive checks without changing the lesson's current teaching data.
 
-The remaining data dependency matters more than another clean CI run. The current teaching aggregate came from a bounded, mutable API first page. The notebook needs a properly specified, stable occurrence selection and a citable GBIF occurrence-download record, together with the contributing dataset information and licensing checks. An individual dataset DOI does not automatically cite a particular selection of occurrence records.
-
-[GBIF's citation guidance](https://www.gbif.org/citation-guidelines) explains the distinction between dataset citations, occurrence downloads, and derived datasets. Its [API download documentation](https://techdocs.gbif.org/en/data-use/api-downloads) also states that issuing a new occurrence download requires a registered account and authenticated request. I have not represented that download as completed.
+This was the unresolved DOI dependency for the **earlier October pilot**. The current canonical preparation notebook now uses the separate fixed download described above. Before EDS Book review, the remaining work is source taxonomy interpretation, original archive preservation, current-head Binder execution and a real publisher build. The [GBIF citation guidance](https://www.gbif.org/citation-guidelines) distinguishes a dataset DOI from an occurrence-download DOI; one does not replace the other.
 
 ## A worksheet that does not need a grading system
 
@@ -113,8 +131,8 @@ The useful contribution here is an instructional software workflow that keeps th
 
 I developed [KoreAves, a regional bird-evidence atlas](/koreaves-bird-evidence-atlas-en/), and that experience motivated the example. KoreAves is not the raw data provider for this notebook, and a reference atlas is not a substitute for primary occurrence records.
 
-The next substantive step is to replace the mutable trial selection with a versioned, rights-checked and citable primary-source download, then rerun the lesson and its Binder checks. Only after that work should I notify the EDS Book editor that the draft is ready for feasibility review.
+The fixed-DOI teaching aggregate is now part of the author-side draft, while the first-page pilot remains historical. The next steps are to resolve the eight uncertain taxonomy rows, preserve a rights-checked original for complete reprocessing, and verify the **current root notebook** on Binder and with the publisher build. Local execution alone is not an EDS Book editorial outcome.
 
 **Primary evidence:** [EDS Book idea and editor discussion](https://github.com/eds-book/notebooks-ideas/issues/14) · [Author-owned preparation PR](https://github.com/saramjh/bird-records-not-absence-notebook/pull/1) · [EDS Book guide](https://edsbook.org/guidelines-authors) · [GBIF data citation guidance](https://www.gbif.org/citation-guidelines).
 
-*Status checked November 15, 2026. This is an author-side preparation case, not a publication or endorsement.*
+*Original account checked November 15, 2026; updated source status checked December 11, 2026. This is an author-side draft, not an accepted EDS Book publication or classroom adoption result.*
