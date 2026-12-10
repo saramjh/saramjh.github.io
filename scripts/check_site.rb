@@ -169,6 +169,38 @@ if sitemap.file?
       end
     end
 
+    # Verify checksummed downloads against both the source and built copies.
+    # A successfully copied ZIP can still be stale relative to its published manifest.
+    manifest = post.dirname.join('SHA256SUMS.txt')
+    if manifest.file?
+      built_manifest = root.join(permalink.delete_prefix('/'), 'SHA256SUMS.txt')
+      unless built_manifest.file? && Digest::SHA256.file(manifest).hexdigest == Digest::SHA256.file(built_manifest).hexdigest
+        errors << "Missing or changed checksum manifest: #{permalink}"
+      end
+      seen_downloads = {}
+      manifest.each_line.with_index(1) do |line, number|
+        next if line.strip.empty?
+        entry = /\A([0-9a-f]{64})  ([A-Za-z0-9][A-Za-z0-9._-]*)\z/.match(line.chomp)
+        unless entry
+          errors << "Invalid checksum manifest entry: #{manifest}:#{number}"
+          next
+        end
+        expected, filename = entry.captures
+        if seen_downloads[filename]
+          errors << "Duplicate checksum manifest entry: #{manifest}:#{filename}"
+          next
+        end
+        seen_downloads[filename] = true
+        source_asset = post.dirname.join(filename)
+        built_asset = root.join(permalink.delete_prefix('/'), filename)
+        unless source_asset.file? && built_asset.file? &&
+               Digest::SHA256.file(source_asset).hexdigest == expected &&
+               Digest::SHA256.file(built_asset).hexdigest == expected
+          errors << "Missing or checksum-mismatched download: #{permalink}#{filename}"
+        end
+      end
+    end
+
     legacy = metadata['legacy_asset_url']
     next unless legacy
     post.dirname.glob('**/*').select(&:file?).each do |asset|
