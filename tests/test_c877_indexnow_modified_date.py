@@ -28,8 +28,8 @@ class ModifiedDate(unittest.TestCase):
         header = (ROOT/"_includes/header.html").read_text(encoding="utf-8")
         schema = (ROOT/"_includes/seo_schema.html").read_text(encoding="utf-8")
         config = (ROOT/"_config.yml").read_text(encoding="utf-8")
-        self.assertIn("page.modified | default: page.date",header)
-        self.assertIn("page.modified | default: page.date",schema)
+        self.assertIn("page.modified | default: page.last_modified_at | default: page.date",header)
+        self.assertIn("page.modified | default: page.last_modified_at | default: page.date",schema)
         self.assertIn("- jekyll-sitemap",config)
 
 if __name__ == "__main__":
