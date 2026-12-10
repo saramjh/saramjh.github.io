@@ -1,7 +1,9 @@
 ---
 title: "KoreAves의 617개 분류군에 영문 표시명을 제공하며"
-description: "KoreAves의 2026년 11월 업데이트에서 597종과 20아종 모두에 영문 표시명을 제공했다. 조합형 아종 표시명과 독립적인 통용명의 차이를 설명한다."
+description: "KoreAves 617개 분류군 영문 표시명과 조합형 아종명을 설명한다. 12월 V344·V345에서 영문명 19건, 학명 표기 2건, 대표 사진 4건을 후속 검토했다."
 date: 2026-11-28
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 tags: ["KoreAves", "한국 조류", "분류학", "영문 표시명", "데이터 출처"]
 permalink: /koreaves-english-display-labels-ko/
 layout: default
@@ -11,7 +13,7 @@ alternate_url: /koreaves-english-display-labels-en/
 published: true
 seo:
   title: "KoreAves의 617개 분류군 영문 표시명"
-  description: "KoreAves 2026년 11월 업데이트에서 597종과 20아종 모두에 영문 표시명을 제공했다. 12개 조합형 아종 표시명의 의미와 한계를 살펴본다."
+  description: "617개 분류군의 영문 표시명과 12월 V344·V345 검토: 영문명 19건, 학명 표기 2건, 사진 4건의 수정과 출처 보존."
 ---
 
 > English version: [What an English display label means in a 617-taxon bird checklist](/koreaves-english-display-labels-en/)
@@ -57,6 +59,16 @@ KoreAves의 각 분류군에는 학명과 계급이 있습니다. 영문 표시�
 이 검사는 영문 표시 필드가 전체 목록에 채워졌는지 확인한 결과입니다. 각 이름이 모든 국가 목록이나 탐조 커뮤니티에서 통용된다는 의미는 아닙니다. 번역의 적절성이나 분류학적 판단 전체를 독립적으로 재검토한 결과도 아닙니다.
 
 이번 업데이트에서 기준 분류군의 정체성과 관찰 기록은 그대로 유지됐습니다. 데이터셋의 범위와 출처별 역할은 [데이터셋 설명](https://koreaves.com/dataset/)과 [방법론](https://koreaves.com/methodology/)에서 확인할 수 있습니다.
+
+## 12월 9일 후속 검토: 이름이 바뀌어도 기록의 정체성은 유지됩니다
+
+이 글을 작성한 뒤 [KoreAves V344 업데이트](https://koreaves.com/updates/reviewed-korean-bird-identities/)가 공개됐습니다. 2026년 12월 9일 발표에서는 **영문 표시명 19건**을 재검토해 수정하고, 화면에 보이는 **학명 철자 2건**을 바로잡았습니다. 공개 기록에 제시된 예시로는 Eastern Cattle Egret, Siberian Stonechat, Siberian Pipit, Blue-billed White Tern, Little Heron이 있습니다. 이 다섯 명칭은 19건의 일부 예시이며, 전체 수정 목록을 뜻하지는 않습니다.
+
+표시명이나 화면용 학명 철자를 수정했다고 분류군의 원래 식별자까지 바뀌는 것은 아닙니다. V344는 **617개 원본 체크리스트 분류군의 정체성과 역사적 기록 ID를 유지**했다고 명시합니다. 또 지역·분류군을 각각 검증한 대표 사진 **4건**을 교체하면서 촬영자, 원출처, 라이선스 표기를 유지했습니다. 새 사진이 특정 역사적 관찰 기록의 종 동정을 소급해 바꾼다는 뜻도 아닙니다.
+
+이어 공개된 [V345 릴리스 검증 절차](https://koreaves.com/updates/source-verified-species-release/)는 후속 배포 때 이런 수정이 되돌아가지 않도록 유지 관리하는 방식을 설명합니다. 공개 이름·학명 표시·출처 ID는 유지 중인 종 페이지 생성기에서 가져오고, **617개 분류군 페이지**마다 사진 보기·해부학·생태·분류 정보 영역의 존재 여부를 점검합니다. 검토된 명칭·출처·사진 라이선스·시각 구성요소가 일치하지 않으면 배포를 막는 방식입니다.
+
+따라서 **새 영문 표시명은 탐색을 돕는 현재 화면 표현**, 원래 체크리스트 식별자와 출처 기록은 **추적해야 할 별도의 근거**로 읽어야 합니다. 이번 내용은 공개 릴리스 설명을 토대로 정리한 변경 범위이며, 모든 영문명에 대한 독립적인 국제 표준 검증이나 사진·기록의 재동정을 주장하는 것은 아닙니다.
 
 ## 실제 목록에서 확인하기
 
