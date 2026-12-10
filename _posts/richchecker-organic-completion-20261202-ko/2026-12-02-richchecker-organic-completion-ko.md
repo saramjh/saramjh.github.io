@@ -1,21 +1,21 @@
 ---
 title: "RichChecker 검색 유입 뒤 얼굴 분석 완료 기록까지 확인했다"
 date: 2026-12-02
-modified: 2026-12-05
-last_modified_at: 2026-12-05
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 permalink: /richchecker-organic-completion-ko/
 layout: default
 lang: ko
 alternate_lang: en
 alternate_url: /richchecker-organic-completion-en/
 tags: ["RichChecker", "Google Analytics", "제품 사용 측정", "브라우저 개발"]
-description: "2026년 11월 25~29일 RichChecker 원본 GA4에 기록된 분석 완료 이벤트 12건, 해당 이벤트의 GA4 활성 사용자 7명, 별도의 구글 검색 클릭 10회를 확인했다."
+description: "RichChecker 원본 GA4에서 11월 25~29일 12건, 11월 30일~12월 3일 8건에 이어 12월 5~9일 분석 완료 이벤트 27건을 추가 확인했다."
 image: /rich-face-test/rich-face-test-preview.png
 image_width: 472
 image_height: 900
 seo:
-  title: "RichChecker 분석 완료 12건: 실제 앱 내부 이벤트 기록"
-  description: "RichChecker KR의 5일간 분석 완료 이벤트 12건과 Google 검색 클릭 10회를 분리해 살펴본 원본 GA4 측정 사례."
+  title: "RichChecker 분석 완료 27건 추가 확인: 12월 5~9일"
+  description: "RichChecker의 12월 5~9일 GA4에서 완료 이벤트 27건 확인. 자연 검색 분류 21건, 기존 기간과 구분한 집계."
 ---
 
 # 검색으로 찾은 RichChecker에서 실제 분석은 완료됐을까?
@@ -66,3 +66,24 @@ RichChecker에서는 사진의 얼굴 비율 여섯 가지를 브라우저에서
 완료 이벤트는 11월 30일 1건, 12월 1일 5건, 12월 3일 2건이었다. 이 기간은 앞서 기록한 12건과 겹치지 않으므로, 두 기간의 **완료 이벤트 합계는 20건**이다. 다만 이벤트 20건이 서로 다른 사람 20명을 뜻하지는 않는다. 두 기간의 활성 사용자 수도 합산할 수 없고, GA4의 자연 검색 분류와 Search Console 클릭을 개별 방문 단위로 연결할 수도 없다. 개발자 테스트나 자동화 트래픽이 섞였는지도 구분하지 못했다.
 
 [추가 집계 JSON](/assets/data/dev-richchecker-analysis-completion-20261130-1203.json)에는 조회 기간과 속성·호스트·경로·채널별 수치만 담았다. 방문자 식별 정보나 업로드한 사진은 포함하지 않았다.
+
+## 12월 10일 추가 측정: 분석 완료 이벤트 27건
+
+기존 기록과 겹치지 않는 **2026년 12월 5~9일**을 원본 `richTester` GA4 속성에서 조회했다. 같은 호스트의 다른 앱 기록이 섞이지 않도록 `saramjh.github.io`와 `/richChecker/` 경로를 대조했다.
+
+이 기간에는 **분석 시작(`analysis_started`) 28건**, **결과 렌더링 후 완료(`analysis_complete`) 27건**, **오류(`analysis_error`) 1건**이 기록됐다. 완료 이벤트에 대한 GA4의 `totalUsers`는 **15**였다. 완료 이벤트 가운데 **21건은 자연 검색(Organic Search)**, 4건은 직접 유입, 1건은 추천 유입, 1건은 미분류로 집계됐다.
+
+| 날짜 (한국 시간) | 분석 시작 | 완료 | 오류 |
+| :--- | ---: | ---: | ---: |
+| 12월 5일 | 5 | 5 | 0 |
+| 12월 6일 | 9 | 8 | 1 |
+| 12월 7일 | 4 | 4 | 0 |
+| 12월 8일 | 2 | 2 | 0 |
+| 12월 9일 | 8 | 8 | 0 |
+| **합계** | **28** | **27** | **1** |
+
+이전 두 기간에는 **11월 25~29일 12건**, **11월 30일~12월 3일 8건**의 완료 이벤트가 있었다. 이번 5일과는 겹치지 않는다. 12월 4일에는 이번 조회에서 이벤트 행이 반환되지 않았으므로 발생 횟수를 0으로 확정하지 않았다.
+
+앱은 결과 화면을 만든 다음 `analysis_complete` 이벤트를 보낸다. 따라서 이번 27건은 결과 생성 코드가 해당 단계까지 실행된 기록이다. 서로 다른 사람 27명을 의미하지는 않는다. GA4의 `totalUsers` 15도 실제 사람 15명의 신원을 독립적으로 확인한 수치가 아니다. 자연 검색 분류는 Google Search Console 클릭과 일대일로 대응하지 않으며, 반복 시도나 개발자 테스트·자동화 트래픽도 분리하지 못했다. **27 ÷ 28을 사용자 완료율로 단정할 수 없는 이유다.**
+
+[12월 5~9일의 집계 JSON](/assets/data/dev-richchecker-analysis-completion-20261205-09.json)에 날짜별 수치와 조회 범위를 공개한다. 방문자 식별 정보나 업로드된 얼굴 사진은 담지 않았다.

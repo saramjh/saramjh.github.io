@@ -1,21 +1,21 @@
 ---
 title: "RichChecker: measuring finished analyses after search discovery"
 date: 2026-12-02
-modified: 2026-12-05
-last_modified_at: 2026-12-05
+modified: 2026-12-10
+last_modified_at: 2026-12-10
 permalink: /richchecker-organic-completion-en/
 layout: default
 lang: en
 alternate_lang: ko
 alternate_url: /richchecker-organic-completion-ko/
 tags: ["RichChecker", "Google Analytics", "Product Measurement", "Browser Engineering"]
-description: "First-party RichChecker measurements for November 25-29, 2026: 12 recorded completed analyses, 7 GA4 active users on that event and a separate 10 Google Search clicks."
+description: "RichChecker GA4 measurements: 12 finished analyses in late November, 8 in early December, and 27 more recorded on December 5-9, 2026."
 image: /rich-face-test/rich-face-test-preview.png
 image_width: 472
 image_height: 900
 seo:
-  title: "RichChecker: 12 recorded analysis completions in five days"
-  description: "A first-party look at RichChecker app events from Organic Search, with 12 analysis_complete events and 10 separate Google Search clicks."
+  title: "RichChecker: 27 more completed analysis events, Dec 5-9"
+  description: "RichChecker GA4 recorded 27 more result completions on Dec 5-9, 21 classified as Organic Search. Original report windows remain separate."
 ---
 
 # RichChecker: did the app get beyond the opening screen?
@@ -66,3 +66,24 @@ The original five-day report ended on November 29. I checked the same `richTeste
 The events were recorded on November 30 (1), December 1 (5), and December 3 (2). This four-day window does not overlap the 12 events above, so the two windows contain **20 completion events in total**. That is an event count, not 20 distinct people or independently verified successful user sessions. The GA4 active-user counts for the two windows must not be added; a person could appear in both. Search-channel attribution cannot be matched one-to-one to Google Search Console clicks, and I have not separated developer tests or automated traffic from human use.
 
 The [new aggregate JSON](/assets/data/dev-richchecker-analysis-completion-20261130-1203.json) records the exact date range, property, hostname, page path and channel breakdown without visitor identifiers or uploaded photos.
+
+## December 10 follow-up: 27 more recorded completions
+
+I checked **December 5–9, 2026** in the same original `richTester` GA4 property, using the hostname `saramjh.github.io` and page path `/richChecker/` to exclude other apps on the shared host.
+
+GA4 recorded **28 `analysis_started` events**, **27 `analysis_complete` events**, and **1 `analysis_error` event**. For the completion event, GA4 reported **15 `totalUsers`**. Its channel breakdown assigned **21 completion events to Organic Search**, 4 to Direct, 1 to Referral, and 1 to Unassigned.
+
+| Date (Korea time) | Started | Completed | Errors |
+| :--- | ---: | ---: | ---: |
+| December 5 | 5 | 5 | 0 |
+| December 6 | 9 | 8 | 1 |
+| December 7 | 4 | 4 | 0 |
+| December 8 | 2 | 2 | 0 |
+| December 9 | 8 | 8 | 0 |
+| **Total** | **28** | **27** | **1** |
+
+The earlier windows recorded **12 completions on November 25–29** and **8 on November 30–December 3**. The new five-day window does not overlap either. There was no event row returned for December 4 in this query; that is not proof that nothing happened that day.
+
+The app sends `analysis_complete` after rendering its result screen. The 27 recorded events therefore show that the instrumented result-generation path was reached. They do not identify 27 different people. GA4's `totalUsers` is a measurement, not independent verification of 15 humans, and its Organic Search classification cannot be matched to Google Search Console clicks. Repeated attempts, developer tests, and automated traffic have not been separated, so **27 ÷ 28 is not a validated user completion rate**.
+
+The [aggregate December 5–9 event data](/assets/data/dev-richchecker-analysis-completion-20261205-09.json) includes the source scope and daily counts. It contains no uploaded photos or visitor identifiers.
