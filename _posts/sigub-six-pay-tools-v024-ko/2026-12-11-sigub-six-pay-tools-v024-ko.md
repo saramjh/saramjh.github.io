@@ -22,6 +22,8 @@ seo:
 
 야간근무 수당을 확인할 때 필요한 입력값과 실수령액을 추정할 때 필요한 입력값은 다르다. [시급이요](https://sigub.kr/)는 2026년 12월 10일 [v0.2.4 소스 변경](https://github.com/saramjh/szwagecalc/commit/cc35703a6e1e7855574160393f224427d5a62507)에서 **서로 다른 여섯 가지 공개 계산 도구**를 배포했다. 이전에 일했던 직업의 근무기록을 계속 찾아볼 수 있도록 직업 조회 호환성도 수정했다.
 
+**먼저 확인할 계산기:** 시급·출퇴근·무급 휴게시간을 입력해 알바비를 예상하려면 [시급 계산기](https://sigub.kr/hourly-pay/?utm_source=saramjh_blog&utm_medium=referral&utm_campaign=sigub_c455_task_links&utm_content=hourly)를 연다. 일한 시간만 합산하려면 [근무시간 계산기](https://sigub.kr/work-time/?utm_source=saramjh_blog&utm_medium=referral&utm_campaign=sigub_c455_task_links&utm_content=worktime), 주휴수당을 추정하려면 [주휴수당 계산기](https://sigub.kr/weekly-holiday-pay/?utm_source=saramjh_blog&utm_medium=referral&utm_campaign=sigub_c455_task_links&utm_content=weeklyholiday)를 이용한다. 이 세 가지는 아래에서 소개하는 v0.2.4 신규 계산기 6종과 별도로 공개된 기본 도구다. 계산 결과는 실제 근무·지급 내역을 대신하지 않는다.
+
 저는 이번 글에서 공개 URL, [원본 릴리스 설명](https://github.com/saramjh/szwagecalc/blob/cc35703a6e1e7855574160393f224427d5a62507/docs/releases/v0.2.4.md), 실제 배포 실행을 대조했다. 계산기가 답할 수 있는 질문과, 사용자가 계약·지급 내역으로 따로 확인해야 할 항목을 구분했다.
 
 <figure>
