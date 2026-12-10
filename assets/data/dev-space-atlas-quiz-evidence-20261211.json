@@ -1,0 +1,63 @@
+{
+  "schema": "DEV_C447_ORIGINAL_SPACE_ATLAS_QUIZ_PRACTICE_SOURCE_READBACK_V1",
+  "verifiedOn": "2026-12-11",
+  "originalProject": "saramjh/space_atlas_student",
+  "ownedSourcePublication": "https://spaceatlasedu.org/",
+  "sourceCommits": {
+    "selection": "00db4e224e4f7bd449d529b055d6a67fb024eeb0",
+    "lessonAlignment": "c5b1a3984b8035bb1dd14dd953e2db673b85a6ca",
+    "currentPublishedMain": "8830e3a40b00ac8a64bdfde3fe4f0820a05570e0"
+  },
+  "firstPartySourceAlignmentSHA256": "46a9760e841fb48c2d4ce29e0fd516a18730467aa601b8fa7bf4ce55f0694b64",
+  "quizProgram": {
+    "routes": 28,
+    "astronomyLessons": 27,
+    "homepagePractice": 1,
+    "itemsPerRoute": 16,
+    "questionsPerRound": 10,
+    "newQuestionsInImmediateSecondRound": 6,
+    "totalCanonicalQuestionIDs": 448,
+    "editorialRealignments": 79,
+    "routesWithRealignments": 24,
+    "noStudentAccuracyOrMasteryClaim": true,
+    "realQuizAnswerCollection": "DISABLED_PER_FIRST_PARTY_SOURCE"
+  },
+  "verification": {
+    "realOriginalLiveRoutesHTTP200": 28,
+    "liveQuizDOMPresent": 28,
+    "realHydratedRoutesObserved": [
+      "https://spaceatlasedu.org/",
+      "https://spaceatlasedu.org/solar-system/temperature-comparison/",
+      "https://spaceatlasedu.org/moon/eclipses/"
+    ],
+    "observedHydratedRouteAnswerOptions": 4,
+    "offDomainUserWrites": 0,
+    "publicQuizSelectionJavaScript": {
+      "url": "https://spaceatlasedu.org/assets/js/quiz-selection.js",
+      "sha256": "e6d6871ce4b2302843691b657d014111dbaaa704d3f9cfd5d1a7d1b6fe834100"
+    },
+    "publicQuizWidgetJavaScript": {
+      "url": "https://spaceatlasedu.org/assets/js/quiz-widget.js",
+      "sha256": "164b3488564315f7741e24e8afba534d1eeb839633baa11377de29541540571e"
+    }
+  },
+  "visual": {
+    "sourceUrl": "https://github.com/saramjh/space_atlas_student/blob/8830e3a40b00ac8a64bdfde3fe4f0820a05570e0/docs/screenshots/quiz-private-results-2026-12.webp",
+    "localBlogAsset": "/assets/images/dev/space-atlas-quiz-20261211/quiz-private-results-source.webp",
+    "sha256": "a1ac8a873e6952bc1c9354edbee7a44e1700be61d9955ba5d0d043f29384e941",
+    "dimensions": [
+      750,
+      490
+    ],
+    "status": "ILLUSTRATIVE_ISOLATED_PREVIEW_NOT_REAL_STUDENT",
+    "sourceOwner": "saramjh"
+  },
+  "limitations": {
+    "learningGainMeasured": false,
+    "psychometricValidityEstablished": false,
+    "classroomAdoptionVerified": false,
+    "thirdPartyCDNBlockedAllQuizRoutesConfirmed": false,
+    "all28RealBrowserHydratedTested": false,
+    "currentCollectionPermissionGranted": false
+  }
+}

@@ -74,6 +74,10 @@ Between October 16 and November 6, 2026, **six pull requests I submitted were me
 
 The [English record of all six merges](/space-atlas-community-list-merges-en/) and [Korean explanation](/space-atlas-community-list-merges-ko/) link to each original pull request, including a later domain correction that was not counted as another placement. These merges document accepted resource-list edits; classroom use and learning outcomes have not been measured.
 
+## From ten quiz questions to the lesson evidence
+
+The [Space Atlas quiz practice case](/space-atlas-quiz-practice-evidence-20261211-en/) and [Korean edition](/space-atlas-quiz-practice-evidence-20261211-ko/) show how each of 27 lessons and the homepage selects 10 items from a 16-question pool. The case also explains why the 448 authored items were linked back to their own lessons and why private practice scores are not student outcome data.
+
 ## Earth seasons activity
 
 The [English case study](/earth-seasons-no-tilt-experiment-en/) and [Korean edition](/earth-seasons-no-tilt-experiment-ko/) describe a guided 12–15-minute activity for grades 5–8. Students compare Earth's usual 23.5° axial tilt with a hypothetical 0° tilt using a globe and an LED lamp. The original [two-page worksheet](https://spaceatlasedu.org/assets/handouts/earth-seasons-no-tilt.html) is available on Space Atlas. For the interactive model, open the [Earth seasons simulator](https://spaceatlasedu.org/earth/seasons/?utm_source=saramjh_portfolio&utm_medium=referral&utm_campaign=space_atlas_earth_seasons). The case studies also document its appearance in The Home Ed Daily's science directory; they do not establish classroom use or an original listing date.
