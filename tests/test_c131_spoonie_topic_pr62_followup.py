@@ -21,8 +21,8 @@ class SourceBoundFollowup(unittest.TestCase):
   ]:
    front=text.split('---',2)[1]
    self.assertIn('date: 2026-12-03',front)
-   self.assertIn('modified: 2026-12-04',front)
-   self.assertIn('last_modified_at: 2026-12-04',front)
+   self.assertIn('modified: 2026-12-11',front)
+   self.assertIn('last_modified_at: 2026-12-11',front)
    self.assertIn('lang: '+lang,front)
    self.assertIn('alternate_lang: '+other,front)
    self.assertIn('permalink: /spoonie-public-cache-freshness-20261203-'+slug+'/',front)
