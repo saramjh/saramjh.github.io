@@ -73,7 +73,7 @@ class SpoonieRscPrefetchCaseTest(unittest.TestCase):
 
     def test_project_page_now_links_case_and_preserves_other_references(self):
         project = (ROOT / "_projects/spoonie.md").read_text(encoding="utf-8")
-        self.assertIn("last_modified_at: 2026-12-03", project)
+        self.assertIn("last_modified_at: 2026-12-11", project)
         self.assertIn("/spoonie-rsc-prefetch-20261119-en/", project)
         self.assertIn("/spoonie-rsc-prefetch-20261119-ko/", project)
         self.assertIn("/spoonie-public-cache-freshness-20261203-en/", project)
