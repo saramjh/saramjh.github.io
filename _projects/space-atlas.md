@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-11
 title: "Space Atlas | Project case study"
 description: "Browser-based space-science models that let students change variables and inspect why textbook diagrams simplify reality."
 slug: space-atlas
@@ -55,6 +55,17 @@ In [PR #2](https://github.com/saramjh/space_atlas_student/pull/2), I corrected f
 Space Atlas also appears in the [NCASE Programs directory](https://ncase.org/programs/). Its [English record](/space-atlas-ncase-programs-en/) and [Korean record](/space-atlas-ncase-programs-ko/) explain the listing and its limits. I published a separate [Moon Phases activity on Share My Lesson](/space-atlas-share-my-lesson-en/) in October 2026, pairing the simulator with a prediction and explanation worksheet for grades 4 to 8. The [Korean activity note](/space-atlas-share-my-lesson-ko/) documents the same resource.
 
 These are verifiable publications and discovery routes. They do not establish school endorsement, classroom adoption or learning outcomes. For the original engineering overview, see [English](/space-atlas-student-en/) or [Korean](/space-atlas-student/).
+
+
+## Find teaching materials from a free lesson
+
+The [December 9 source update](https://github.com/saramjh/space_atlas_student/commit/8830e3a40b00ac8a64bdfde3fe4f0820a05570e0) added an **Explore teaching resources** link near the top of six Space Atlas pages. It jumps to the educator section of the same lesson. If you are preparing an activity, these links go straight to the corresponding sections:
+
+- **Moon and Earth:** [Moon phases](https://spaceatlasedu.org/moon/phases/#educator-resources), [Earth's seasons](https://spaceatlasedu.org/earth/seasons/#educator-resources), [Solar and lunar eclipses](https://spaceatlasedu.org/moon/eclipses/#educator-resources).
+- **Scale and motion:** [Planet distances](https://spaceatlasedu.org/solar-system/distance-scale/#educator-resources), [Gravity and orbits](https://spaceatlasedu.org/solar-system/gravity-and-orbits/#educator-resources).
+- **Start from the homepage:** [Space Atlas teaching resources](https://spaceatlasedu.org/#educator-resources).
+
+The interactive models are free to open. Their educator sections may also include optional **paid classroom kits**; those are separate from the free simulations. On December 11, I checked that all six live pages had both the jump link and its target. That verifies the navigation path, not teacher adoption or learning outcomes.
 
 
 ## Accepted open-source resource-list contributions
