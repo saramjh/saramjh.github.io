@@ -1,7 +1,7 @@
 ---
 layout: project
 portfolio_ui: true
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-11
 title: "Sigub | Shift records and hourly-pay checks"
 description: "A free work log for recording shifts across multiple jobs, estimating pay and comparing work records with payslips."
 slug: sigub
@@ -20,6 +20,7 @@ archive_search_terms:
 image: /assets/images/portfolio/sigub-desktop.jpg
 image_alt: Earlier Sigub sign-in screen with pay calculations and work-record management
 site_url: https://sigub.kr/
+writing_url: /sigub-six-pay-tools-v024-en/
 status: Publicly available
 stack: []
 ---
@@ -30,6 +31,12 @@ Checking a payslip is difficult without a record of the hours and hourly rate th
 ## What I built
 
 I built Sigub to record clock-in and clock-out times across multiple jobs and estimate pay from those records. The public home page offers a seven-step demonstration with sample work entries, Google sign-in, and a separate hourly wage calculator. The public landing page also introduces payslip deductions and basic employment rights.
+
+## Choosing a pay estimate
+
+Sigub has separate public calculators for [night pay](https://sigub.kr/night-pay/), [overtime pay](https://sigub.kr/overtime-pay/) and [holiday pay](https://sigub.kr/holiday-pay/). For deductions, the [take-home pay](https://sigub.kr/net-pay/), [withholding](https://sigub.kr/withholding-tax/) and [social insurance](https://sigub.kr/social-insurance/) pages ask different questions.
+
+The [10 December 2026 v0.2.4 source update](https://github.com/saramjh/szwagecalc/commit/cc35703a6e1e7855574160393f224427d5a62507) added those six pages and changed job-history queries so an archived job can still be selected when editing an older work record. My [English walkthrough](/sigub-six-pay-tools-v024-en/) and [Korean explanation](/sigub-six-pay-tools-v024-ko/) describe each calculator and its data limits. The public calculator preview uses a separate demo ledger; it does not save a payment to a signed-in user's records.
 
 ## Checking older work records
 
