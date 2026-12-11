@@ -8,9 +8,9 @@ SCHEMA = (ROOT / '_includes/seo_schema.html').read_text('utf8')
 
 
 class ProjectSeoDateScope(unittest.TestCase):
-    def test_all_five_project_sources_are_undated_and_have_original_lastmod(self):
+    def test_all_six_project_sources_are_undated_and_have_original_lastmod(self):
         sources = sorted((ROOT / '_projects').glob('*.md'))
-        self.assertEqual(len(sources), 5)
+        self.assertEqual(len(sources), 6)
         for source in sources:
             with self.subTest(source=source.name):
                 fm = source.read_text('utf8').split('---', 2)[1]

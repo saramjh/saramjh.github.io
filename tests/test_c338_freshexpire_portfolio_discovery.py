@@ -1,4 +1,4 @@
-"""C338: original bilingual FreshExpire article discovery without changing the five portfolio project types."""
+"""C338: bilingual FreshExpire article discovery, retained alongside its source-verified portfolio project."""
 from html.parser import HTMLParser
 from pathlib import Path
 import hashlib
@@ -50,7 +50,7 @@ class FreshExpireDiscoveryTest(unittest.TestCase):
         self.assertIn("diagram", original_image[0].get("alt", "").lower())
         self.assertIn("Printed dates and storage references".lower(),
                       source.lower())
-        self.assertEqual(len(list((ROOT / "_projects").glob("*.md"))), 5)
+        self.assertEqual(len(list((ROOT / "_projects").glob("*.md"))), 6)
 
     def test_original_visual_and_bilingual_target_are_existing_released_sources(self):
         image = (ROOT / IMAGE.lstrip("/")).read_bytes()
