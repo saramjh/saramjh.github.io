@@ -405,12 +405,12 @@ with sync_playwright() as p:
                             else:
                                 assert coords['date']['top'] >= coords['main']['bottom'], (viewport, path, 'mobile publication-date row', coords)
             if path == '/portfolio/':
-                # In a screen-reader links list, five bare "Read case study"
+                # In a screen-reader links list, six bare "Read case study"
                 # labels hide their distinct destinations. Keep the original
                 # visible copy and href, but expose the project name in the
                 # accessible name on every responsive layout.
                 cards = page.locator('.folio-project-card')
-                assert cards.count() == 5, (viewport, 'portfolio card count')
+                assert cards.count() == 6, (viewport, 'portfolio card count')
                 names, targets = [], []
                 for card in cards.all():
                     name = card.locator('h3 a').inner_text().replace('↗', '').strip()
@@ -428,7 +428,7 @@ with sync_playwright() as p:
                     assert link.is_visible(), (viewport, name, 'original CTA hidden')
                     names.append(accessible)
                     targets.append(href)
-                assert len(set(names)) == len(set(targets)) == 5, (viewport, 'duplicate destination/name')
+                assert len(set(names)) == len(set(targets)) == 6, (viewport, 'duplicate destination/name')
                 assert page.get_by_role('link', name='Read case study', exact=True).count() == 0
                 print('PASS original portfolio distinct accessible case links', viewport)
                 measured=page.locator('#measured-search')
