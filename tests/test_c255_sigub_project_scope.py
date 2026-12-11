@@ -13,7 +13,7 @@ COMMIT = "77acce7e15355301e6213b17bd38ebe9658a5a11"
 class OriginalSigubPortfolioCase(unittest.TestCase):
     def test_project_metadata_describes_current_original_work_log(self):
         source = PROJECT.read_text(encoding="utf-8")
-        self.assertEqual(source.count("last_modified_at: 2026-12-09"), 1)
+        self.assertEqual(source.count("last_modified_at: 2026-12-11"), 1)
         self.assertIn('title: "Sigub | Shift records and hourly-pay checks"', source)
         self.assertIn("across multiple jobs", source)
         self.assertIn("site_url: https://sigub.kr/", source)
