@@ -9,7 +9,7 @@ ads: false
 tracking: false
 ---
 
-Last updated: **December 6, 2026**
+Last updated: **December 12, 2026**
 
 This page explains the third-party services used by **DevTestudinidae** (saramjh.github.io) and the information those services may process when you use the root blog.
 
@@ -28,6 +28,8 @@ Google's information about how it uses data from sites and apps that use its ser
 ### Google Analytics
 
 This blog uses **Google Analytics 4** (G-4DYFKSNFBG) to understand traffic and usage patterns such as pages viewed, referral source, device category, and engagement. Analytics data is used to evaluate site performance and improve content. On portfolio pages, selecting a documented external evidence link, its Korean or English developer note, a case-study card or related case-study link can also trigger a GA4 `select_content` event with its fixed public record or case ID and, for developer-note links, the selected language.
+
+On the archive page, a normal click on an original article link in filtered search results or the dated list can trigger a GA4 `archive_article_select` event. Its custom payload contains only the fixed `content_type` value `blog_archive_article_navigation`. The event handler does not add the search query, selected article title or destination article URL.
 
 On the homepage, choosing the English or Korean external-record archive can record a GA4 select_content event with the fixed language (en or ko) and archive entry type. The event does not include a search query, user input or destination URL. Selecting the homepage language switch can also record a GA4 `select_content` event. Its fixed content category is `homepage_language_switch_en_to_ko` or `homepage_language_switch_ko_to_en`, depending on the link selected. The event also includes the short direction code (`en_to_ko` or `ko_to_en`), without any entered text or destination URL. On the KoreAves, Space Atlas and Spoonie portfolio case pages, selecting the "Visit live project" button also records a GA4 portfolio_live_project_select event with a fixed project ID. It does not include the destination URL, search terms or user-entered data. The events are sent only when analytics is available and the browser has not requested Do Not Track; they record on-site link selections. They do not establish that the destination was read, used, or led to product adoption. The root blog does not load its GA4 or Microsoft Clarity scripts when a browser explicitly reports Do Not Track as enabled (value `1`). This browser signal does not control advertising or scripts on separately maintained project pages.
 
