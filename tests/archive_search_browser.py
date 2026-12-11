@@ -220,8 +220,8 @@ with sync_playwright() as p:
         assert offline.locator("#archive-browse-section").is_visible(), (
             "index failure removed the no-JS browse fallback", width
         )
-        assert offline.locator("#archive-static-projects a").count() == 5, (
-            "index failure hid the five original project cases", width
+        assert offline.locator("#archive-static-projects a").count() == 6, (
+            "index failure hid the six original project cases", width
         )
         assert offline.locator(
             '#archive-browse-section a[href="/portfolio/recognition/"]'
@@ -249,7 +249,8 @@ with sync_playwright() as p:
             "/portfolio/ai-agent-systems/",
             "/portfolio/spoonie/",
             "/portfolio/sigub/",
-        }, ("the five source-owned project pages are missing without JS", width, projects)
+            "/portfolio/freshexpire/",
+        }, ("the six source-owned project pages are missing without JS", width, projects)
         assert static.locator(
             '#archive-browse-section a[href="/portfolio/recognition/"]'
         ).count() == 1, ("recognition hub missing without JS", width)

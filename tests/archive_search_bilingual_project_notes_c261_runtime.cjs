@@ -57,7 +57,7 @@ function makeApp(locale,rows){
   // GitHub Actions runs this suite before Jekyll build. In that phase, use
   // the exact authored frontmatter as fixtures; verify rendered JSON separately
   // when a production build path is explicitly supplied.
-  const sourceProjects=['ai-agent-systems','koreaves','sigub','space-atlas','spoonie'].map(slug=>{
+  const sourceProjects=['ai-agent-systems','freshexpire','koreaves','sigub','space-atlas','spoonie'].map(slug=>{
     const source=fs.readFileSync(path.join(root,'_projects',slug+'.md'),'utf8');
     function property(key){
       const match=source.match(new RegExp('^'+key+': ?(.+)$','m'));
@@ -79,8 +79,12 @@ function makeApp(locale,rows){
     ?JSON.parse(fs.readFileSync(process.argv[2],'utf8'))
     :sourceProjects;
   const projects=idx.filter(x=>x.kind==='project');
-  if(hasBuiltIndex) assert.equal(idx.length,265);
-  assert.equal(projects.length,5);
+  if(hasBuiltIndex) {
+    assert.ok(idx.length > projects.length + 38, 'rendered index must include authored articles');
+    assert.equal(idx.filter(x => x.url?.startsWith('/portfolio/recognition/#evidence-')).length, 38,
+      'original 38 confirmed external records remain in search index');
+  }
+  assert.equal(projects.length,6);
   if(hasBuiltIndex){
     for(const original of sourceProjects){
       const actual=projects.find(x=>x.url===original.url);
@@ -143,5 +147,5 @@ function makeApp(locale,rows){
       'original authored article copy is never automatically translated');
     assert.equal(app.search('unrelated-not-found').projects.length,0);
   }
-  console.log('PASS C261: five original source-owned Korean project descriptions; KO/EN locale and Hangul query fallback; original article/evidence links unaffected');
+  console.log('PASS C261: six original source-owned Korean project descriptions; KO/EN locale and Hangul query fallback; original article/evidence links unaffected');
 })().catch(e=>{console.error(e);process.exitCode=1});
