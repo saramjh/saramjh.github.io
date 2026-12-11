@@ -1,7 +1,7 @@
 # Site settings
 title: DevTestudinidae # site title
 description: >- # site description
-  Practical notes on AI-assisted development, automation, web tools, and troubleshooting, based on reproducible experiments and real projects.
+  Independent web products, data pipelines and interactive learning tools, with practical engineering notes on automation, coding agents and troubleshooting.
 lang: en-US # default lang
 timezone: Asia/Seoul # set your timezone
 image: assets/img/ogp.png # This image used for Open Graph more info https://ogp.me/
@@ -12,7 +12,7 @@ mode: dark # default theme "dark" | "light"
 author:
   name: DevTestudinidae # author name
   bio: >- # tell to the world
-    Independent developer writing practical notes on AI-assisted development, automation, troubleshooting, and small web tools.
+    I build and maintain KoreAves, Space Atlas and Spoonie, working across data pipelines, interactive lessons and web product engineering.
   username: devtestudinidae # general username
   github: saramjh # github username
   twitter: devtestudinidae # twitter username
