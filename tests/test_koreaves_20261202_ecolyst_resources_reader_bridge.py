@@ -46,7 +46,7 @@ class EcolystResourceBridge(unittest.TestCase):
   self.assertEqual(s.count("/koreaves-ecolyst-public-qa-en/"),1)
   self.assertEqual(s.count("/koreaves-ecolyst-public-qa-ko/"),1)
   self.assertIn("https://bou.org.uk/blog-oh-when-records-become-maps/",s)
-  self.assertIn("https://www.oneearth.org/koreaves/",s)
+  self.assertIn("https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/",s)
   self.assertIn("https://www.10000birds.com/",s)
   self.assertIn("https://koreaves.com/gis/",s)
   self.assertIn("no demonstrated classroom adoption",s)

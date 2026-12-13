@@ -70,8 +70,8 @@ class SourceCoverageTests(unittest.TestCase):
         self.assertEqual([m["permalink"] for m in report["sources"][0]["matches"]], ["/en/", "/ko/"])
 
     def test_tracking_query_only_is_ignored(self):
-        self.post("one-earth", "[source](https://www.oneearth.org/koreaves/?utm_campaign=example)")
-        run, report = self.check("https://oneearth.org/koreaves")
+        self.post("one-earth", "[source](https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/?utm_campaign=example)")
+        run, report = self.check("https://oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time")
         self.assertEqual(run.returncode, 3)
         self.assertEqual(len(report["sources"][0]["matches"]), 1)
 

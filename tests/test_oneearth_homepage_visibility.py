@@ -1,8 +1,9 @@
 """Keep a single source-backed bilingual note about the One Earth homepage card.
 
 Source observation: original One Earth homepage returned HTTP 200 on
-2026-11-20 KST and linked an existing Oct 28 KoreAves article. These tests
-do not claim continuing placement or publisher analytics.
+2026-11-20 KST and linked the KoreAves article. Earlier owner notes dated it
+Oct 28; the publisher currently displays Dec 1, 2026. These tests do not
+claim continuing placement or publisher analytics.
 """
 import re
 import unittest
@@ -24,7 +25,7 @@ class OneEarthHomepageVisibilityTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 source = path.read_text(encoding="utf-8")
                 self.assertEqual(source.split("---", 2)[1].count("date: 2026-11-10"), 1)
-                self.assertIn("https://www.oneearth.org/koreaves/", source)
+                self.assertIn("https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/", source)
                 self.assertIn("[One Earth 홈페이지](https://www.oneearth.org/)" if lang == "ko"
                               else "[One Earth homepage](https://www.oneearth.org/)", source)
                 self.assertEqual(source.count("https://www.oneearth.org/"), 4)
@@ -41,8 +42,12 @@ class OneEarthHomepageVisibilityTest(unittest.TestCase):
         self.assertIn("not a second publication", en)
         self.assertIn("실제 조회·방문 증가량은 확인되지 않았다", ko)
         self.assertIn("whether it brought more readers", en)
-        self.assertIn("원문에는 Jihun Oh가 작성자로", ko)
-        self.assertIn("credits Jihun Oh as a contributor", en)
+        self.assertIn("지도 이미지에 Jihun Oh가 크레딧", ko)
+        self.assertIn("credits the KoreAves map image to Jihun Oh", en)
+        self.assertIn("최초 게재일을 확정할 수 없다", ko)
+        self.assertIn("first-publication date cannot be confirmed", en)
+        self.assertIn("2026년 12월 1일", ko)
+        self.assertIn("December 1, 2026", en)
         # An original developer image is reused. No publisher photograph imported.
         self.assertIn("/assets/images/portfolio/koreaves-gis.jpg", ko)
         self.assertIn("/assets/images/portfolio/koreaves-gis.jpg", en)

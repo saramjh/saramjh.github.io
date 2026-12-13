@@ -18,7 +18,7 @@ function setup(){
     new Link('/space-atlas-eusci-diagrams-ko/'),
     new Link('/koreaves-oneearth-author-achievement-en/'),
     new Link('/spoonie-privacy-cache-transition-en/'),
-    new Link('https://www.oneearth.org/koreaves/'),
+    new Link('https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/'),
     new Link('/portfolio/recognition/?ref=dev'),
     new Link('/private/path/'),
     new Link('#project')
