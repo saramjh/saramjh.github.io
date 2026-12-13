@@ -54,8 +54,6 @@ class OriginalRichCheckerC361Followup(unittest.TestCase):
             s = PAGES[lang].read_text(encoding="utf-8")
             for token in [
                 "date: 2026-12-02",
-                "modified: 2026-12-10",
-                "last_modified_at: 2026-12-10",
                 "lang: " + lang,
                 "alternate_lang: " + other,
                 "permalink: /richchecker-organic-completion-" + lang + "/",
@@ -74,6 +72,12 @@ class OriginalRichCheckerC361Followup(unittest.TestCase):
                 "2026",
             ]:
                 self.assertIn(token, s, (lang, token))
+            modified = re.search(r"^modified: (\d{4}-\d{2}-\d{2})$", s, flags=re.M)
+            updated = re.search(r"^last_modified_at: (\d{4}-\d{2}-\d{2})$", s, flags=re.M)
+            self.assertIsNotNone(modified)
+            self.assertIsNotNone(updated)
+            self.assertEqual(modified.group(1), updated.group(1))
+            self.assertGreaterEqual(date.fromisoformat(modified.group(1)), date(2026, 12, 10))
             self.assertNotIn("\ufffd", s)
             self.assertNotRegex(s, r"\?{3,}")
             self.assertEqual(s.count("## December 10 follow-up") if lang == "en" else
