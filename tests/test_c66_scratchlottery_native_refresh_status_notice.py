@@ -17,8 +17,8 @@ class C66OriginalStatusNotice(unittest.TestCase):
     def test_original_bilingual_articles_updated_without_new_permalinks(self):
         for loc,s in self.md.items():
             self.assertIn('date: 2026-11-30',s)
-            self.assertIn('modified: 2026-12-04',s)
-            self.assertIn('last_modified_at: 2026-12-04',s)
+            self.assertIn('modified: 2026-12-13',s)
+            self.assertIn('last_modified_at: 2026-12-13',s)
             self.assertIn('permalink: /scratch-lottery-closed-games-tracker-'+loc+'/',s)
     def test_exact_original_native_failed_run_and_public_readback_references(self):
         for lang, s in self.md.items():

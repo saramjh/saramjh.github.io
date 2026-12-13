@@ -15,8 +15,8 @@ class ScratchLotteryStatusRecoveryC108(unittest.TestCase):
     p=ROOT/f'_posts/{SLUG}-{lang}/2026-11-30-{SLUG}-{lang}.md'
     s=p.read_text('utf8');head=s.split('---',2)[1]
     self.assertIn('date: 2026-11-30',head)
-    self.assertIn('modified: 2026-12-04',head)
-    self.assertIn('last_modified_at: 2026-12-04',head)
+    self.assertIn('modified: 2026-12-13',head)
+    self.assertIn('last_modified_at: 2026-12-13',head)
     self.assertIn('permalink: /'+SLUG+'-'+lang+'/',head)
     self.assertEqual(s.count(RUN),1)
     self.assertEqual(s.count(FAILED),1)

@@ -2,8 +2,8 @@
 title: "When a lottery game closes, its prize-claim history should not disappear"
 description: "Two Texas Lottery games left the current-sales list and broke my three-game tracker. How I restored exact state validation, archived claims, and public updates."
 date: 2026-11-30
-modified: 2026-12-04
-last_modified_at: 2026-12-04
+modified: 2026-12-13
+last_modified_at: 2026-12-13
 tags: ["ScratchLottery", "Data integrity", "Web reliability", "Texas Lottery", "GitHub Actions"]
 permalink: /scratch-lottery-closed-games-tracker-en/
 layout: default
@@ -64,6 +64,8 @@ The fix added eight Python regression tests for registry classification, invalid
 **Status checked December 3, 2026:** The [December 2 scheduled refresh](https://github.com/saramjh/scratchLottery/actions/runs/46903357027) generated updated files and passed validation, but GitHub rejected the final push to `main` with `fatal error in commit_refs_rules`. The deploy job did not run. At this check, the [public JSON](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json) still contained **48 snapshots per game**, with **November 30** as its latest official data date. The visible repository rules did not establish why the push was rejected. Check the source date shown in the tracker before using its claim totals.
 
 **Follow-up checked December 4, 2026:** The [December 3 scheduled run](https://github.com/saramjh/scratchLottery/actions/runs/47127317318) completed the refresh, validation, commit and Pages deployment. The [public JSON](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json) now contains **49 snapshots for each of the three games**, with **December 2, 2026** as the latest official `sourceDate`. The file’s `updatedAt` is **December 3, 2026, at 14:30 UTC**. This confirms a subsequent successful publication after the December 2 failure. The cause of that earlier push rejection remains unknown.
+
+**Follow-up checked December 13, 2026:** I verified the original GitHub Actions runs from [December 4](https://github.com/saramjh/scratchLottery/actions/runs/47353506843) through [December 12](https://github.com/saramjh/scratchLottery/actions/runs/48985224944). Both `refresh` and `deploy` succeeded in **nine consecutive daily runs**. The [public JSON](https://saramjh.github.io/scratchLottery/data/live/texas-scratch-watch.json) now preserves **58 snapshots for each of three games**. Its latest official `sourceDate` is **December 11**, and `updatedAt` is **December 12, 14:24 UTC**. The published JSON matches the original GitHub `main` file. I still cannot establish the underlying cause of the earlier rejected push. These receipts verify nine updates and deployments, not a user count or the outcome of future runs.
 
 ## Why this matters beyond a lottery tracker
 
