@@ -68,7 +68,7 @@ Search Console reports **Google Search** activity. It does not show whether peop
 | `(direct) / (none)` | 1 | — |
 | **Sum of returned source rows** | **158** | **194** |
 
-The two Naver-related rows accounted for 177 of the 194 page views in the second period, or roughly 91%. But **GA4 labels the mobile Naver row as a referral**. I keep that classification rather than reporting all 177 views as organic search.
+The two Naver-related rows accounted for 177 of the 194 page views in the second period, or about 91%. GA4 records `m.search.naver.com / referral` with the medium `referral`. I checked the same dates and page again on 13 December 2026, this time including `sessionDefaultChannelGroup`. GA4 puts both Naver sources in its **Organic Search** channel. The 177 figure therefore describes Naver-related page views within that channel, not Google Search clicks or distinct readers. The [aggregate channel cross-check (JSON)](/assets/data/dev-epson-ga4-channel-classification-20261213.json) preserves the dimensions and counts.
 
 Engaged sessions were 112 in the first period and 149 in the second. Page views and engaged sessions measure different things; neither establishes the number of unique human readers. The report also cannot establish how much automated or self-testing traffic it contains, or whether a recent article change caused the increase.
 

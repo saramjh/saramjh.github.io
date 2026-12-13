@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -34,6 +35,24 @@ class SharedHostSearchConsoleOwnerScope(unittest.TestCase):
             self.assertIn("https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data", text)
             self.assertIn("/scratchLottery/", text)
             self.assertIn("/richChecker/", text)
+
+    def test_naver_mobile_medium_is_organic_search_channel(self):
+        source = ROOT / "assets/data/dev-epson-ga4-channel-classification-20261213.json"
+        report = json.loads(source.read_text(encoding="utf-8"))
+        self.assertEqual(report["propertyHostname"], "saramjh.github.io")
+        self.assertEqual(report["timeZone"], "Asia/Seoul")
+        self.assertEqual(report["dateRange"], {"startDate": "2026-12-01", "endDate": "2026-12-09"})
+        self.assertEqual(report["dimensions"], ["pagePath", "sessionDefaultChannelGroup", "sessionSourceMedium"])
+        rows = report["rows"]
+        self.assertEqual(sum(r["screenPageViews"] for r in rows), 194)
+        self.assertEqual(sum(r["screenPageViews"] for r in rows if "naver" in r["sourceMedium"]), 177)
+        self.assertEqual(next(r for r in rows if r["sourceMedium"] == "m.search.naver.com / referral")["sessionDefaultChannelGroup"], "Organic Search")
+        for text in (self.en, self.ko):
+            self.assertIn("sessionDefaultChannelGroup", text)
+            self.assertIn("177", text)
+            self.assertIn("/assets/data/dev-epson-ga4-channel-classification-20261213.json", text)
+            self.assertNotIn("reporting all 177 views as organic search", text)
+            self.assertNotIn("자연검색 177회'라고 보고하지 않는다", text)
 
     def test_no_false_attribution_or_private_data(self):
         for text in (self.en, self.ko):
