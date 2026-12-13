@@ -1,0 +1,64 @@
+{
+  "schema": "DEV_EPSON_GA4_SESSION_CHANNEL_CROSSCHECK_V1",
+  "source": "Original DevTestudinidae blog Google Analytics Data API",
+  "propertyHostname": "saramjh.github.io",
+  "timeZone": "Asia/Seoul",
+  "dateRange": {
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-09"
+  },
+  "observedAtUTC": "2026-12-13T07:23:12.578188+00:00",
+  "filter": {
+    "dimension": "pagePath",
+    "matchType": "EXACT",
+    "value": "/epson-waste-ink-pad-reset-without-key/"
+  },
+  "dimensions": [
+    "pagePath",
+    "sessionDefaultChannelGroup",
+    "sessionSourceMedium"
+  ],
+  "metrics": [
+    "screenPageViews",
+    "sessions",
+    "engagedSessions"
+  ],
+  "rows": [
+    {
+      "sourceMedium": "naver / organic",
+      "sessionDefaultChannelGroup": "Organic Search",
+      "screenPageViews": 111,
+      "sessions": 110,
+      "engagedSessions": 92
+    },
+    {
+      "sourceMedium": "m.search.naver.com / referral",
+      "sessionDefaultChannelGroup": "Organic Search",
+      "screenPageViews": 66,
+      "sessions": 58,
+      "engagedSessions": 42
+    },
+    {
+      "sourceMedium": "google / organic",
+      "sessionDefaultChannelGroup": "Organic Search",
+      "screenPageViews": 16,
+      "sessions": 17,
+      "engagedSessions": 14
+    },
+    {
+      "sourceMedium": "bing / organic",
+      "sessionDefaultChannelGroup": "Organic Search",
+      "screenPageViews": 1,
+      "sessions": 1,
+      "engagedSessions": 1
+    }
+  ],
+  "interpretation": {
+    "naverRelatedPageViews": 177,
+    "totalReturnedPageViews": 194,
+    "sourceMediumValueReferralDoesNotImplyDefaultChannelReferral": true,
+    "bothNaverSourcesDefaultChannel": "Organic Search",
+    "sourceAttributionNotDistinctReadersOrGoogleSearchClicks": true
+  },
+  "containsUserIdentifiers": false
+}
