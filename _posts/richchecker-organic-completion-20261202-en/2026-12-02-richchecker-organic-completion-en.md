@@ -1,8 +1,8 @@
 ---
 title: "RichChecker: measuring finished analyses after search discovery"
 date: 2026-12-02
-modified: 2026-12-10
-last_modified_at: 2026-12-10
+modified: 2026-12-13
+last_modified_at: 2026-12-13
 permalink: /richchecker-organic-completion-en/
 layout: default
 lang: en
@@ -87,3 +87,18 @@ The earlier windows recorded **12 completions on November 25–29** and **8 on N
 The app sends `analysis_complete` after rendering its result screen. The 27 recorded events therefore show that the instrumented result-generation path was reached. They do not identify 27 different people. GA4's `totalUsers` is a measurement, not independent verification of 15 humans, and its Organic Search classification cannot be matched to Google Search Console clicks. Repeated attempts, developer tests, and automated traffic have not been separated, so **27 ÷ 28 is not a validated user completion rate**.
 
 The [aggregate December 5–9 event data](/assets/data/dev-richchecker-analysis-completion-20261205-09.json) includes the source scope and daily counts. It contains no uploaded photos or visitor identifiers.
+
+## December 13 follow-up: eight more completion events on December 10–12
+
+I checked the same `richTester` GA4 property for the next reporting window. On **December 10–12, 2026**, the `/richChecker/` page on `saramjh.github.io` recorded **8 `analysis_started` events and 8 `analysis_complete` events**. These dates do not overlap the December 5–9 figures above.
+
+| Date (Korea time) | Started | Completed |
+| :--- | ---: | ---: |
+| December 10 | 3 | 3 |
+| December 11 | 2 | 2 |
+| December 12 | 3 | 3 |
+| **Total** | **8** | **8** |
+
+GA4 classified four completion events as **Organic Search** and four as **Unassigned**. The report returned no `analysis_error` rows. That does not establish that no errors occurred or that the completion rate was 100%. Eight events are not eight distinct people, and I have not separated repeat attempts, developer tests or automated traffic.
+
+The [December 10–12 aggregate data](/assets/data/dev-richchecker-analysis-completion-20261210-12.json) records the query scope and daily counts without visitor identifiers or uploaded photos.

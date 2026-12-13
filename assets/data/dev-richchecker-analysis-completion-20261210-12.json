@@ -1,0 +1,81 @@
+{
+  "schema": "DEV_RICHCHECKER_FIRSTPARTY_GA4_COMPLETIONS_DEC10_12_V1",
+  "observedAtUTC": "2026-12-13T04:40:18.140Z",
+  "period": {
+    "start": "2026-12-10",
+    "end": "2026-12-12",
+    "timezone": "Asia/Seoul"
+  },
+  "firstParty": {
+    "owner": "saramjh",
+    "app": "https://saramjh.github.io/richChecker/",
+    "sourceRepo": "saramjh/richChecker"
+  },
+  "ga4": {
+    "provider": "Owner-connected Google Analytics Data API, read-only",
+    "property": "properties/457170548",
+    "hostname": "saramjh.github.io",
+    "pagePath": "/richChecker/",
+    "dimensions": [
+      "date",
+      "eventName",
+      "hostName",
+      "pagePath"
+    ],
+    "metrics": [
+      "eventCount",
+      "totalUsers"
+    ],
+    "daily": [
+      {
+        "date": "2026-12-10",
+        "analysis_started": 3,
+        "analysis_complete": 3
+      },
+      {
+        "date": "2026-12-11",
+        "analysis_started": 2,
+        "analysis_complete": 2
+      },
+      {
+        "date": "2026-12-12",
+        "analysis_started": 3,
+        "analysis_complete": 3
+      }
+    ],
+    "totals": {
+      "analysis_started": 8,
+      "analysis_complete": 8
+    },
+    "analysis_error_rows_returned": 0,
+    "zero_errors_not_proven": true,
+    "completedEventChannels": [
+      {
+        "channel": "Organic Search",
+        "eventCount": 4
+      },
+      {
+        "channel": "Unassigned",
+        "eventCount": 4
+      }
+    ]
+  },
+  "sourceEvidence": {
+    "worker": "dev",
+    "path": "evidence/dev-20261213-c561-richchecker-dec10-12-source.json",
+    "sha256": "3f18287b6535e22dd51e5dd654c3a0559d53efa93699984e78d8aee7c09c0ac1"
+  },
+  "priorPublishedWindow": {
+    "start": "2026-12-05",
+    "end": "2026-12-09",
+    "completions": 27
+  },
+  "limits": {
+    "notDistinctPeople": true,
+    "notValidatedCompletionRate": true,
+    "botsAndOwnerTestsNotSeparated": true,
+    "organicSearchNotGscClicks": true,
+    "noHumanAdoptionClaim": true,
+    "noVisitorIdentifiersOrPhotos": true
+  }
+}
