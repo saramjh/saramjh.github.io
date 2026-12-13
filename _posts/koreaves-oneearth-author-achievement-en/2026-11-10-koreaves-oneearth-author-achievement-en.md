@@ -1,6 +1,6 @@
 ---
 title: "My KoreAves article was published by One Earth"
-description: "One Earth published my October 28 article on KoreAves. I built an evidence-linked South Korean bird atlas and explained its source, taxonomy and regional map decisions for a wider audience."
+description: "One Earth now hosts my KoreAves article at a new URL, dated December 1, 2026. I explain the atlas I built and the evidence behind its regional maps."
 date: 2026-11-10
 tags: ["KoreAves", "One Earth", "Author Publication", "Biodiversity Data", "GIS", "International Readers"]
 permalink: /koreaves-oneearth-author-achievement-en/
@@ -14,12 +14,14 @@ image_height: 900
 published: true
 seo:
   title: "KoreAves developer article published on One Earth"
-  description: "On October 28, 2026, One Earth published an author-credited KoreAves article explaining an independent South Korean bird evidence atlas and the engineering behind its maps."
+  description: "One Earth now dates its KoreAves article December 1, 2026. Read about my source-linked bird atlas and the decisions behind its regional maps."
 ---
 
 > 한국어판: [One Earth에 KoreAves 개발 기고가 실렸다](/koreaves-oneearth-author-achievement-ko/)
 
-**[One Earth published *Mapping South Korea’s birdlife, one observation at a time*](https://www.oneearth.org/koreaves/) on October 28, 2026.** The original page credits Jihun Oh as a contributor and identifies him as the creator of KoreAves. The publication describes the independent bird atlas I developed and explains how a reader can inspect its supporting evidence.
+**[My KoreAves article is available on One Earth](https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/).** It explains the independent bird atlas I developed and how its regional maps connect to supporting evidence. The current page is dated December 1, 2026 and credits the KoreAves map image to Jihun Oh.
+
+*Source check, December 13, 2026:* My earlier notes recorded October 28, but the publisher's current page has a different date and the old article address now returns 404. The first-publication date cannot be confirmed from the current page alone.
 
 The publisher-hosted article is an external place to inspect the design and reasoning behind the project. I built [KoreAves](https://koreaves.com/) so that someone unfamiliar with South Korea’s bird references could move from a name to regional observation evidence and the records behind it. The difficult part was deciding how much a source actually justified showing on a map.
 
@@ -38,14 +40,14 @@ That distinction shaped the interface. Visitors can investigate a regional view,
 
 ## Writing it for an international environmental publication
 
-The [One Earth article](https://www.oneearth.org/koreaves/) presents that design to readers interested in biodiversity, travel and environmental information. It introduces the atlas through South Korean birds and asks readers to look at the evidence behind a regional map.
+The [One Earth article](https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/) presents that design to readers interested in biodiversity, travel and environmental information. It introduces the atlas through South Korean birds and asks readers to look at the evidence behind a regional map.
 
-Preparing an explanation for that audience exercised a skill I use in software development: making data provenance and the limits of an interface legible to people who did not build it. That matters when a product crosses languages and source systems. A reader can now encounter the bylined article, open KoreAves, and examine the underlying source notes for themselves.
+Preparing an explanation for that audience exercised a skill I use in software development: making data provenance and the limits of an interface legible to people who did not build it. That matters when a product crosses languages and source systems. A reader can find the published article, open KoreAves, and examine the underlying source notes for themselves.
 
 For an educator, this offers a concrete example of how records, names and maps interact. For a potential collaborator, it is a public account of the choices behind an accessible biodiversity tool. I can demonstrate that the project and its methods are understandable outside its original developer documentation.
 
 On November 20, 2026, I also found a card linking to the same article on the [One Earth homepage](https://www.oneearth.org/). That gives the published piece another visible entry point. It is not a second publication, and I cannot verify when the card first appeared or whether it brought more readers to KoreAves.
 
-The article is a **contributor-published explanation hosted by One Earth**. Its presence confirms the external publication and author credit. It does not establish an institutional partnership, independent product evaluation or adoption by schools. Any audience or referral outcome would need separate measurement.
+The article is a **published explanation of the project I built**, hosted by One Earth. The current article credits my KoreAves map image, but it does not independently prove readership or adoption.
 
-The [original article and author credit](https://www.oneearth.org/koreaves/) are the primary evidence. The [public portfolio archive](/portfolio/recognition/) records the contribution, and my [KoreAves technical overview](/koreaves-bird-evidence-atlas-en/) shows how the evidence atlas works. A later [Unsustainable Magazine contribution](https://www.unsustainablemagazine.com/why-a-bird-map-is-not-a-bird-count/) examines the specific problem of reading observation maps as population counts.
+The [current publisher article and map-image credit](https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/) are the primary evidence. The [public portfolio archive](/portfolio/recognition/) records the contribution, and my [KoreAves technical overview](/koreaves-bird-evidence-atlas-en/) shows how the evidence atlas works. A later [Unsustainable Magazine contribution](https://www.unsustainablemagazine.com/why-a-bird-map-is-not-a-bird-count/) examines the specific problem of reading observation maps as population counts.

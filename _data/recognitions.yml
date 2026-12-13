@@ -237,14 +237,14 @@
   project: koreaves
   type: publication
   status: confirmed
-  date: 2026-10-28
+  date: 2026-12-01
   source: "One Earth"
   title: "Mapping South Korea's birdlife, one observation at a time"
-  detail: "Published One Earth article crediting Jihun Oh as an author; not a partnership, adoption, or endorsement claim."
-  detail_ko: "Jihun Oh를 작성자로 표기한 One Earth 게재 기사입니다. 제휴, 제품 채택 또는 기관의 추천을 의미하지 않습니다."
+  detail: "The current One Earth article is dated December 1, 2026 and credits Jihun Oh's KoreAves map image. Earlier owner notes recorded October 28; the first publication date is unverified."
+  detail_ko: "현재 One Earth 기사에는 2026년 12월 1일이 표시되고 KoreAves 지도 이미지에 Jihun Oh가 크레딧돼 있습니다. 이전 기록의 10월 28일이 최초 게재일인지는 확인되지 않았습니다."
   case_ko: "/koreaves-oneearth-author-achievement-ko/"
   case_en: "/koreaves-oneearth-author-achievement-en/"
-  url: "https://www.oneearth.org/koreaves/"
+  url: "https://www.oneearth.org/mapping-south-koreas-birdlife-one-observation-at-a-time/"
 - id: unsustainable-koreaves-bird-map
   project: koreaves
   type: publication
