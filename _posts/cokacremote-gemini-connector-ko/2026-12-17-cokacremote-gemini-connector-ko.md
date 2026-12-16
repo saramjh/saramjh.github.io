@@ -26,6 +26,14 @@ seo:
   <figcaption>그림 1. 전체 연결 흐름 5단계.</figcaption>
 </figure>
 
+## 먼저 cokacremote Desktop 다운로드하기
+
+다운로드 페이지: **[cokacremote Desktop Manager 다운로드](/cokacremote-desktop/)**
+
+- **Windows 10/11 (안정판 v0.3.0):** 다운로드 페이지에서 **Windows downloads**를 선택해 ZIP을 받고, 파일 전체를 압축 해제한 뒤 최상위 `INSTALL.cmd`를 확인하고 실행하세요. 서명되지 않은 설치 파일이라 Windows SmartScreen이 확인을 요구할 수 있습니다.
+- **Mac Apple Silicon (프리뷰 v0.4.0-rc.2):** **Mac preview downloads**를 선택하세요. 미리 빌드된 DMG/ZIP은 Apple 공증을 받지 않아 macOS가 실행을 막을 수 있고, 소스 설치 패키지는 Node.js, Rust, Xcode Command Line Tools가 필요합니다. Gatekeeper를 전체 비활성화하지 마세요.
+- 데스크톱 매니저에는 업스트림 MCP 서버가 포함돼 있지 않습니다. 아직 없다면 [kstost/cokacremote GitHub 저장소](https://github.com/kstost/cokacremote)에서 받아 README대로 설치한 뒤, 매니저로 서버·터널·OAuth 상태를 확인하세요.
+
 ## 시작 전에
 
 - **cokacremote Desktop**이 설치돼 실행 중인 Windows PC. 커넥터를 쓰는 동안 앱을 켜 두세요. 앱이나 터널이 멈추면 Gemini가 PC에 닿지 못합니다.

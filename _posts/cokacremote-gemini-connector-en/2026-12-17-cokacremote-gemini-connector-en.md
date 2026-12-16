@@ -26,6 +26,14 @@ seo:
   <figcaption>Figure 1. The whole flow in five steps.</figcaption>
 </figure>
 
+## Download cokacremote Desktop first
+
+Download page: **[cokacremote Desktop Manager downloads](/cokacremote-desktop/)**
+
+- **Windows 10/11 (stable v0.3.0):** on the download page, choose **Windows downloads**, download the ZIP, extract all files, then review and run the top-level `INSTALL.cmd`. Windows SmartScreen may ask you to review the unsigned installer.
+- **Mac Apple Silicon (preview v0.4.0-rc.2):** choose **Mac preview downloads**. The prebuilt DMG/ZIP is not Apple-notarized, so macOS may block launch; the source-install package needs Node.js, Rust, and Xcode Command Line Tools. Never disable Gatekeeper globally.
+- The desktop manager does not bundle the upstream MCP server. If you do not have it yet, get it from the [kstost/cokacremote GitHub repository](https://github.com/kstost/cokacremote) and follow its README, then use the manager to check the server, tunnel, and OAuth state.
+
 ## Before you start
 
 - A Windows PC with **cokacremote Desktop** installed and running. Keep it running while you use the connector; if the app or tunnel stops, Gemini cannot reach the PC.
