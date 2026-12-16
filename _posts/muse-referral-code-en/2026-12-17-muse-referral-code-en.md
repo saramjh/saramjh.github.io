@@ -16,7 +16,10 @@ seo:
 
 > **한국어:** [Muse 리퍼럴 코드 H1FHS9 안내](/muse-referral-code-ko/)
 
-**Short answer:** my Muse referral code is **`H1FHS9`**. Join Muse at [muse.ai/join](https://muse.ai/join), then redeem the code in Settings **within 48 hours of joining**. This is my referral code, so I may receive a token reward if you redeem it, and the invitation screen shows the reward available to you.
+**Short answer:** my Muse referral code is:
+
+<pre><code id="muse-referral-code">H1FHS9</code></pre>
+<button type="button" data-copy-code="H1FHS9" onclick="navigator.clipboard.writeText(this.dataset.copyCode);this.textContent='Copied H1FHS9'">Copy code H1FHS9</button> Join Muse at [muse.ai/join](https://muse.ai/join), then redeem the code in Settings **within 48 hours of joining**. This is my referral code, so I may receive a token reward if you redeem it, and the invitation screen shows the reward available to you.
 
 ## How to redeem the code
 

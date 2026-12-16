@@ -16,7 +16,10 @@ seo:
 
 > **English:** [Muse referral code H1FHS9](/muse-referral-code-en/)
 
-**핵심 답변:** 제 Muse 리퍼럴 코드는 **`H1FHS9`**입니다. [muse.ai/join](https://muse.ai/join)에서 Muse에 가입한 뒤, **가입 후 48시간 안에** 설정에서 코드를 등록하세요. 제 리퍼럴 코드라서 등록하시면 저도 토큰 보상을 받을 수 있고, 받으실 보상은 초대 화면에 표시됩니다.
+**핵심 답변:** 제 Muse 리퍼럴 코드는 아래와 같습니다.
+
+<pre><code id="muse-referral-code">H1FHS9</code></pre>
+<button type="button" data-copy-code="H1FHS9" onclick="navigator.clipboard.writeText(this.dataset.copyCode);this.textContent='H1FHS9 복사됨'">코드 H1FHS9 복사하기</button> [muse.ai/join](https://muse.ai/join)에서 Muse에 가입한 뒤, **가입 후 48시간 안에** 설정에서 코드를 등록하세요. 제 리퍼럴 코드라서 등록하시면 저도 토큰 보상을 받을 수 있고, 받으실 보상은 초대 화면에 표시됩니다.
 
 ## 코드 등록 방법
 
