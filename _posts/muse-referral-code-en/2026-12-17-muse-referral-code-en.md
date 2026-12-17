@@ -37,3 +37,9 @@ Enter this invite code after joining Muse to receive **1 billion extra tokens**:
 5. Check the result screen to confirm the tokens were credited.
 
 The code must be entered **within 48 hours of joining**. Opening the join link alone does not claim the tokens; enter the code in the invite code field and check the result shown there.
+
+## Use the desktop app
+
+Muse also has a desktop app: [download for Mac](https://ai.meta.com/muse/download/), or get the Windows app from the [Microsoft Store](https://apps.microsoft.com/detail/9PPFK9B2FP5M) (Windows 10 version 2004 or later / Windows 11). With the desktop app, you can ask Muse to work with files and apps on your computer, or handle tasks in your browser. There is also a [Chrome extension](https://muse.ai/chrome-extension) for using Muse right in the browser.
+
+Enter the invite code as above, within 48 hours of joining, in the app **Settings** or on the web under **Settings > General > Usage**.
