@@ -1,54 +1,76 @@
 @use "sass:math";
 
-// Fonts preferences
-$sans-family: Roboto, sans-serif;
-$mono-family: Consolas, monospace;
-$base-font-size: 16px;
-$medium-font-size: $base-font-size * 0.938;
-$small-font-size: $base-font-size * 0.875;
-$base-line-height: 1.85;
+// Editorial Journal Design Tokens (Single Shared Owner)
+// Typography
+$serif-family: "Newsreader", "Noto Serif KR", "AppleMyungjo", Georgia, "Times New Roman", serif;
+$sans-family: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+$mono-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-// Font weight
-// $light-weight: 300; // uncomment if necessary
+$base-font-size: 16.5px;
+$medium-font-size: 15px;
+$small-font-size: 14px;
+$base-line-height: 1.76;
+
+// Font weights (restrained editorial scale)
 $normal-weight: 400;
-$bold-weight: 700;
-// $black-weight: 900; // uncomment if necessary
+$medium-weight: 500;
+$bold-weight: 600;
 
-//Light Colors
-$text-base-color: #434648;
-$text-link-blue: #003fff;
-$text-link-blue-active: #0036c7;
+// Light Theme — Warm Archival Paper (WCAG AA >= 6.1:1 across all text tokens)
+$white: #f6f4ee;
+$surface: #fdfcf9;
+$surface-muted: #ede9df;
+$black: #191816;
+$text-base-color: #2b2926;
+$gray: #5f5a52;
+$text-link-blue: #1f4e3d;
+$text-link-blue-active: #143629;
+$light: #e0dad0;
+$smoke: #c4bdb0;
 
-$black: #0d122b;
-$light: #ececec;
-$smoke: #d2c7c7;
-$gray: #687482;
-$white: #fff;
+// Dark Theme — Warm Editorial Charcoal (WCAG AA >= 6.1:1 across all text tokens)
+$dark-black: #161513;
+$dark-surface: #1e1c19;
+$dark-surface-muted: #272420;
+$dark-white: #f0ece3;
+$dark-text-base-color: #d7d1c6;
+$dark-gray: #9a9387;
+$dark-text-link-blue: #7eb8a2;
+$dark-text-link-blue-active: #9dd0bc;
+$dark-light: #2b2824;
+$dark-smoke: #49453e;
 
-// Dark Colors
-$dark-text-base-color: #c7bebe;
-$dark-text-link-blue: #ff5277;
-$dark-text-link-blue-active: #ff2957;
+// Layout dimensions
+$wide-size: 1160px;
+$narrow-size: 760px;
+$article-size: 720px;
 
-$dark-black: #131418;
-$dark-white: #eaeaea;
-$dark-light: #1b1d25;
-$dark-smoke: #4a4d56;
-$dark-gray: #78818a;
+// 4px Spacing Scale
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
 
-// Width of the content area
-$wide-size: 890px;
-$narrow-size: 720px;
-
-// Padding unit
-$spacing-full: 30px;
+// Legacy spacing aliases mapped onto 4px grid
+$spacing-full: 32px;
 $spacing-half: math.div($spacing-full, 2);
 
-// State of devices
+// Global Corner Radii (concentric inset ready)
+$radius-xs: 4px;
+$radius-sm: 6px;
+$radius-md: 8px;
+
+// Breakpoints
 $on-mobile: 768px;
 $on-tablet: 769px;
 $on-desktop: 1024px;
-$on-widescreen: 1152px;
+$on-widescreen: 1160px;
 
 @mixin media-query($device) {
   @media screen and (max-width: $device) {

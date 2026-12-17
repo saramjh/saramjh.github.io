@@ -100,4 +100,48 @@
       img.setAttribute("decoding", "async");
     }
   });
+
+  // Progressive editorial table of contents for long articles
+  const tocNav = document.getElementById("article-toc");
+  const tocList = document.getElementById("article-toc-list");
+  if (tocNav && tocList) {
+    const headings = [...document.querySelectorAll("main h2")].filter(
+      (h) => !h.closest(".related-posts") && h.textContent.trim().length > 0
+    );
+    if (headings.length >= 2) {
+      headings.forEach((h, idx) => {
+        if (!h.id) {
+          h.id = "section-" + (idx + 1);
+        }
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+      tocNav.hidden = false;
+
+      if ("IntersectionObserver" in window) {
+        const links = [...tocList.querySelectorAll("a")];
+        const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+        const setActive = (id) => {
+          links.forEach((a) => a.classList.remove("is-active"));
+          const active = byId.get(id);
+          if (active) active.classList.add("is-active");
+        };
+        if (headings[0]) setActive(headings[0].id);
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((e) => e.isIntersecting);
+            if (visible.length > 0) {
+              setActive(visible[0].target.id);
+            }
+          },
+          { rootMargin: "-10% 0px -70% 0px", threshold: 0 }
+        );
+        headings.forEach((h) => observer.observe(h));
+      }
+    }
+  }
 })();

@@ -145,8 +145,8 @@ with sync_playwright() as p:
                     contrast: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
                 };
             }""")
-            assert dark_style['color'] == 'rgb(255, 82, 119)', (
-                viewport, route, 'existing dark theme link token not applied', dark_style)
+            assert dark_style['color'] == 'rgb(126, 184, 162)', (
+                viewport, route, 'editorial dark theme link token not applied', dark_style)
             assert dark_style['contrast'] >= 4.5, (
                 viewport, route, 'dark-theme language link contrast', dark_style)
             page.evaluate("document.body.removeAttribute('data-theme')")
@@ -676,9 +676,9 @@ with sync_playwright() as p:
                     return {listing:css(button('listing')), all:css(button('all'))};
                 }""")
                 assert state['listing'] == {
-                    'background': 'rgb(255, 82, 119)',
-                    'color': 'rgb(19, 20, 24)',
-                    'border': 'rgb(255, 82, 119)',
+                    'background': 'rgb(31, 78, 61)',
+                    'color': 'rgb(246, 244, 238)',
+                    'border': 'rgb(31, 78, 61)',
                     'pressed': 'true'
                 }, (viewport, 'selected listing contrast', state)
                 assert state['all']['pressed'] == 'false', (viewport, 'inactive all state', state)

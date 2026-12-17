@@ -1,83 +1,300 @@
 @use "../tokens" as *;
 
-// Post wrapper
-.wrapper.post {
+// Editorial Article Spread: 720px prose column + 248px right margin rail
+.article-spread {
+  display: grid;
+  grid-template-columns: minmax(0, $article-size) 248px;
+  justify-content: space-between;
+  gap: $space-12;
+  padding-top: $space-12;
+  align-items: start;
+
+  @media screen and (max-width: 1060px) {
+    grid-template-columns: minmax(0, $article-size);
+    justify-content: center;
+    gap: $space-8;
+  }
+
   @include media-query($on-mobile) {
-    padding-left: $spacing-half;
-    padding-right: $spacing-half;
+    padding-top: 76px;
   }
 }
 
-// Post title
+.article-masthead {
+  margin-bottom: $space-8;
+  padding-bottom: $space-6;
+  border-bottom: 1px solid $light;
+}
+
+.article-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  font-size: $small-font-size;
+  color: $gray;
+  margin-bottom: $space-4;
+}
+
+.article-date {
+  font-family: $mono-family;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: $gray;
+}
+
+.article-meta-sep {
+  color: $smoke;
+}
+
+.article-tag-link {
+  color: $gray;
+  text-decoration: none;
+
+  &:hover {
+    color: $text-link-blue;
+    text-decoration: underline;
+  }
+}
+
+.wrapper--article main .header-title,
+.wrapper--article main > h1:first-of-type {
+  font-family: $serif-family;
+  font-size: clamp(2rem, 3.6vw, 2.5rem);
+  font-weight: $medium-weight;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: $black;
+  margin: 0;
+  word-break: keep-all;
+}
+
+// Editorial Article Body Typography
+.wrapper--article main {
+  font-size: 17px;
+  line-height: 1.78;
+
+  > p,
+  article p {
+    margin: 0 0 $space-5;
+    word-break: keep-all;
+  }
+
+  a {
+    color: $text-link-blue;
+    text-decoration: underline;
+    text-decoration-color: rgba(31, 78, 61, 0.35);
+    text-underline-offset: 0.18em;
+
+    &:hover {
+      color: $text-link-blue-active;
+      text-decoration-color: currentColor;
+    }
+  }
+
+  h2 {
+    font-family: $serif-family;
+    font-size: 25px;
+    font-weight: $medium-weight;
+    line-height: 1.3;
+    margin: $space-10 0 $space-4;
+    padding-top: $space-2;
+    color: $black;
+  }
+
+  h3 {
+    font-family: $serif-family;
+    font-size: 20px;
+    font-weight: $medium-weight;
+    line-height: 1.35;
+    margin: $space-8 0 $space-3;
+    color: $black;
+  }
+
+  h4 {
+    font-family: $sans-family;
+    font-size: 17px;
+    font-weight: $bold-weight;
+    margin: $space-6 0 $space-2;
+    color: $black;
+  }
+
+  img {
+    border-radius: $radius-sm;
+  }
+
+  .related-posts a {
+    color: $black;
+    text-decoration: none;
+
+    &:hover {
+      color: $text-link-blue;
+    }
+  }
+
+  .article-tag-link {
+    color: $gray;
+    text-decoration: none;
+  }
+}
+
+// Right editorial margin rail (Bilingual edition switch + sticky TOC + colophon)
+.article-margin-rail {
+  position: sticky;
+  top: $space-8;
+  font-size: $small-font-size;
+  line-height: 1.55;
+
+  @media screen and (max-width: 1060px) {
+    position: static;
+    border-top: 1px solid $light;
+    padding-top: $space-6;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: $space-6;
+  }
+}
+
+.rail-block {
+  border-top: 1px solid $light;
+  padding: $space-4 0 $space-6;
+
+  &.rail-edition {
+    border-top: 1.5px solid $black;
+  }
+}
+
+.rail-label {
+  font-size: 13px;
+  font-weight: $bold-weight;
+  color: $black;
+  margin: 0 0 $space-2;
+}
+
+.rail-note {
+  color: $gray;
+  font-size: $small-font-size;
+  line-height: 1.55;
+  margin: 0 0 $space-3;
+  word-break: keep-all;
+}
+
+.rail-link {
+  color: $text-link-blue;
+  font-weight: $medium-weight;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 78, 61, 0.4);
+  padding-bottom: 1px;
+
+  &:hover {
+    color: $text-link-blue-active;
+    border-bottom-color: currentColor;
+  }
+}
+
+.article-toc[hidden] {
+  display: none;
+}
+
+.article-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 $space-4;
+  border-left: 1px solid $light;
+
+  li {
+    padding: $space-1 0;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  a {
+    display: block;
+    color: $gray;
+    text-decoration: none;
+    font-size: 13.5px;
+    line-height: 1.45;
+    word-break: keep-all;
+
+    &:hover,
+    &.is-active {
+      color: $black;
+      font-weight: $medium-weight;
+    }
+  }
+}
+
+// Legacy post layout & static page layout header
+.wrapper.post {
+  @include media-query($on-mobile) {
+    padding-left: $space-5;
+    padding-right: $space-5;
+  }
+}
+
 .header {
-  margin-top: 7.8em;
-  margin-bottom: 3em;
+  margin-top: $space-12;
+  margin-bottom: $space-8;
+  padding-bottom: $space-5;
+  border-bottom: 1px solid $light;
+
+  @include media-query($on-mobile) {
+    margin-top: 76px;
+  }
 
   .tags {
-    margin-left: 3px;
-    letter-spacing: 0.5px;
+    margin-bottom: $space-2;
 
     .tag {
-      font-weight: $bold-weight;
-      font-size: $small-font-size - 2;
+      font-weight: $medium-weight;
+      font-size: 13px;
+      color: $gray;
 
       &:hover {
+        color: $text-link-blue;
         text-decoration: none;
       }
     }
   }
 
   .header-title {
-    font-size: 2em;
+    font-family: $serif-family;
+    font-size: clamp(2rem, 3.6vw, 2.5rem);
+    font-weight: $medium-weight;
     line-height: 1.2;
-    margin-top: 10px;
-    margin-bottom: 20px;
+    letter-spacing: -0.025em;
+    margin: 0 0 $space-3;
 
     &.center {
-      text-align: center;
-    }
-
-    @include media-query($on-mobile) {
-      font-size: 1.9em;
+      text-align: left;
     }
   }
 }
 
-// Post meta
 .post-meta {
-  padding-top: 3px;
-  line-height: 1.3;
+  padding-top: $space-1;
+  line-height: 1.4;
+  font-size: $small-font-size;
   color: $gray;
 
   time {
+    font-family: $mono-family;
+    font-size: 13px;
     position: relative;
-    margin-right: 1.5em;
-
-    &::after {
-      background: $light;
-      bottom: 1px;
-      content: " ";
-      height: 2px;
-      position: absolute;
-      right: -20px;
-      width: 12px;
-    }
-  }
-
-  span[itemprop="author"] {
-    border-bottom: 1px dotted $light;
+    margin-right: $space-5;
   }
 }
 
-// Post content
 .page-content {
-  padding-top: 8px;
+  padding-top: $space-2;
 
   p a,
   li a {
     text-decoration: underline;
-    text-underline-offset: 0.14em;
-    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
   }
 
   iframe {
@@ -86,13 +303,14 @@
 
   figure {
     img {
-      border-radius: 2px;
+      border-radius: $radius-sm;
     }
 
     figcaption {
-      margin-top: 5px;
-      font-style: italic;
+      margin-top: $space-2;
+      font-style: normal;
       font-size: $small-font-size;
+      color: $gray;
     }
   }
 
@@ -101,10 +319,8 @@
     text-decoration: none;
     &[target="_blank"]::after {
       content: " \2197";
-      font-size: $small-font-size;
+      font-size: 0.85em;
       line-height: 0;
-      position: relative;
-      bottom: 5px;
       vertical-align: baseline;
     }
 
@@ -118,13 +334,11 @@
   }
 
   > p {
-    margin: 0;
-    padding-top: $spacing-full - 15;
-    padding-bottom: $spacing-full - 15;
+    margin: 0 0 $space-5;
   }
 
   ul.task-list {
-    list-style: none; 
+    list-style: none;
     margin: 0;
 
     li::before {
@@ -132,7 +346,7 @@
     }
 
     li input[type="checkbox"] {
-      margin-right: 10px;
+      margin-right: $space-2;
     }
   }
 
@@ -147,9 +361,9 @@
   h5,
   h6 {
     color: $black;
-    font-weight: $bold-weight;
-    margin-top: $spacing-full;
-    margin-bottom: 0;
+    font-weight: $medium-weight;
+    margin-top: $space-8;
+    margin-bottom: $space-3;
 
     &:hover {
       .anchor-head {
@@ -168,90 +382,75 @@
         position: absolute;
         right: -3px;
         width: 1em;
-        font-weight: $bold-weight;
+        font-weight: $medium-weight;
       }
     }
   }
 
-  h1 {
-    @include relative-font-size(1.5);
-  }
-
-  h2 {
-    @include relative-font-size(1.375);
-  }
-
-  h3 {
-    @include relative-font-size(1.25);
-    border-bottom: 1px solid $light;
-    padding-bottom: 4px;
-  }
-
-  h4 {
-    @include relative-font-size(1.25);
-  }
-
-  h5 {
-    @include relative-font-size(1);
-  }
-
-  h6 {
-    @include relative-font-size(0.875);
-  }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.1rem; font-family: $sans-family; font-weight: $bold-weight; }
+  h5 { font-size: 1rem; }
+  h6 { font-size: 0.9rem; }
 }
 
+// Chronological Post Navigation
 .post-nav {
   display: flex;
   position: relative;
-  margin-top: 5em;
+  margin-top: $space-12;
+  padding-top: $space-4;
   border-top: 1px solid $light;
-  line-height: 1.4;
+  line-height: 1.45;
+  gap: $space-6;
 
   .post-nav-item {
     border-bottom: 0;
-    font-weight: $bold-weight;
-    padding-bottom: 10px;
+    font-weight: $medium-weight;
+    padding-bottom: $space-3;
+    width: 50%;
+    padding-top: $space-2;
+    text-decoration: none;
+    box-sizing: border-box;
 
     .post-title {
       color: $black;
+      font-family: $serif-family;
+      font-size: 18px;
+      line-height: 1.35;
     }
 
     &:hover,
     &:focus {
       .post-title {
-        color: $text-link-blue-active;
-        opacity: 0.9;
+        color: $text-link-blue;
       }
     }
 
     .nav-arrow {
+      font-family: $sans-family;
       font-weight: $normal-weight;
       font-size: $small-font-size;
       color: $gray;
-      margin-bottom: 3px;
+      margin-bottom: $space-1;
     }
-
-    width: 50%;
-    padding-top: 10px;
-    text-decoration: none;
-    box-sizing: border-box;
 
     &.post-nav-prev {
       padding-left: 0;
-      padding-right: 20px;
+      padding-right: $space-4;
     }
 
     &.post-nav-next {
       margin-left: auto;
       text-align: right;
       padding-right: 0;
-      padding-left: 20px;
+      padding-left: $space-4;
     }
   }
 
   @include media-query($on-mobile) {
     display: block;
-    font-size: $small-font-size;
 
     .post-nav-item {
       display: block;
@@ -259,46 +458,53 @@
     }
 
     .post-nav-item.post-nav-next {
-      border-left: 0;
       padding-left: 0;
+      text-align: left;
 
-      &:not(:first-child) { border-top: 1px solid $light; }
+      &:not(:first-child) {
+        border-top: 1px solid $light;
+        margin-top: $space-3;
+        padding-top: $space-4;
+      }
     }
   }
 }
 
 .post-updated-at {
-  font-family: "Ubuntu mono", "monospace";
+  font-family: $mono-family;
+  font-size: 13px;
+  color: $gray;
 }
 
-// Source-bound Epson navigation: in-page destinations only, no new tracked outbound links.
+// Source-bound Epson navigation
 .epson-reader-routes {
-  margin: 20px 0 26px;
-  padding: 16px;
-  border: 1px solid rgba(125, 125, 125, 0.35);
-  border-radius: 10px;
+  margin: $space-6 0 $space-8;
+  padding: $space-5;
+  border: 1px solid $light;
+  border-radius: $radius-md;
+  background: $surface;
 }
 
 .epson-reader-route-title {
-  margin: 0 0 12px;
-  font-weight: 700;
+  margin: 0 0 $space-3;
+  font-weight: $bold-weight;
 }
 
 .epson-reader-route-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: 10px;
+  gap: $space-3;
 }
 
 .epson-reader-route-grid a {
   display: block;
   min-height: 48px;
-  padding: 12px;
-  border: 1px solid rgba(125, 125, 125, 0.4);
-  border-radius: 7px;
+  padding: $space-3;
+  border: 1px solid $light;
+  border-radius: $radius-xs;
   box-sizing: border-box;
   text-decoration: none;
-  color: inherit;
+  color: $black;
 }
 
 .epson-reader-route-grid a strong,
@@ -307,17 +513,19 @@
 }
 
 .epson-reader-route-grid a span {
-  margin-top: 4px;
-  font-size: 0.9em;
-  line-height: 1.4;
+  margin-top: $space-1;
+  font-size: $small-font-size;
+  color: $gray;
+  line-height: 1.45;
 }
 
 .epson-reader-route-grid a:hover {
-  background: rgba(125, 125, 125, 0.08);
+  border-color: $smoke;
+  background: $surface-muted;
 }
 
 .epson-reader-route-grid a:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid $text-link-blue;
   outline-offset: 3px;
 }
 

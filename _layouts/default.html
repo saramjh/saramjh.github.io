@@ -28,17 +28,37 @@ layout: compress
   </script>
 
   {% assign skip_lang = page.lang | default: site.lang | default: 'en' %}
+  {% assign is_korean = false %}
+  {% if skip_lang == 'ko' or skip_lang == 'ko-KR' %}{% assign is_korean = true %}{% endif %}
+  {% assign is_home = false %}
+  {% if page.url == '/' or page.url == '/ko/' %}{% assign is_home = true %}{% endif %}
+  {% assign is_article = false %}
+  {% if page.date and page.redirect_to == nil %}{% assign is_article = true %}{% endif %}
   <a class="site-skip-link" href="#main-content">{% if skip_lang == 'ko' or skip_lang == 'ko-KR' %}본문으로 건너뛰기{% else %}Skip to main content{% endif %}</a>
   {% include navbar.html %}
-  <div class="wrapper">
+  <div class="wrapper{% if is_home %} wrapper--home{% elsif is_article %} wrapper--article{% endif %}">
+    {% if is_home %}
     {% include author.html %}
+    {% endif %}
+    {% if is_article %}<div class="article-spread">{% endif %}
     <main id="main-content" tabindex="-1" aria-label="{% if skip_lang == 'ko' or skip_lang == 'ko-KR' %}본문{% else %}Content{% endif %}">
-      {% if page.date and page.redirect_to == nil %}
-      {% unless content contains '<h1' %}
-      <h1 class="header-title">{{ page.title | escape }}</h1>
-      {% endunless %}
+      {% if is_article %}
+      <header class="article-masthead">
+        <div class="article-meta-row">
+          <time class="article-date" datetime="{{ page.date | date_to_xmlschema }}">{% if is_korean %}{{ page.date | date: "%Y.%m.%d" }}{% else %}{{ page.date | date: "%b %d, %Y" }}{% endif %}</time>
+          {% if page.tags and page.tags != empty %}
+          <span class="article-meta-sep" aria-hidden="true">·</span>
+          <span class="article-tag-list">
+            {% for tag in page.tags limit: 3 %}{% assign tag_id = tag | replace: ' ', '-' %}<a class="article-tag-link" href="/tags/#{{ tag_id | url_encode }}">{{ tag | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+          </span>
+          {% endif %}
+        </div>
+        {% unless content contains '<h1' %}
+        <h1 class="header-title">{{ page.title | escape }}</h1>
+        {% endunless %}
+      </header>
       {% endif %}
-      {% if page.date and page.redirect_to == nil and page.ads != false and site.google_adsense and jekyll.environment == 'production' %}
+      {% if is_article and page.ads != false and site.google_adsense and jekyll.environment == 'production' %}
       {% assign post_sections = content | split: '</p>' %}
       {% assign paragraph_count = post_sections.size | minus: 1 %}
       {% for section in post_sections %}
@@ -62,6 +82,27 @@ layout: compress
       </div>
       {% endunless %}
     </main>
+    {% if is_article %}
+    <aside class="article-margin-rail" aria-label="{% if is_korean %}글 안내 및 목차{% else %}Article guide and table of contents{% endif %}">
+      {% if page.alternate_url and page.alternate_lang %}
+      <div class="rail-block rail-edition">
+        <p class="rail-label">{% if page.alternate_lang == 'ko' or page.alternate_lang == 'ko-KR' %}한국어 버전{% else %}English edition{% endif %}</p>
+        <p class="rail-note">{% if page.alternate_lang == 'ko' or page.alternate_lang == 'ko-KR' %}이 글은 한국어로도 읽을 수 있습니다.{% else %}This engineering note is also available in English.{% endif %}</p>
+        <a class="rail-link" href="{{ page.alternate_url }}" hreflang="{{ page.alternate_lang }}" lang="{{ page.alternate_lang }}">{% if page.alternate_lang == 'ko' or page.alternate_lang == 'ko-KR' %}한국어로 읽기 →{% else %}Read in English →{% endif %}</a>
+      </div>
+      {% endif %}
+      <nav class="rail-block article-toc" id="article-toc" aria-label="{% if is_korean %}목차{% else %}On this page{% endif %}" hidden>
+        <p class="rail-label">{% if is_korean %}목차{% else %}On this page{% endif %}</p>
+        <ul class="article-toc-list" id="article-toc-list"></ul>
+      </nav>
+      <div class="rail-block rail-colophon">
+        <p class="rail-label">{{ site.author.name }}</p>
+        <p class="rail-note">{% if is_korean %}KoreAves·Space Atlas·Spoonie 개발과 운영 기록.{% else %}Independent tools and field notes on data, models, and web engineering.{% endif %}</p>
+        <a class="rail-link" href="/portfolio/">{% if is_korean %}포트폴리오 보기 →{% else %}View portfolio →{% endif %}</a>
+      </div>
+    </aside>
+    </div>
+    {% endif %}
 
     {% if page.date and page.id and page.redirect_to == nil %}
     {% include chronological_post_navigation.html %}

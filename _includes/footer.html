@@ -270,23 +270,22 @@
   });
 </script>
 <style>
-  /* 코드 영역 외곽 카드 컨테이너 */
+  /* Editorial Journal code card — aligned to shared paper/charcoal tokens */
   .highlighter-rouge {
     position: relative !important;
-    margin: 1.8rem 0 !important;
+    margin: 24px 0 !important;
     border-radius: 8px !important;
     overflow: hidden !important;
-    border: 1px solid #d0d7de !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
-    background-color: #f6f8fa !important;
+    border: 1px solid #e0dad0 !important;
+    box-shadow: none !important;
+    background-color: #fdfcf9 !important;
   }
   body[data-theme="dark"] .highlighter-rouge {
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45) !important;
-    background-color: #1a1e27 !important;
+    border: 1px solid #2b2824 !important;
+    box-shadow: none !important;
+    background-color: #1e1c19 !important;
   }
 
-  /* pre 내부 여백 및 음수 마진 방지 */
   .highlighter-rouge pre.highlight,
   .highlighter-rouge pre,
   .highlight pre {
@@ -309,24 +308,23 @@
     display: block !important;
   }
 
-  /* 상단 헤더 바 */
   .code-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    background-color: #eaeef2;
-    color: #57606a;
-    border-bottom: 1px solid #d0d7de;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    background-color: #ede9df;
+    color: #5f5a52;
+    border-bottom: 1px solid #e0dad0;
     user-select: none;
   }
   body[data-theme="dark"] .code-header {
-    background-color: #242933;
-    color: #9da7b3;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #272420;
+    color: #9a9387;
+    border-bottom: 1px solid #2b2824;
   }
   .code-copy-btn {
     display: inline-flex;
@@ -335,21 +333,25 @@
     background: transparent;
     border: 1px solid transparent;
     border-radius: 4px;
-    padding: 3px 8px;
-    font-size: 0.72rem;
+    padding: 4px 8px;
+    font-size: 12px;
     color: inherit;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 150ms ease, color 150ms ease;
   }
   .code-copy-btn:hover {
-    background: rgba(128, 128, 128, 0.18);
-    color: #24292f;
+    background: rgba(25, 24, 22, 0.07);
+    color: #191816;
   }
   body[data-theme="dark"] .code-copy-btn:hover {
-    color: #f0f6fc;
+    background: rgba(240, 236, 227, 0.08);
+    color: #f0ece3;
   }
   .code-copy-btn.copied {
-    color: #2da44e !important;
-    font-weight: 700;
+    color: #1f4e3d !important;
+    font-weight: 600;
+  }
+  body[data-theme="dark"] .code-copy-btn.copied {
+    color: #7eb8a2 !important;
   }
 </style>

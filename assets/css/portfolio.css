@@ -1,29 +1,30 @@
-/* DevTestudinidae / Seamless Portfolio System
-   Zero-jump integration with parent Klise blog:
-   - Exact 890px navbar & container width, live light/dark #mode toggle
-   - Readable 16px body scale matching blog posts (no cramped 11-12px mono metadata)
-   - Open editorial rules without artificial section numbering or nested SaaS cards */
+/* DevTestudinidae / Editorial Journal Portfolio System
+   Unified with parent Editorial Journal blog via shared tokens:
+   - Exact 1160px masthead & container width, live light/dark #mode toggle
+   - Warm archival paper light default (#f6f4ee) & warm charcoal dark (#161513)
+   - Newsreader + Noto Serif KR display headings, 16px+ sans body */
 
 .portfolio-body {
   /* Light tokens — aligned with _sass/_tokens.scss */
-  --folio-bg: #ffffff;
-  --folio-surface: #f7f8fa;
-  --folio-raised: #eceff4;
-  --folio-text: #0d122b;
-  --folio-secondary: #434648;
-  --folio-muted: #596370;
-  --folio-border: #ececec;
-  --folio-border-strong: #c7ced8;
-  --folio-accent: #003fff;
-  --folio-accent-ink: #ffffff;
-  --folio-btn-bg: #0d122b;
-  --folio-btn-ink: #ffffff;
-  --folio-btn-hover: #1e2545;
-  --folio-frame-bg: #f4f5f7;
+  --folio-bg: #f6f4ee;
+  --folio-surface: #fdfcf9;
+  --folio-raised: #ede9df;
+  --folio-text: #191816;
+  --folio-secondary: #2b2926;
+  --folio-muted: #5f5a52;
+  --folio-border: #e0dad0;
+  --folio-border-strong: #c4bdb0;
+  --folio-accent: #1f4e3d;
+  --folio-accent-ink: #f6f4ee;
+  --folio-btn-bg: #191816;
+  --folio-btn-ink: #f6f4ee;
+  --folio-btn-hover: #2d2b28;
+  --folio-frame-bg: #fdfcf9;
 
-  /* Typography — matched to parent Klise blog */
-  --folio-sans: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
-  --folio-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Typography — matched to Editorial Journal blog */
+  --folio-serif: "Newsreader", "Noto Serif KR", "AppleMyungjo", Georgia, serif;
+  --folio-sans: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  --folio-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 4px spacing scale */
   --folio-space-1: 4px;
@@ -42,8 +43,8 @@
   --folio-radius-sm: 6px;
   --folio-radius-md: 8px;
 
-  /* Exact Klise $wide-size alignment */
-  --folio-wide: 890px;
+  /* Exact Editorial Journal $wide-size alignment */
+  --folio-wide: 1160px;
   --folio-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   background-color: var(--folio-bg);
@@ -55,21 +56,21 @@
 }
 
 body[data-theme="dark"].portfolio-body {
-  /* Dark tokens — aligned with _sass/_tokens.scss */
-  --folio-bg: #131418;
-  --folio-surface: #1a1c24;
-  --folio-raised: #222632;
-  --folio-text: #eaeaea;
-  --folio-secondary: #c7bebe;
-  --folio-muted: #939ba8;
-  --folio-border: #1f222c;
-  --folio-border-strong: #393e4e;
-  --folio-accent: #ff5277;
-  --folio-accent-ink: #131418;
-  --folio-btn-bg: #eaeaea;
-  --folio-btn-ink: #131418;
+  /* Dark tokens — warm charcoal aligned with _sass/_tokens.scss */
+  --folio-bg: #161513;
+  --folio-surface: #1e1c19;
+  --folio-raised: #272420;
+  --folio-text: #f0ece3;
+  --folio-secondary: #d7d1c6;
+  --folio-muted: #9a9387;
+  --folio-border: #2b2824;
+  --folio-border-strong: #49453e;
+  --folio-accent: #7eb8a2;
+  --folio-accent-ink: #161513;
+  --folio-btn-bg: #f0ece3;
+  --folio-btn-ink: #161513;
   --folio-btn-hover: #ffffff;
-  --folio-frame-bg: #171920;
+  --folio-frame-bg: #1e1c19;
   color-scheme: dark;
 }
 
@@ -114,18 +115,27 @@ body[data-theme="dark"].portfolio-body {
 .portfolio-body .folio-skip-link{position:fixed;top:-100px;left:16px;z-index:9999;display:inline-block;padding:8px 16px;background:var(--folio-accent);color:var(--folio-accent-ink);border:2px solid var(--folio-accent-ink);border-radius:var(--folio-radius-xs);font:600 14px/1.4 var(--folio-sans);text-decoration:none}
 .portfolio-body .folio-skip-link:focus,.portfolio-body .folio-skip-link:focus-visible{top:12px;outline:3px solid var(--folio-text);outline-offset:3px}
 
-/* Typography */
+/* Typography — Editorial Journal serif display headings + sans UI */
 .portfolio-body .folio h1,
 .portfolio-body .folio h2,
-.portfolio-body .folio h3,
+.portfolio-body .folio h3 {
+  color: var(--folio-text);
+  font-family: var(--folio-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 0;
+  word-break: keep-all;
+}
+
 .portfolio-body .folio h4,
 .portfolio-body .folio h5,
 .portfolio-body .folio h6 {
   color: var(--folio-text);
   font-family: var(--folio-sans);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.22;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   margin-top: 0;
 }
 
@@ -157,99 +167,13 @@ body[data-theme="dark"].portfolio-body {
   max-width: 100%;
 }
 
-/* Zero-jump Klise navbar — exact 890px outer width and 67px height parity with / */
-.portfolio-body .navbar {
-  max-width: calc(890px - 60px);
-  margin: 0 auto;
-  padding: 15px 30px;
-  border-bottom: 1px solid var(--folio-border);
-  background-color: var(--folio-bg);
-}
-
-.portfolio-body .navbar .menu {
-  display: flex;
-  align-items: center;
-  min-height: 36px;
-}
-
-.portfolio-body .navbar #mode {
-  order: 1;
-  float: none;
-  position: relative;
-  left: 0;
-  top: 0;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-right: var(--folio-space-2);
-  opacity: 0.78;
-}
-
-.portfolio-body .navbar #mode:hover {
-  opacity: 1;
-}
-
-.portfolio-body .navbar .folio-nav-brand {
-  order: 2;
-  position: static;
-  display: inline-flex;
-  align-items: center;
-  margin-right: auto;
-  padding: 4px 6px;
-  font: 500 15px/1.2 var(--folio-sans);
-  color: var(--folio-muted);
-  text-decoration: none;
-}
-
-.portfolio-body .navbar .folio-nav-brand:hover {
-  color: var(--folio-text);
-}
-
-.portfolio-body .navbar .trigger {
-  order: 3;
-  float: none;
-  margin-left: auto;
-}
-
-.portfolio-body .navbar .trigger-container {
-  display: flex;
-  align-items: center;
-}
-
-.portfolio-body .navbar .menu-link {
-  color: var(--folio-text);
-  opacity: 0.7;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: 0.3px;
-  padding: 5px 8px;
-}
-
-.portfolio-body .navbar .menu-link:hover {
-  opacity: 1;
-  color: var(--folio-text);
-}
-
-.portfolio-body .navbar .menu-link.active {
-  opacity: 1;
-  font-weight: 600;
-  color: var(--folio-text);
-}
-
-.portfolio-body .navbar .menu-link.rss {
-  position: relative;
-  bottom: -2px;
-}
+/* Navbar is owned solely by _sass/klise/_layout.scss & _dark.scss for zero-jump parity */
 
 /* Main container */
 .portfolio-body .folio-container {
   max-width: var(--folio-wide);
   margin: 0 auto;
-  padding: 0 30px var(--folio-space-16);
+  padding: 0 var(--folio-space-8) var(--folio-space-16);
 }
 
 /* Secondary labels used on case/archive subpages — comfortable 14px sans (no tiny mono) */
@@ -280,10 +204,10 @@ body[data-theme="dark"].portfolio-body {
 }
 
 .portfolio-body .folio-hero h1 {
-  font-size: clamp(32px, 4.4vw, 44px);
-  font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 48px);
+  font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.16;
+  line-height: 1.14;
   margin: 0 0 var(--folio-space-4);
 }
 
@@ -895,11 +819,12 @@ body[data-theme="dark"].portfolio-body {
   border-bottom-color: var(--folio-accent);
 }
 
-/* Footer — exact Klise blog footer geometry */
+/* Footer — aligned with Editorial Journal container */
 .portfolio-body .folio-footer {
   max-width: var(--folio-wide);
   margin: 0 auto;
-  padding: 0 30px;
+  padding: 0 var(--folio-space-8);
+  box-sizing: border-box;
 }
 
 .portfolio-body .folio-footer .footer {
@@ -1343,15 +1268,7 @@ body[data-theme="dark"].portfolio-body {
 }
 
 @media(max-width:768px){
-  .portfolio-body .navbar{padding:0;border-bottom:0;max-width:none}
-  .portfolio-body .navbar .menu{display:block;position:fixed;top:0;left:0;right:0;z-index:5;height:50px;background-color:var(--folio-bg);border-bottom:1px solid var(--folio-border)}
-  .portfolio-body .navbar #mode{position:absolute;left:12px;top:11px;margin:0;z-index:3}
-  .portfolio-body .navbar .folio-nav-brand{position:absolute;left:48px;top:14px;font-size:15px;z-index:3}
-  .portfolio-body .navbar .menu .menu-icon>svg{fill:var(--folio-text)}
-  .portfolio-body .navbar .menu input[type="checkbox"]:checked~.trigger{background-color:var(--folio-bg);color:var(--folio-text)}
-  .portfolio-body .navbar .trigger-container{flex-direction:column;gap:var(--folio-space-2)}
-  .portfolio-body .navbar .menu-link{font-size:17px;padding:6px 16px}
-  .portfolio-body .folio{padding-top:50px}
+  .portfolio-body .folio{padding-top:56px}
   .portfolio-body .folio-container{padding:0 var(--folio-space-5) var(--folio-space-12)}
   .portfolio-body .folio-hero{padding:var(--folio-space-8) 0 var(--folio-space-10)}
   .portfolio-body .folio-section{padding:var(--folio-space-10) 0}

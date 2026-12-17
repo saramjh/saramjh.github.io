@@ -1,20 +1,49 @@
 @use "../tokens" as *;
 
-// Reset some basic elements
-* {
-  -webkit-transition: background-color 75ms ease-in, border-color 75ms ease-in;
-  -moz-transition: background-color 75ms ease-in, border-color 75ms ease-in;
-  -ms-transition: background-color 75ms ease-in, border-color 75ms ease-in;
-  -o-transition: background-color 75ms ease-in, border-color 75ms ease-in;
-  transition: background-color 75ms ease-in, border-color 75ms ease-in;
+// Shared CSS Custom Properties (Single Source of Truth for Blog & Portfolio)
+:root {
+  --ej-bg: #{$white};
+  --ej-surface: #{$surface};
+  --ej-surface-muted: #{$surface-muted};
+  --ej-ink: #{$black};
+  --ej-ink-body: #{$text-base-color};
+  --ej-ink-muted: #{$gray};
+  --ej-accent: #{$text-link-blue};
+  --ej-accent-hover: #{$text-link-blue-active};
+  --ej-border: #{$light};
+  --ej-border-strong: #{$smoke};
+  --ej-serif: #{$serif-family};
+  --ej-sans: #{$sans-family};
+  --ej-mono: #{$mono-family};
+  --ej-radius-xs: #{$radius-xs};
+  --ej-radius-sm: #{$radius-sm};
+  --ej-radius-md: #{$radius-md};
+  --ej-wide: #{$wide-size};
+  color-scheme: light;
 }
 
-.notransition {
-  -webkit-transition: none;
-  -moz-transition: none; 
-  -ms-transition: none;
-  -o-transition: none;
-  transition: none;
+body[data-theme="dark"] {
+  --ej-bg: #{$dark-black};
+  --ej-surface: #{$dark-surface};
+  --ej-surface-muted: #{$dark-surface-muted};
+  --ej-ink: #{$dark-white};
+  --ej-ink-body: #{$dark-text-base-color};
+  --ej-ink-muted: #{$dark-gray};
+  --ej-accent: #{$dark-text-link-blue};
+  --ej-accent-hover: #{$dark-text-link-blue-active};
+  --ej-border: #{$dark-light};
+  --ej-border-strong: #{$dark-smoke};
+  color-scheme: dark;
+}
+
+// Restrained theme transition (no layout-property transitions)
+* {
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.notransition,
+.notransition * {
+  transition: none !important;
 }
 
 html {
@@ -43,7 +72,6 @@ figure {
   padding: 0;
 }
 
-// Basic styling
 body {
   min-height: 100vh;
   overflow-x: hidden;
@@ -53,15 +81,11 @@ body {
   font: $normal-weight #{$base-font-size}/#{$base-line-height} $sans-family;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
-  -webkit-font-feature-settings: "kern" 1;
-  -moz-font-feature-settings: "kern" 1;
-  -o-font-feature-settings: "kern" 1;
   font-feature-settings: "kern" 1;
   font-kerning: normal;
   box-sizing: border-box;
 }
 
-// Set `margin-bottom` to maintain vertical rhythm
 h1,
 h2,
 h3,
@@ -76,69 +100,62 @@ ol,
 dl,
 figure,
 %vertical-rhythm {
-  margin-top: $spacing-full - 20;
-  margin-bottom: $spacing-full - 20;
+  margin-top: $space-4;
+  margin-bottom: $space-4;
 }
 
-// strong | bold
 strong,
 b {
   font-weight: $bold-weight;
   color: $black;
 }
 
-// horizontal rule
 hr {
-  border-bottom: 0;
-  border-style: solid;
-  border-color: $light;
+  border: 0;
+  border-top: 1px solid $light;
+  margin: $space-8 0;
 }
 
-// kbd tag
 kbd {
-  -moz-border-radius: 3px;
-  -webkit-border-radius: 3px;
-  border: 1px solid $light;
-  border-radius: 2px;
+  border: 1px solid $smoke;
+  border-radius: $radius-xs;
+  background: $surface;
   color: $black;
   display: inline-block;
   font-size: $small-font-size;
   line-height: 1.4;
   font-family: $mono-family;
-  margin: 0 0.1em;
-  font-weight: $bold-weight;
-  padding: 0.01em 0.4em;
-  text-shadow: 0 1px 0 $white;
+  margin: 0 2px;
+  font-weight: $medium-weight;
+  padding: 1px 6px;
 }
 
-// Image
 img {
   max-width: 100%;
   height: auto;
   vertical-align: middle;
   -webkit-user-drag: none;
-  margin: 0 auto;
-  text-align: center;
 }
 
-// Figure
 figure {
   position: relative;
+  margin: $space-6 0;
 }
 
-// Image inside Figure tag
 figure > img {
   display: block;
-  position: relative;
+  border-radius: $radius-sm;
 }
 
-// Image caption
 figcaption {
-  font-size: 13px;
-  text-align: center;
+  font-size: $small-font-size;
+  color: $gray;
+  margin-top: $space-2;
+  text-align: left;
+  line-height: 1.5;
 }
 
-// List
+// Editorial lists
 ul {
   list-style: none;
   li {
@@ -146,13 +163,13 @@ ul {
     text-align: -webkit-match-parent;
   }
   li::before {
-    content: "\FE63";
+    content: "\2013";
     display: inline-block;
-    top: -1px;
     width: 1.2em;
     position: relative;
-    margin-left: -1.3em;
-    font-weight: 700;
+    margin-left: -1.25em;
+    color: $gray;
+    font-weight: $normal-weight;
   }
 }
 
@@ -163,15 +180,17 @@ ol {
     position: relative;
     counter-increment: li;
     &::before {
-      content: counter(li);
+      content: counter(li) ".";
       display: inline-block;
-      width: 1em;
-      margin-right: 0.5em;
-      margin-left: -1.6em;
+      width: 1.6em;
+      margin-right: 0.4em;
+      margin-left: -2em;
       text-align: right;
-      direction: rtl;
-      font-weight: $bold-weight;
+      font-family: $mono-family;
+      font-variant-numeric: tabular-nums;
+      font-weight: $medium-weight;
       font-size: $small-font-size;
+      color: $gray;
     }
   }
 }
@@ -179,25 +198,21 @@ ol {
 ul,
 ol {
   margin-top: 0;
-  margin-left: $spacing-full;
+  margin-left: $space-6;
 }
 
 li {
-  padding-bottom: 1px;
-  padding-top: 1px;
-
-  &:before {
-    color: $black;
-  }
+  padding-top: 2px;
+  padding-bottom: 2px;
 
   > ul,
   > ol {
-    margin-bottom: 2px;
-    margin-top: 0;
+    margin-bottom: $space-1;
+    margin-top: $space-1;
   }
 }
 
-// Headings
+// Editorial Headings — Display Serif with restrained weight 500
 h1,
 h2,
 h3,
@@ -205,18 +220,18 @@ h4,
 h5,
 h6 {
   color: $black;
-  font-weight: $bold-weight;
+  font-family: $serif-family;
+  font-weight: $medium-weight;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  scroll-margin-top: 80px;
+
   & + ul,
   & + ol {
-    margin-top: 10px;
-  }
-
-  @include media-query($on-mobile) {
-    scroll-margin-top: 65px;
+    margin-top: $space-3;
   }
 }
 
-// Headings with link
 h1 > a,
 h2 > a,
 h3 > a,
@@ -232,115 +247,117 @@ h6 > a {
   }
 }
 
-// Link
+// Links
 a {
   color: inherit;
   text-decoration-color: $smoke;
+  text-underline-offset: 0.2em;
 
   &:hover {
     color: $text-link-blue;
   }
 
-  &:focus {
-    outline: 3px solid rgba(0, 54, 199, 0.6);
-    outline-offset: 2px;
+  &:focus-visible {
+    outline: 2px solid $text-link-blue;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-// Del
-del {
-  color: inherit;
-}
-
-// Em
+del,
 em {
   color: inherit;
 }
 
-// Blockquotes
+// Editorial Left-Ruled Blockquote (replaces dated centered italic Klise quote)
 blockquote {
   color: $gray;
-  font-style: italic;
-  text-align: center;
+  font-style: normal;
+  text-align: left;
   opacity: 1;
-  border-top: 1px solid $light;
-  border-bottom: 1px solid $light;
-  padding: 10px;
-  margin-left: 10px;
-  margin-right: 10px;
+  border: 0;
+  border-left: 2px solid $text-link-blue;
+  padding: $space-2 0 $space-2 $space-5;
+  margin: $space-6 0;
   font-size: 1em;
+  line-height: 1.72;
+
+  > :first-child {
+    margin-top: 0;
+  }
 
   > :last-child {
     margin-bottom: 0;
-    margin-top: 0;
   }
 }
 
-// Wrapper
+// Unified Wrapper — 760px for standard pages, 1160px for home & article spreads
 .wrapper {
-  max-width: -webkit-calc(#{$narrow-size} - (#{$spacing-full} * 2));
-  max-width: calc(#{$narrow-size} - (#{$spacing-full} * 2));
+  max-width: $narrow-size;
   position: relative;
   margin-right: auto;
   margin-left: auto;
-  padding-right: $spacing-full;
-  padding-left: $spacing-full;
+  padding-right: $space-8;
+  padding-left: $space-8;
+  box-sizing: border-box;
+
+  &.wrapper--home,
+  &.wrapper--article {
+    max-width: $wide-size;
+  }
 
   @include media-query($on-mobile) {
-    max-width: -webkit-calc(#{$narrow-size} - (#{$spacing-full}));
-    max-width: calc(#{$narrow-size} - (#{$spacing-full}));
-    padding-right: $spacing-full - 10;
-    padding-left: $spacing-full - 10;
+    max-width: 100%;
+    padding-right: $space-5;
+    padding-left: $space-5;
 
     &.blurry {
       animation: 0.2s ease-in forwards blur;
-      -webkit-animation: 0.2s ease-in forwards blur;
     }
   }
 }
 
-// Underline
 u {
-  text-decoration-color: #d2c7c7;
+  text-decoration-color: $smoke;
 }
 
-// Small
 small {
   font-size: $small-font-size;
 }
 
-// Superscript
 sup {
-  border-radius: 10%;
   top: -3px;
   left: 2px;
-  font-size: small;
+  font-size: 0.78em;
   position: relative;
   margin-right: 2px;
 }
 
-// Table
+// Tables
 .overflow-table {
   overflow-x: auto;
 }
 
 table {
   width: 100%;
-  margin-top: $spacing-half;
+  margin: $space-6 0;
   border-collapse: collapse;
-  font-size: $small-font-size;
+  font-size: $medium-font-size;
 
   thead {
     font-weight: $bold-weight;
     color: $black;
-    border-bottom: 1px solid $light;
+    border-bottom: 1.5px solid $black;
   }
 
   th,
-  td,
-  tr {
-    border: 1px solid $light;
-    padding: 2px 7px;
+  td {
+    border-top: 1px solid $light;
+    border-bottom: 1px solid $light;
+    border-left: 0;
+    border-right: 0;
+    padding: $space-2 $space-3;
+    text-align: left;
   }
 }
 
@@ -353,18 +370,15 @@ table {
   clear: both;
 }
 
-// When mouse block a text set this color
 mark,
 ::selection {
-  background: #fffba0;
+  background: rgba(31, 78, 61, 0.16);
   color: $black;
 }
 
-// Github Gist clear border
 .gist {
   table {
     border: 0;
-
     tr,
     td {
       border: 0;

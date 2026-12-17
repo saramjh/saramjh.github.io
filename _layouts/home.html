@@ -3,117 +3,147 @@ layout: default
 home: true
 ---
 
-<section class="project-showcase" aria-labelledby="projects-heading">
-  <div class="project-showcase-heading">
-    <h2 id="projects-heading">{% if page.lang == 'ko' %}프로젝트와 서비스{% else %}Projects &amp; Services{% endif %}</h2>
-    <p>{% if page.lang == 'ko' %}직접 만든 프로젝트와 웹 도구, 실험을 살펴보세요.{% else %}Explore independent projects, tools, and experiments.{% endif %}</p>
-    <p class="home-language-switch">{% if page.lang == 'ko' %}<a href="/" hreflang="en-US" lang="en">Read in English</a>{% else %}<a href="/ko/" hreflang="ko" lang="ko">한국어로 보기</a>{% endif %}</p>
-  </div>
-  <nav aria-label="{% if page.lang == 'ko' %}프로젝트와 서비스{% else %}Projects and services{% endif %}">
-    <ul class="project-showcase-list">
-      <li>
-        <a class="project-showcase-link" href="https://koreaves.com/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/koreaves.png" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">KoreAves</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}한국의 새와 조류 기록을 출처와 함께 살펴보세요.{% else %}Explore South Korean birds and their records.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project-showcase-link" href="https://spoonie.kr/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/spoonie.png" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">Spoonie</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}레시피를 찾고 요리한 내용을 기록하세요.{% else %}Find recipes and keep a record of your cooking.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project-showcase-link" href="https://sigub.kr/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/sigub.png" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">Sigub</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}시급과 근무시간으로 급여를 계산하세요.{% else %}Calculate pay from your hourly rate and work hours.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project-showcase-link" href="/scratchLottery/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/scratch-lottery.svg" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">Scratch Lottery</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}스크래치 복권 시뮬레이터에서 당첨 확률을 살펴보세요.{% else %}Try a scratch-off simulator and explore the odds.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project-showcase-link" href="https://spaceatlasedu.org/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/space-atlas.svg" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">Space Atlas</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}상호작용 모델을 통해 우주 과학을 탐구하세요.{% else %}Explore space science through interactive models.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project-showcase-link" href="/richChecker/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/rich-kr.svg" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">Billionaire Lookalike · KR</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}한국 부자와의 얼굴 유사도를 비교하는 실험입니다.{% else %}A Korean-language face resemblance experiment.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project-showcase-link" href="/richChecker-us/">
-          <img class="project-showcase-icon" src="/assets/images/project-icons/rich-global.svg" alt="" width="40" height="40">
-          <span class="project-showcase-copy">
-            <span class="project-showcase-name">Billionaire Lookalike · Global</span>
-            <span class="project-showcase-description">{% if page.lang == 'ko' %}해외 인물과의 얼굴 유사도를 비교하는 버전입니다.{% else %}Explore the international face-matching edition.{% endif %}</span>
-          </span>
-          <span class="project-showcase-arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-  <p class="project-showcase-proof">
-    <a class="project-showcase-proof-link" data-recognition-locale="en" lang="en" href="/portfolio/recognition/">
-      Browse publications and resource listings <span aria-hidden="true">↗</span>
-    </a>
-    <a class="project-showcase-proof-link" data-recognition-locale="ko" lang="ko" hreflang="ko" href="/portfolio/recognition/ko/">
-      한국어로 외부 기록 보기 <span aria-hidden="true">↗</span>
-    </a>
-  </p>
-  <script src="/assets/js/home-recognition-selection.js" defer></script>
-</section>
+<div class="home-spread">
+  <section class="home-dispatches" aria-labelledby="recent-posts-heading">
+    <div class="home-dispatches-header">
+      <h2 class="posts-item-note" id="recent-posts-heading" aria-label="{% if page.lang == 'ko' %}최근 글{% else %}Recent Posts{% endif %}">{% if page.lang == 'ko' %}최근 글{% else %}Recent Posts{% endif %}</h2>
+      <p class="home-archive-search"><a href="{% if page.lang == 'ko' %}{{ '/ko/archive/' | relative_url }}{% else %}{{ '/archive/' | relative_url }}{% endif %}">{% if page.lang == 'ko' %}글·프로젝트 검색{% else %}Search articles and projects{% endif %}</a></p>
+    </div>
+    {%- assign recent_visible_limit = 20 -%}
+    {%- assign older_posts_start = recent_visible_limit | plus: 1 -%}
+    {%- assign home_posts = site.posts -%}
+    {%- if page.lang == 'ko' -%}
+    {%- assign home_posts = site.posts | where: 'lang', 'ko' -%}
+    {%- endif -%}
+    {%- for post in home_posts limit: site.number_of_posts -%}
+    {%- if forloop.index == older_posts_start -%}
+    <details class="older-posts-disclosure">
+      {% if page.lang == 'ko' %}<summary>이전 글 더 보기</summary>{% else %}<summary>Show older posts</summary>{% endif %}
+    {%- endif -%}
+    <article class="post-item">
+      <span class="post-item-date">{% if page.lang == 'ko' %}{{ post.date | date: "%Y.%m.%d" }}{% else %}{{ post.date | date: "%b %d, %Y" }}{% endif %}</span>
+      <h3 class="post-item-title">
+        <a href="{{ post.url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</a>
+      </h3>
+    </article>
+    {%- if forloop.last and forloop.index > recent_visible_limit -%}
+    </details>
+    {%- endif -%}
+    {%- endfor -%}
+  </section>
 
-<h2 class="posts-item-note" aria-label="{% if page.lang == 'ko' %}최근 글{% else %}Recent Posts{% endif %}">{% if page.lang == 'ko' %}최근 글{% else %}Recent Posts{% endif %}</h2>
-<p class="home-archive-search"><a href="{% if page.lang == 'ko' %}{{ '/ko/archive/' | relative_url }}{% else %}{{ '/archive/' | relative_url }}{% endif %}">{% if page.lang == 'ko' %}글·프로젝트 검색{% else %}Search articles and projects{% endif %}</a></p>
-{%- assign recent_visible_limit = 20 -%}
-{%- assign older_posts_start = recent_visible_limit | plus: 1 -%}
-{%- assign home_posts = site.posts -%}
-{%- if page.lang == 'ko' -%}
-{%- assign home_posts = site.posts | where: 'lang', 'ko' -%}
-{%- endif -%}
-{%- for post in home_posts limit: site.number_of_posts -%}
-{%- if forloop.index == older_posts_start -%}
-<details class="older-posts-disclosure">
-  {% if page.lang == 'ko' %}<summary>이전 글 더 보기</summary>{% else %}<summary>Show older posts</summary>{% endif %}
-{%- endif -%}
-<article class="post-item">
-  <span class="post-item-date">{% if page.lang == 'ko' %}{{ post.date | date: "%Y.%m.%d" }}{% else %}{{ post.date | date: "%b %d, %Y" }}{% endif %}</span>
-  <h3 class="post-item-title">
-    <a href="{{ post.url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</a>
-  </h3>
-</article>
-{%- if forloop.last and forloop.index > recent_visible_limit -%}
-</details>
-{%- endif -%}
-{%- endfor -%}
+  <section class="project-showcase" aria-labelledby="projects-heading">
+    <div class="project-showcase-heading">
+      <div class="project-showcase-heading-top">
+        <h2 id="projects-heading">{% if page.lang == 'ko' %}프로젝트와 서비스{% else %}Projects &amp; Services{% endif %}</h2>
+        <p class="home-language-switch">{% if page.lang == 'ko' %}<a href="/" hreflang="en-US" lang="en">Read in English</a>{% else %}<a href="/ko/" hreflang="ko" lang="ko">한국어로 보기</a>{% endif %}</p>
+      </div>
+      <p>{% if page.lang == 'ko' %}직접 만든 프로젝트와 웹 도구, 실험을 살펴보세요.{% else %}Explore independent projects, tools, and experiments.{% endif %}</p>
+    </div>
+
+    <div class="home-featured-plates">
+      <a class="home-plate" href="/portfolio/koreaves/">
+        <span class="home-plate-frame">
+          <img src="/assets/images/portfolio/koreaves-desktop.jpg" alt="{% if page.lang == 'ko' %}KoreAves 한국 조류 근거 도감 화면{% else %}KoreAves Korean bird evidence atlas interface{% endif %}" width="1440" height="900" loading="eager" decoding="async">
+        </span>
+        <span class="home-plate-meta">
+          <span class="home-plate-title">KoreAves</span>
+          <span class="home-plate-role">{% if page.lang == 'ko' %}조류 근거 도감 · 케이스 보기{% else %}Bird atlas · Case study{% endif %}</span>
+        </span>
+      </a>
+      <a class="home-plate" href="/portfolio/space-atlas/">
+        <span class="home-plate-frame">
+          <img src="/assets/images/portfolio/space-atlas-desktop.jpg" alt="{% if page.lang == 'ko' %}Space Atlas 태양계 3D 학습 모델 화면{% else %}Space Atlas interactive solar system model interface{% endif %}" width="1440" height="900" loading="lazy" decoding="async">
+        </span>
+        <span class="home-plate-meta">
+          <span class="home-plate-title">Space Atlas</span>
+          <span class="home-plate-role">{% if page.lang == 'ko' %}천문 학습 모델 · 케이스 보기{% else %}Astronomy models · Case study{% endif %}</span>
+        </span>
+      </a>
+    </div>
+
+    <nav aria-label="{% if page.lang == 'ko' %}프로젝트와 서비스{% else %}Projects and services{% endif %}">
+      <ul class="project-showcase-list">
+        <li>
+          <a class="project-showcase-link" href="https://koreaves.com/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/koreaves.png" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">KoreAves</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}한국의 새와 조류 기록을 출처와 함께 살펴보세요.{% else %}Explore South Korean birds and their records.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project-showcase-link" href="https://spoonie.kr/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/spoonie.png" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">Spoonie</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}레시피를 찾고 요리한 내용을 기록하세요.{% else %}Find recipes and keep a record of your cooking.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project-showcase-link" href="https://sigub.kr/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/sigub.png" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">Sigub</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}시급과 근무시간으로 급여를 계산하세요.{% else %}Calculate pay from your hourly rate and work hours.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project-showcase-link" href="/scratchLottery/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/scratch-lottery.svg" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">Scratch Lottery</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}스크래치 복권 시뮬레이터에서 당첨 확률을 살펴보세요.{% else %}Try a scratch-off simulator and explore the odds.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project-showcase-link" href="https://spaceatlasedu.org/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/space-atlas.svg" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">Space Atlas</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}상호작용 모델을 통해 우주 과학을 탐구하세요.{% else %}Explore space science through interactive models.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project-showcase-link" href="/richChecker/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/rich-kr.svg" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">Billionaire Lookalike · KR</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}한국 부자와의 얼굴 유사도를 비교하는 실험입니다.{% else %}A Korean-language face resemblance experiment.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project-showcase-link" href="/richChecker-us/">
+            <img class="project-showcase-icon" src="/assets/images/project-icons/rich-global.svg" alt="" width="40" height="40">
+            <span class="project-showcase-copy">
+              <span class="project-showcase-name">Billionaire Lookalike · Global</span>
+              <span class="project-showcase-description">{% if page.lang == 'ko' %}해외 인물과의 얼굴 유사도를 비교하는 버전입니다.{% else %}Explore the international face-matching edition.{% endif %}</span>
+            </span>
+            <span class="project-showcase-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p class="project-showcase-proof">
+      <a class="project-showcase-proof-link" data-recognition-locale="en" lang="en" href="/portfolio/recognition/">
+        Browse publications and resource listings <span aria-hidden="true">↗</span>
+      </a>
+      <a class="project-showcase-proof-link" data-recognition-locale="ko" lang="ko" hreflang="ko" href="/portfolio/recognition/ko/">
+        한국어로 외부 기록 보기 <span aria-hidden="true">↗</span>
+      </a>
+    </p>
+    <script src="/assets/js/home-recognition-selection.js" defer></script>
+  </section>
+</div>

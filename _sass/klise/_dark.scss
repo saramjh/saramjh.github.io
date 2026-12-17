@@ -1,6 +1,6 @@
 @use "../tokens" as *;
 
-// Keep the keyboard bypass legible in the original dark palette.
+// Dark Theme — Warm Editorial Charcoal (#161513 / #f0ece3 / #7eb8a2)
 body[data-theme="dark"] .site-skip-link {
   background: $dark-white;
   color: $dark-black;
@@ -14,7 +14,6 @@ body[data-theme="dark"] {
   color: $dark-text-base-color;
   background-color: $dark-black;
 
-  // Heading
   h1,
   h2,
   h3,
@@ -24,24 +23,23 @@ body[data-theme="dark"] {
     color: $dark-white;
   }
 
-  // Table
   table {
     thead {
       color: $dark-white;
-      border-color: $dark-light;
+      border-color: $dark-white;
     }
 
     th,
-    td,
-    tr {
+    td {
       border-color: $dark-light;
     }
   }
 
-  // Post
-  .page-content {
+  .page-content,
+  .wrapper--article main {
     a {
       color: $dark-text-link-blue;
+      text-decoration-color: rgba(126, 184, 162, 0.35);
 
       &:hover,
       &:active,
@@ -50,74 +48,168 @@ body[data-theme="dark"] {
       }
     }
 
-    h3 {
-      border-color: $dark-light;
-    }
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
+      color: $dark-white;
       .anchor-head {
         color: $dark-text-link-blue;
       }
     }
+
+    .related-posts a {
+      color: $dark-white;
+
+      &:hover {
+        color: $dark-text-link-blue;
+      }
+    }
+
+    .article-tag-link {
+      color: $dark-gray;
+    }
   }
 
-  // Syntax & Code Blocks
   code {
     &.highlighter-rouge,
     p &,
     li &,
     td &,
     blockquote & {
-      background-color: rgba(255, 255, 255, 0.08);
-      color: #ff9da4;
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-  }
-
-  pre.highlight, pre {
-    background-color: #1c202a;
-    color: #e6edf3;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-
-    > code {
-      background: transparent !important;
-      color: #e6edf3;
-    }
-  }
-
-  // kbd tag
-  kbd {
-    border-color: $dark-light;
-    color: $dark-white;
-    text-shadow: 0 1px 0 $dark-black;
-  }
-
-  // horizontal rule
-  hr {
-    border-color: $dark-light;
-  }
-
-  // Post Meta
-  .post-meta {
-    color: $dark-gray;
-
-    time {
-      &::after {
-        background-color: $dark-light;
-      }
-    }
-
-    span[itemprop="author"] {
+      background-color: $dark-surface-muted;
+      color: $dark-text-link-blue;
       border-color: $dark-light;
     }
   }
 
-  // Link
+  pre.highlight,
+  pre {
+    background-color: $dark-surface;
+    color: $dark-white;
+    border-color: $dark-light;
+
+    > code {
+      background: transparent !important;
+      color: $dark-white;
+    }
+  }
+
+  // Warm charcoal dark syntax highlighting
+  .highlight,
+  .highlight .w { color: $dark-white; }
+  .highlight .c,
+  .highlight .cd,
+  .highlight .cm,
+  .highlight .c1,
+  .highlight .cs { color: $dark-gray; }
+  .highlight .k,
+  .highlight .kn,
+  .highlight .kp,
+  .highlight .kr,
+  .highlight .kv,
+  .highlight .kd,
+  .highlight .nt,
+  .highlight .cp { color: $dark-text-link-blue; }
+  .highlight .o,
+  .highlight .ow,
+  .highlight .p,
+  .highlight .pi { color: $dark-text-base-color; }
+  .highlight .s,
+  .highlight .sb,
+  .highlight .sc,
+  .highlight .sd,
+  .highlight .s2,
+  .highlight .sh,
+  .highlight .sx,
+  .highlight .s1,
+  .highlight .si,
+  .highlight .sr,
+  .highlight .na { color: #c7d18c; }
+  .highlight .kc,
+  .highlight .no,
+  .highlight .m,
+  .highlight .mf,
+  .highlight .mh,
+  .highlight .mi,
+  .highlight .il,
+  .highlight .mo,
+  .highlight .mb,
+  .highlight .mx,
+  .highlight .se { color: #e2b483; }
+  .highlight .kt,
+  .highlight .nc,
+  .highlight .nn,
+  .highlight .ss { color: #9bc0d9; }
+
+  kbd {
+    border-color: $dark-smoke;
+    background: $dark-surface;
+    color: $dark-white;
+  }
+
+  hr,
+  .header,
+  .article-masthead,
+  .author,
+  .related-posts,
+  .footer,
+  .older-posts-disclosure {
+    border-color: $dark-light;
+  }
+
+  .author {
+    .author-avatar {
+      border-color: $dark-light;
+      background-color: $dark-surface-muted;
+    }
+    .author-name { color: $dark-white; }
+    .author-bio { color: $dark-gray; }
+  }
+
+  .home-plate {
+    color: $dark-white;
+    &:hover .home-plate-title { color: $dark-text-link-blue; }
+    &:hover .home-plate-frame { border-color: $dark-smoke; }
+  }
+  .home-plate-frame {
+    background: $dark-surface;
+    border-color: $dark-light;
+  }
+  .home-plate-title { color: $dark-white; }
+  .home-plate-role { color: $dark-gray; }
+
+  .post-meta,
+  .article-meta-row,
+  .article-date {
+    color: $dark-gray;
+  }
+
+  .article-margin-rail {
+    border-color: $dark-light;
+  }
+  .rail-block {
+    border-color: $dark-light;
+    &.rail-edition { border-top-color: $dark-white; }
+  }
+  .rail-label { color: $dark-white; }
+  .rail-note { color: $dark-gray; }
+  .rail-link {
+    color: $dark-text-link-blue;
+    border-bottom-color: rgba(126, 184, 162, 0.4);
+    &:hover { color: $dark-text-link-blue-active; }
+  }
+  .article-toc-list {
+    border-left-color: $dark-light;
+    a {
+      color: $dark-gray;
+      &:hover,
+      &.is-active { color: $dark-white; }
+    }
+  }
+
   a {
     color: inherit;
     text-decoration-color: $dark-smoke;
@@ -126,105 +218,120 @@ body[data-theme="dark"] {
       color: $dark-text-link-blue;
     }
 
-    &:focus {
-      outline-color: rgba(255, 82, 119, 0.6);
+    &:focus-visible {
+      outline-color: $dark-text-link-blue;
     }
   }
 
-  // List
-  li {
-    &:before {
-      color: $dark-white;
-    }
+  ul li::before,
+  ol li::before {
+    color: $dark-gray;
   }
 
-  // Blockquote
   blockquote {
     color: $dark-gray;
-    opacity: 1;
-    border-color: $dark-light;
+    border-left-color: $dark-text-link-blue;
   }
 
-  // Strong, Bold
   strong,
   b {
     color: $dark-white;
   }
 
-  // Navbar
+  mark,
+  ::selection {
+    background: rgba(126, 184, 162, 0.24);
+    color: $dark-white;
+  }
+
+  // Masthead Navbar
   .navbar {
-    border-color: $dark-light;
     .menu {
+      border-bottom-color: $dark-smoke;
+
+      .site-nav-brand,
+      .folio-nav-brand {
+        color: $dark-white;
+        &:hover { color: $dark-text-link-blue; }
+      }
+
       #mode {
-        .mode-sunny {
-          display: block;
-        }
-        .mode-moon {
-          display: none;
-        }
+        &:hover { background-color: $dark-surface-muted; }
+        &:focus-visible { outline-color: $dark-text-link-blue; }
+        .mode-sunny { display: block; }
+        .mode-moon { display: none; }
       }
 
       .menu-link {
-        color: $dark-white;
+        color: $dark-gray;
+        &:hover { color: $dark-white; }
+        &.active {
+          color: $dark-white;
+          border-bottom-color: $dark-text-link-blue;
+        }
       }
+
       @include media-query($on-mobile) {
         background-color: $dark-black;
-        border-color: $dark-light;
+        border-bottom-color: $dark-light;
 
         .menu-trigger:focus-visible + label .menu-icon {
           outline-color: $dark-white;
         }
 
-        .menu-icon {
-          > svg {
-            fill: $dark-white;
-          }
+        .menu-icon > svg {
+          fill: $dark-white;
         }
 
         input[type="checkbox"]:checked ~ .trigger {
           background: $dark-black;
         }
-      }
-    }
-  }
 
-  // Post Item
-  .post-item {
-    &:not(:first-child) {
-      border-color: $dark-light;
-    }
-
-    .post-item-date {
-      color: $dark-white;
-    }
-    .post-item-title {
-      a {
-        color: $dark-text-base-color;
-
-        &:hover,
-        &focus {
+        .menu-link {
           color: $dark-white;
         }
       }
     }
   }
 
-  // Post Navigation
+  .posts-item-note {
+    color: $dark-white;
+  }
+
+  .home-archive-search a,
+  .older-posts-disclosure > summary {
+    color: $dark-text-link-blue;
+  }
+
+  .post-item {
+    border-color: $dark-light;
+
+    .post-item-date {
+      color: $dark-gray;
+    }
+
+    .post-item-title a {
+      color: $dark-white;
+
+      &:hover,
+      &:focus {
+        color: $dark-text-link-blue;
+      }
+    }
+  }
+
   .post-nav {
     border-color: $dark-light;
 
     .post-nav-item {
-      font-weight: $bold-weight;
-
       .post-title {
         color: $dark-white;
-        opacity: 0.9;
       }
 
       &:hover,
       &:focus {
         .post-title {
-          color: $dark-text-link-blue-active;
+          color: $dark-text-link-blue;
         }
       }
 
@@ -240,40 +347,30 @@ body[data-theme="dark"] {
     }
   }
 
-  // Footer
   .footer {
-    span.footer_item {
-      color: $dark-white;
-    }
-    a.footer_item:not(:last-child) {
-      color: $dark-white;
-    }
+    span.footer_item,
+    a.footer_item,
     .footer_copyright {
       color: $dark-gray;
-      opacity: 1;
+    }
+    a.footer_item:hover {
+      color: $dark-white;
     }
   }
 
-  // 404 Page
   .not-found {
-    .title {
-      color: $dark-white;
-      text-shadow: 1px 0px 0px $dark-text-link-blue;
-    }
-    .phrase {
-      color: $dark-text-base-color;
-    }
-    .solution {
-      color: $dark-text-link-blue;
-    }
-    .solution:hover {
-      color: $dark-text-link-blue-active;
-    }
-  }  
+    .title { color: $dark-white; }
+    .phrase { color: $dark-text-base-color; }
+    .solution { color: $dark-text-link-blue; }
+    .solution:hover { color: $dark-text-link-blue-active; }
+  }
 
   .search-article {
+    label[for="search-input"] { color: $dark-gray; }
     input[type="search"] {
-      color: $dark-text-base-color;
+      color: $dark-white;
+      background-color: $dark-surface;
+      border-color: $dark-smoke;
       &:focus-visible {
         outline-color: $dark-text-link-blue;
       }
@@ -282,9 +379,28 @@ body[data-theme="dark"] {
       }
     }
   }
+
+  #search-more-articles,
+  .tag-topic-show-all,
+  .tag-topic-filter input,
+  .archive-tags .tag-item {
+    background-color: $dark-surface;
+    border-color: $dark-smoke;
+    color: $dark-white;
+  }
+
+  .epson-reader-routes {
+    background: $dark-surface;
+    border-color: $dark-light;
+  }
+  .epson-reader-route-grid a {
+    border-color: $dark-light;
+    color: $dark-white;
+    span { color: $dark-gray; }
+    &:hover { background: $dark-surface-muted; border-color: $dark-smoke; }
+  }
 }
 
-// Product links stay visible in the explicitly selected dark palette.
 body[data-theme="dark"] {
   .article-live-demo {
     border-left-color: $dark-text-link-blue;
@@ -297,11 +413,16 @@ body[data-theme="dark"] {
       outline-color: $dark-text-link-blue;
     }
   }
+
+  .article-live-demo-note {
+    color: $dark-gray;
+  }
 }
 
-// Home project directory retains clear contrast in the dark palette.
 body[data-theme="dark"] {
   .project-showcase {
+    border-color: $dark-light;
+
     .project-showcase-heading {
       h2 { color: $dark-white; }
       p { color: $dark-gray; }
@@ -315,15 +436,19 @@ body[data-theme="dark"] {
       }
     }
 
+    .project-showcase-list {
+      border-color: $dark-light;
+    }
+
     .project-showcase-link {
       color: $dark-white;
-      background-color: $dark-light;
-      border-color: $dark-smoke;
+      background-color: transparent;
+      border-color: $dark-light;
 
       &:hover {
-        color: $dark-white;
-        background-color: rgba(255, 255, 255, 0.07);
-        border-color: $dark-gray;
+        color: $dark-text-link-blue;
+        background-color: $dark-surface;
+        border-color: $dark-smoke;
       }
 
       &:focus-visible {
@@ -345,12 +470,11 @@ body[data-theme="dark"] {
 
     .project-showcase-description,
     .project-showcase-arrow {
-      color: #aeb6bf;
+      color: $dark-gray;
     }
   }
 }
 
-// Related-reading metadata needs the original dark palette, not light gray.
 body[data-theme="dark"] .related-posts .related-post-date {
   color: $dark-gray;
 }
