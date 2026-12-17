@@ -39,6 +39,13 @@ Browser-based AI agents have session boundaries, mutable external state, and act
 
 An evolving set of local orchestration tools and experiments for keeping multiple project agents separated while tracking progress and recovering context between browser sessions.
 
+## How the orchestration loop works
+
+1. **Control & policy gate (`Session Supervisor`)**: Dispatches work per project lane with separate account boundaries, bounded retries, deduplication checks, and opt-out enforcement—without locking unrelated projects when one lane pauses.
+2. **Isolated project lanes**: Five specialist workers (`Ave`, `Orion`, `Soy`, `Riff`, and `Dev`) operate in separate scopes so context, assets, and actions for one product never leak into another.
+3. **Execution & verification boundary (`Playwright` · `MCP`)**: Each step observes live DOM or repository state, executes a scoped action, and verifies the external outcome independently instead of treating a model's requested action as proof of completion.
+4. **Persistent execution ledger (`SQLite` · checkpoints)**: Stores resumable state, externally confirmed receipts, and handoff records. On the next cycle or after a session reset, the supervisor recovers from current code, Git state, and verified receipts before accepting stale chat memory.
+
 ## Engineering decisions
 
 - Separate account identity, project scope, and execution authority.

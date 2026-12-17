@@ -5,7 +5,15 @@ layout: compress
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 {% include header.html %}
 <body data-theme="{{ site.mode }}" class="portfolio-body notransition">
-  <script>try{if(localStorage.getItem('theme')==='light')document.body.removeAttribute('data-theme')}catch(e){}</script>
+  <script>
+    (function(){
+      var b=document.body,d=b.getAttribute("data-theme"),s=null;
+      try{s=localStorage.getItem("theme")}catch(_){}
+      if(s==="dark"){b.setAttribute("data-theme","dark")}
+      else if(s==="light"){b.removeAttribute("data-theme")}
+      else{try{localStorage.setItem("theme",d)}catch(_){}}
+    })();
+  </script>
   {% assign portfolio_lang = page.lang | default: site.lang | default: 'en' %}
   <a class="folio-skip-link" href="#main-content">{% if portfolio_lang == 'ko' or portfolio_lang == 'ko-KR' %}본문으로 건너뛰기{% else %}Skip to main content{% endif %}</a>
   {% include navbar.html %}

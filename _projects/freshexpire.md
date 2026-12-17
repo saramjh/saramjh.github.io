@@ -18,8 +18,8 @@ archive_search_terms:
   - '유통기한'
   - '식품 회수공고'
   - '식품 보관'
-image: /assets/images/dev/freshexpire-evidence-flow-en.png
-image_alt: Original FreshExpire information-flow diagram showing a product label, storage conditions and an official recall-notice check; not a user screenshot
+image: /assets/images/portfolio/freshexpire-desktop.jpg
+image_alt: Screenshot of the FreshExpire Korean food-date and recall lookup homepage
 site_url: https://freshexpire.com/ko/
 writing_url: /freshexpire-source-first-food-lookup-en/
 status: Publicly available
@@ -37,7 +37,7 @@ An expiry-date search result is incomplete without the original product label an
 
 I built FreshExpire (먹어도?) as a Korean-language food lookup with individual food routes and a separate recall-notice search. The first-party [development record](/freshexpire-source-first-food-lookup-en/) documented 100 publicly linked food entries on December 10, 2026 and explains how the pages preserve source and storage-condition context.
 
-The interface offers three different checks: inspect a food entry, read the conditions and scope of its references, and follow an official recall notice when relevant. The source-linked workflow is illustrated above; it is not a demonstration of a food-safety prediction model.
+The interface offers three different checks: inspect a food entry, read the conditions and scope of its references, and follow an official recall notice when relevant. The homepage shown above connects food lookup entries with separate recall and storage checks; it is not a demonstration of a food-safety prediction model.
 
 ## Public evidence and limits
 

@@ -1,54 +1,177 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="t d">
   <title id="t">Five specialist worker lanes under a Session Supervisor</title>
-  <desc id="d">A conceptual diagram of a local supervisor coordinating five separate project workers: Ave for KoreAves, Orion for Space Atlas, Soy for Spoonie, Riff for Social Relations Lab, and Dev for Maker Log. A persistent execution ledger is shown below. This is not a live runtime status display.</desc>
+  <desc id="d">A conceptual orchestration diagram showing a local Session Supervisor coordinating five isolated project workers (Ave for KoreAves, Orion for Space Atlas, Soy for Spoonie, Riff for Social Relations Lab, and Dev for Maker Log) through a Playwright and MCP runtime into a persistent execution ledger with a checkpoint recovery and deduplication feedback loop. This is not a live runtime status display.</desc>
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#303e64"/><stop offset="1" stop-color="#151c2e"/>
-    </linearGradient>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#70788d"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#ff5277"/>
+    </marker>
   </defs>
-  <rect width="1200" height="750" fill="#141927"/>
-  <path d="M600 284V352 M136 352H1064 M136 352V401 M368 352V401 M600 352V401 M832 352V401 M1064 352V401 M600 544V581" stroke="#a8baed" stroke-opacity=".78" stroke-width="3" fill="none"/>
-  <rect x="377" y="102" width="446" height="182" rx="16" fill="url(#g)" stroke="#a6b9ed" stroke-width="2"/>
-  <g fill="#f1f4fb" font-family="Arial,sans-serif" text-anchor="middle">
-    <text x="600" y="169" font-size="24" fill="#b8c8f9">LOCAL OPERATIONS</text>
-    <text x="600" y="215" font-size="39" font-weight="bold">Session Supervisor</text>
-    <text x="600" y="254" font-size="17" fill="#c1cff2">Separate accounts · original receipts</text>
+
+  <!-- Canvas aligned with parent Klise dark ink (#131418) -->
+  <rect width="1200" height="750" fill="#131418"/>
+  <rect width="1200" height="750" fill="url(#dot-grid)"/>
+
+  <!-- Top architectural header bar -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9098a6">
+    <text x="44" y="44" letter-spacing="0.4">LOCAL ORCHESTRATION · ARCHITECTURE SCHEMATIC</text>
+    <text x="1156" y="44" text-anchor="end">Conceptual model · No private credentials or live telemetry</text>
   </g>
-  <g fill="#f0f2fb" text-anchor="middle" font-family="Arial,sans-serif">
+  <line x1="44" y1="60" x2="1156" y2="60" stroke="#262934" stroke-width="1"/>
+
+  <!-- Left recovery feedback loop: Persistent execution ledger -> Session Supervisor -->
+  <path d="M92 648 H24 V142 H80" fill="none" stroke="#ff5277" stroke-opacity="0.72" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-accent)"/>
+  <g transform="translate(18, 410) rotate(-90)">
+    <text x="0" y="0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#ff5277" letter-spacing="0.5">CHECKPOINT RECOVERY &amp; DEDUP LOOP</text>
+  </g>
+
+  <!-- Layer 01: Control Plane — Session Supervisor -->
+  <g>
+    <rect x="88" y="82" width="1068" height="122" rx="12" fill="#1a1c23" stroke="#343948" stroke-width="1.5"/>
+    <rect x="88" y="82" width="4" height="122" rx="2" fill="#ff5277"/>
+
+    <text x="114" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#ff5277" letter-spacing="0.5">01 · CONTROL &amp; POLICY GATE</text>
+    <text x="114" y="148" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#eaeaea" letter-spacing="-0.5">Session Supervisor</text>
+    <text x="114" y="178" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#c5c8d1">Per-project authority, opt-out checks, and clean handoffs across browser resets.</text>
+
+    <!-- Policy guards on right -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#c5c8d1">
+      <rect x="780" y="102" width="166" height="30" rx="6" fill="#131418" stroke="#2c3140"/>
+      <text x="863" y="121" text-anchor="middle">No global locks</text>
+
+      <rect x="958" y="102" width="174" height="30" rx="6" fill="#131418" stroke="#2c3140"/>
+      <text x="1045" y="121" text-anchor="middle">Action deduplication</text>
+
+      <rect x="780" y="142" width="166" height="30" rx="6" fill="#131418" stroke="#2c3140"/>
+      <text x="863" y="161" text-anchor="middle">Account isolation</text>
+
+      <rect x="958" y="142" width="174" height="30" rx="6" fill="#131418" stroke="#2c3140"/>
+      <text x="1045" y="161" text-anchor="middle">Bounded retries</text>
+    </g>
+  </g>
+
+  <!-- Dispatch bus: Supervisor -> 5 isolated worker lanes -->
+  <text x="88" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6">02 · FIVE ISOLATED WORKER LANES (SEPARATE SCOPE · OWN CONTEXT)</text>
+  <g stroke="#525a70" stroke-width="1.5" fill="none">
+    <path d="M622 204 V240"/>
+    <path d="M188 240 H1056"/>
+    <path d="M188 240 V266" marker-end="url(#arrow-muted)"/>
+    <path d="M405 240 V266" marker-end="url(#arrow-muted)"/>
+    <path d="M622 240 V266" marker-end="url(#arrow-muted)"/>
+    <path d="M839 240 V266" marker-end="url(#arrow-muted)"/>
+    <path d="M1056 240 V266" marker-end="url(#arrow-muted)"/>
+  </g>
+  <circle cx="622" cy="204" r="4" fill="#131418" stroke="#9098a6" stroke-width="1.5"/>
+
+  <!-- Layer 02: Five specialist workers (198x152 each, 19.5px gap, spanning 88..1156) -->
   <g data-worker="ave">
-    <rect x="26" y="401" width="220" height="143" rx="12" fill="#252f47" stroke="#8295c4" stroke-width="2"/>
-    <text x="136" y="442" font-size="30" font-weight="bold">Ave</text>
-    <text x="136" y="477" font-size="21">KoreAves</text>
-    <text x="136" y="511" font-size="16" fill="#c1cff2">Bird evidence</text>
+    <rect x="88" y="270" width="198" height="152" rx="10" fill="#1a1c23" stroke="#2c3140" stroke-width="1.25"/>
+    <rect x="104" y="270" width="40" height="3" rx="1.5" fill="#3d9970"/>
+    <text x="106" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6">W-01</text>
+    <text x="106" y="332" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#eaeaea">Ave</text>
+    <text x="106" y="356" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500" fill="#c5c8d1">KoreAves</text>
+    <line x1="106" y1="376" x2="268" y2="376" stroke="#262934" stroke-width="1"/>
+    <text x="106" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9098a6">Bird evidence</text>
   </g>
+
   <g data-worker="orion">
-    <rect x="258" y="401" width="220" height="143" rx="12" fill="#252f47" stroke="#8295c4" stroke-width="2"/>
-    <text x="368" y="442" font-size="30" font-weight="bold">Orion</text>
-    <text x="368" y="477" font-size="21">Space Atlas</text>
-    <text x="368" y="511" font-size="16" fill="#c1cff2">Science education</text>
+    <rect x="305" y="270" width="198" height="152" rx="10" fill="#1a1c23" stroke="#2c3140" stroke-width="1.25"/>
+    <rect x="321" y="270" width="40" height="3" rx="1.5" fill="#d99343"/>
+    <text x="323" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6">W-02</text>
+    <text x="323" y="332" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#eaeaea">Orion</text>
+    <text x="323" y="356" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500" fill="#c5c8d1">Space Atlas</text>
+    <line x1="323" y1="376" x2="485" y2="376" stroke="#262934" stroke-width="1"/>
+    <text x="323" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9098a6">Science education</text>
   </g>
+
   <g data-worker="soy">
-    <rect x="490" y="401" width="220" height="143" rx="12" fill="#252f47" stroke="#8295c4" stroke-width="2"/>
-    <text x="600" y="442" font-size="30" font-weight="bold">Soy</text>
-    <text x="600" y="477" font-size="21">Spoonie</text>
-    <text x="600" y="511" font-size="16" fill="#c1cff2">Recipe community</text>
+    <rect x="522" y="270" width="198" height="152" rx="10" fill="#1a1c23" stroke="#2c3140" stroke-width="1.25"/>
+    <rect x="538" y="270" width="40" height="3" rx="1.5" fill="#e07a5f"/>
+    <text x="540" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6">W-03</text>
+    <text x="540" y="332" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#eaeaea">Soy</text>
+    <text x="540" y="356" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500" fill="#c5c8d1">Spoonie</text>
+    <line x1="540" y1="376" x2="702" y2="376" stroke="#262934" stroke-width="1"/>
+    <text x="540" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9098a6">Recipe community</text>
   </g>
+
   <g data-worker="riff">
-    <rect x="722" y="401" width="220" height="143" rx="12" fill="#252f47" stroke="#8295c4" stroke-width="2"/>
-    <text x="832" y="442" font-size="30" font-weight="bold">Riff</text>
-    <text x="832" y="477" font-size="18">Social Relations Lab</text>
-    <text x="832" y="511" font-size="16" fill="#c1cff2">Audience relations</text>
+    <rect x="739" y="270" width="198" height="152" rx="10" fill="#1a1c23" stroke="#2c3140" stroke-width="1.25"/>
+    <rect x="755" y="270" width="40" height="3" rx="1.5" fill="#6ea8da"/>
+    <text x="757" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6">W-04</text>
+    <text x="757" y="332" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#eaeaea">Riff</text>
+    <text x="757" y="356" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#c5c8d1">Social Relations Lab</text>
+    <line x1="757" y1="376" x2="919" y2="376" stroke="#262934" stroke-width="1"/>
+    <text x="757" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9098a6">Audience relations</text>
   </g>
+
   <g data-worker="dev">
-    <rect x="954" y="401" width="220" height="143" rx="12" fill="#252f47" stroke="#8295c4" stroke-width="2"/>
-    <text x="1064" y="442" font-size="30" font-weight="bold">Dev</text>
-    <text x="1064" y="477" font-size="21">Maker Log</text>
-    <text x="1064" y="511" font-size="16" fill="#c1cff2">Engineering writing</text>
+    <rect x="956" y="270" width="200" height="152" rx="10" fill="#1a1c23" stroke="#2c3140" stroke-width="1.25"/>
+    <rect x="972" y="270" width="40" height="3" rx="1.5" fill="#ff5277"/>
+    <text x="974" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6">W-05</text>
+    <text x="974" y="332" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#eaeaea">Dev</text>
+    <text x="974" y="356" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500" fill="#c5c8d1">Maker Log</text>
+    <line x1="974" y1="376" x2="1136" y2="376" stroke="#262934" stroke-width="1"/>
+    <text x="974" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9098a6">Engineering writing</text>
   </g>
+
+  <!-- Convergence bus: 5 Workers -> Runtime Execution Gate -->
+  <g stroke="#525a70" stroke-width="1.5" fill="none">
+    <path d="M188 422 V446"/>
+    <path d="M405 422 V446"/>
+    <path d="M622 422 V466" marker-end="url(#arrow-muted)"/>
+    <path d="M839 422 V446"/>
+    <path d="M1056 422 V446"/>
+    <path d="M188 446 H1056"/>
   </g>
-  <rect x="365" y="581" width="470" height="100" rx="14" fill="#171e2e" stroke="#7187b8" stroke-width="2"/>
-  <g fill="#e7eaf5" text-anchor="middle" font-family="Arial,sans-serif">
-    <text x="600" y="622" font-size="22" fill="#b2c6f8">Persistent execution ledger</text>
-    <text x="600" y="655" font-size="18">state · evidence · continuity</text>
+
+  <!-- Layer 03: Execution & Verification Runtime (Playwright Harness + MCP) -->
+  <g>
+    <rect x="88" y="470" width="1068" height="92" rx="10" fill="#171a22" stroke="#2f3545" stroke-width="1.25"/>
+    <text x="114" y="498" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6" letter-spacing="0.4">03 · EXECUTION &amp; VERIFICATION BOUNDARY (PLAYWRIGHT HARNESS · MCP)</text>
+
+    <!-- 3-step pipeline inside runtime -->
+    <g font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <rect x="114" y="512" width="286" height="36" rx="6" fill="#131418" stroke="#262934"/>
+      <text x="130" y="535" font-size="13" font-weight="500" fill="#eaeaea">1. Observe live DOM &amp; repo state</text>
+
+      <path d="M408 530 H442" stroke="#70788d" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+      <rect x="448" y="512" width="296" height="36" rx="6" fill="#131418" stroke="#262934"/>
+      <text x="464" y="535" font-size="13" font-weight="500" fill="#eaeaea">2. Execute scoped action or edit</text>
+
+      <path d="M752 530 H786" stroke="#70788d" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+      <rect x="792" y="512" width="340" height="36" rx="6" fill="#131418" stroke="#3d4457"/>
+      <text x="808" y="535" font-size="13" font-weight="500" fill="#eaeaea">3. Verify external result (request ≠ proof)</text>
+    </g>
+  </g>
+
+  <!-- Runtime -> Persistent Ledger -->
+  <path d="M622 562 V594" stroke="#525a70" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Layer 04: Persistent execution ledger -->
+  <g>
+    <rect x="88" y="598" width="1068" height="108" rx="12" fill="#1a1c23" stroke="#343948" stroke-width="1.5"/>
+    <text x="114" y="628" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9098a6" letter-spacing="0.4">04 · PERSISTENCE &amp; TRUTH ORDER</text>
+    <text x="114" y="662" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#eaeaea" letter-spacing="-0.4">Persistent execution ledger</text>
+    <text x="114" y="688" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#9098a6">Current code, Git state, and verified receipts override stale chat memory</text>
+
+    <!-- Three ledger pillars -->
+    <line x1="616" y1="620" x2="616" y2="684" stroke="#262934" stroke-width="1"/>
+    <text x="638" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#eaeaea">state</text>
+    <text x="638" y="670" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9098a6">SQLite checkpoints</text>
+
+    <line x1="794" y1="620" x2="794" y2="684" stroke="#262934" stroke-width="1"/>
+    <text x="816" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#eaeaea">evidence</text>
+    <text x="816" y="670" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9098a6">Confirmed receipts</text>
+
+    <line x1="972" y1="620" x2="972" y2="684" stroke="#262934" stroke-width="1"/>
+    <text x="994" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#eaeaea">continuity</text>
+    <text x="994" y="670" font-family="Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" fill="#9098a6">Resumable handoffs</text>
   </g>
 </svg>

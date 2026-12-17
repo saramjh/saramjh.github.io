@@ -16,7 +16,7 @@ ads: false
         {% if page.writing_url %}<a class="folio-text-cta" href="{{ page.writing_url }}">Technical notes →</a>{% endif %}
       </div>
     </div>
-    <div class="folio-project-hero"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1440" height="900"></div>
+    <div class="folio-project-hero"><img src="{{ page.portfolio_image | default: page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1440" height="900"></div>
   </header>
   <div class="folio-project-columns">
     <div class="folio-project-article prose">{{ content }}</div>

@@ -18,7 +18,7 @@ archive_search_terms:
   - '과학교육'
   - '인터랙티브 학습'
 image: /assets/images/portfolio/space-atlas-desktop.jpg
-image_alt: Screenshot of the Space Atlas Moon phases learning simulator
+image_alt: Screenshot of the Space Atlas interactive 3D solar system homepage and planet inspector
 site_url: https://spaceatlasedu.org/
 writing_url: /space-atlas-eusci-diagrams-en/
 status: Publicly available

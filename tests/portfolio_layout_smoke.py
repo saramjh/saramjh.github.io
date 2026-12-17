@@ -676,9 +676,9 @@ with sync_playwright() as p:
                     return {listing:css(button('listing')), all:css(button('all'))};
                 }""")
                 assert state['listing'] == {
-                    'background': 'rgb(179, 199, 255)',
-                    'color': 'rgb(16, 26, 54)',
-                    'border': 'rgb(179, 199, 255)',
+                    'background': 'rgb(255, 82, 119)',
+                    'color': 'rgb(19, 20, 24)',
+                    'border': 'rgb(255, 82, 119)',
                     'pressed': 'true'
                 }, (viewport, 'selected listing contrast', state)
                 assert state['all']['pressed'] == 'false', (viewport, 'inactive all state', state)

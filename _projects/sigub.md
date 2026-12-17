@@ -18,7 +18,8 @@ archive_search_terms:
   - '급여 계산'
   - '아르바이트'
 image: /assets/images/portfolio/sigub-desktop.jpg
-image_alt: Earlier Sigub sign-in screen with pay calculations and work-record management
+portfolio_image: /assets/images/portfolio/sigub-live-desktop.jpg
+image_alt: Screenshot of the Sigub homepage with its interactive shift-record demonstration and wage calculator
 site_url: https://sigub.kr/
 writing_url: /sigub-six-pay-tools-v024-en/
 status: Publicly available
