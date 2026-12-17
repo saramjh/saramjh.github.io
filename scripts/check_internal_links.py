@@ -14,6 +14,7 @@ BLOG_HOST = "saramjh.github.io"
 # Preserve existing exact root-relative exceptions for independent apps.
 INDEPENDENT_APP_ROUTES = frozenset({
     "/scratchLottery/", "/richChecker/", "/richChecker-us/",
+    "/cokacremote-desktop/",
 })
 # These *exact* absolute same-host routes were directly HTTP-200 verified
 # on 2026-12-05, and belong to separately deployed apps, not this Jekyll tree.
