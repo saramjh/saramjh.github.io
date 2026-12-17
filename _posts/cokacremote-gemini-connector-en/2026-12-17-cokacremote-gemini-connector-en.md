@@ -1,6 +1,6 @@
 ---
-title: "Connect cokacremote Desktop to Gemini Web as a Custom MCP Connector"
-description: "Step-by-step: start cokacremote Desktop on Windows, copy its MCP URL, add it under Gemini Connectors as a custom app, approve OAuth with the auth key, and test it read-only first."
+title: "Control Your Windows PC from Gemini: cokacremote MCP Connector Setup"
+description: "How to connect a custom MCP server to Gemini Web and control your Windows PC remotely: download cokacremote Desktop, copy the MCP URL, add it as a custom connector, approve OAuth, and fix 401 errors."
 date: 2026-12-17
 tags: ["Gemini", "MCP", "cokacremote", "Windows", "AI Agents"]
 permalink: /cokacremote-gemini-connector-en/
@@ -12,9 +12,9 @@ image: /assets/img/cokacremote-gemini/steps.png
 image_width: 1200
 image_height: 630
 seo:
-  title: "cokacremote Desktop in Gemini Web: Custom MCP Connector Setup"
-  description: "Add cokacremote Desktop to Gemini Web through Connectors > + Custom, paste the MCP URL, approve OAuth, and verify with a read-only test."
-  keywords: ["cokacremote Gemini", "Gemini custom connector", "Gemini MCP", "Windows MCP server"]
+  title: "Gemini Custom MCP Connector Setup — Control Your Windows PC with cokacremote"
+  description: "Add a custom MCP server to Gemini via Connectors > + Custom, paste the cokacremote MCP URL, approve OAuth, verify read-only. Download and 401 fixes included."
+  keywords: ["cokacremote Gemini", "how to add custom MCP connector to Gemini", "Gemini MCP server setup", "control Windows PC from Gemini", "Gemini connector 401"]
 ---
 
 > **한국어:** [웹 Gemini에 cokacremote Desktop 커넥터 연결하기](/cokacremote-gemini-connector-ko/)
@@ -91,7 +91,7 @@ If Gemini returns real results from the PC, the connector works. Only then move 
 - Keep cokacremote Desktop and the tunnel running. If requests suddenly fail, check the app first, then check whether the tunnel URL changed. A changed URL means removing the old custom connector in Gemini and adding the new URL again.
 - Disconnect the connector in Gemini settings when you no longer need it, and rotate the auth key if it was ever shared.
 
-## Troubleshooting
+## Gemini custom connector not working? (401, no + Custom)
 
 - **No + Custom option:** custom apps are account-dependent. Try Gemini Web on a computer with a personal Google account, and check both **Customize > Connectors** and **Settings > Connected Apps**. If the option is absent, your account does not have the feature yet.
 - **401 / unauthorized after connecting:** the OAuth approval did not finish. Reconnect and complete the cokacremote auth-key page; do not paste the auth key into chat.

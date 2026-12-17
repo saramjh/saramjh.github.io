@@ -1,6 +1,6 @@
 ---
-title: "Muse 초대코드 H1FHS9: 토큰 10억 개 추가 지급"
-description: "Muse 가입 후 48시간 안에 설정에서 초대코드 H1FHS9를 입력하면 토큰 10억 개를 추가로 지급받습니다."
+title: "Muse 초대코드 입력 방법 H1FHS9 | 가입 48시간 내 토큰 10억 받는 법"
+description: "Muse 초대코드 어디서 입력하나요? 가입 후 48시간 안에 앱 설정 또는 웹 설정 > 일반 > 사용량에서 H1FHS9를 입력하면 토큰 10억 개를 추가로 받습니다. 입력 위치와 순서를 정리했습니다."
 date: 2026-12-17
 tags: ["Muse", "초대코드", "AI 에이전트", "토큰"]
 permalink: /muse-invite-code-ko/
@@ -12,9 +12,9 @@ image: /assets/img/muse-invite-code/hero.webp
 image_width: 1200
 image_height: 630
 seo:
-  title: "Muse 초대코드 H1FHS9 — 토큰 10억 개 추가 지급"
-  description: "Muse 가입 후 48시간 안에 초대코드 H1FHS9를 입력하고 토큰 10억 개를 추가로 지급받으세요."
-  keywords: ["Muse 초대코드", "Muse 토큰", "H1FHS9", "토큰 10억"]
+  title: "Muse 초대코드 입력 방법 H1FHS9 — 토큰 10억 받는 법"
+  description: "Muse 초대코드 입력 위치: 앱 설정 또는 웹 설정 > 일반 > 사용량. 가입 48시간 내 H1FHS9 입력 시 토큰 10억 개 추가 지급."
+  keywords: ["Muse 초대코드", "Muse 초대코드 입력 방법", "Muse 초대코드 어디서 입력", "H1FHS9", "토큰 10억", "Muse 무료 토큰"]
 ---
 
 > **English:** [Muse invite code H1FHS9](/muse-invite-code-en/)
@@ -28,7 +28,7 @@ Muse에 가입한 뒤 아래 초대코드를 입력하면 **토큰 10억 개를 
 <pre><code id="muse-invite-code">H1FHS9</code></pre>
 <button type="button" data-copy-code="H1FHS9" onclick="navigator.clipboard.writeText(this.dataset.copyCode);this.textContent='H1FHS9 복사됨'">코드 H1FHS9 복사하기</button>
 
-## 토큰 받는 방법
+## Muse 초대코드 어디서 입력하나요? 토큰 10억 받는 방법
 
 1. [muse.ai/join](https://muse.ai/join)에서 Muse에 가입합니다.
 2. 가입 후 48시간 안에 iPhone·Android Muse 앱에서 **설정**을 엽니다. 웹에서는 **설정 > 일반 > 사용량**으로 이동합니다.
@@ -38,7 +38,7 @@ Muse에 가입한 뒤 아래 초대코드를 입력하면 **토큰 10억 개를 
 
 코드는 **가입 후 48시간 안에** 입력해야 합니다. 가입 링크를 여는 것만으로는 지급되지 않으니, 초대코드 입력란에 코드를 직접 입력하고 결과 화면을 확인하세요.
 
-## 데스크톱앱으로 쓰기
+## Muse 데스크톱앱 다운로드 (Mac·Windows)
 
 Muse는 데스크톱앱으로도 쓸 수 있습니다. [Mac 앱 다운로드](https://ai.meta.com/muse/download/), Windows 앱은 [Microsoft Store](https://apps.microsoft.com/detail/9PPFK9B2FP5M)에서 받을 수 있습니다(Windows 10 2004 이상/11). 데스크톱앱에서는 내 컴퓨터의 파일·앱 작업이나 브라우저 작업을 Muse에게 맡길 수 있습니다. 브라우저에서 바로 쓰려면 [Chrome 확장](https://muse.ai/chrome-extension)도 있습니다.
 

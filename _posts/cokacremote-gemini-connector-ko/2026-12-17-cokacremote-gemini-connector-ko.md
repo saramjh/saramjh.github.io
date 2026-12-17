@@ -1,6 +1,6 @@
 ---
-title: "웹 Gemini에 cokacremote Desktop을 커스텀 MCP 커넥터로 연결하기"
-description: "Windows에서 cokacremote Desktop을 실행하고 MCP URL을 복사한 뒤, 웹 Gemini 커넥터에서 + Custom으로 추가하고 OAuth 인증 키를 승인해 읽기 전용으로 검증하는 방법입니다."
+title: "Gemini에서 내 Windows PC 원격 제어하기: cokacremote MCP 커넥터 연결 방법"
+description: "웹 Gemini에 커스텀 MCP 서버를 연결해 내 Windows PC를 원격으로 쓰는 방법. cokacremote Desktop 다운로드, MCP URL 복사, Gemini + Custom 추가, OAuth 승인, 401 오류 해결까지 정리했습니다."
 date: 2026-12-17
 tags: ["Gemini", "MCP", "cokacremote", "Windows", "AI 에이전트"]
 permalink: /cokacremote-gemini-connector-ko/
@@ -12,9 +12,9 @@ image: /assets/img/cokacremote-gemini/steps.png
 image_width: 1200
 image_height: 630
 seo:
-  title: "웹 Gemini cokacremote Desktop 연결: 커스텀 MCP 커넥터 설정"
-  description: "Gemini 커넥터 > + Custom에서 cokacremote MCP URL을 붙여넣고 OAuth를 승인한 뒤 읽기 전용 요청으로 검증하는 방법입니다."
-  keywords: ["cokacremote Gemini", "Gemini 커스텀 커넥터", "Gemini MCP", "Windows MCP 서버"]
+  title: "Gemini 커스텀 MCP 커넥터 연결 방법 — cokacremote로 Windows PC 원격 제어"
+  description: "Gemini 커넥터 > + Custom에 cokacremote MCP URL을 붙여넣고 OAuth 승인 후 읽기 전용으로 검증하는 방법. 다운로드와 401 해결 포함."
+  keywords: ["cokacremote Gemini", "Gemini 커스텀 커넥터 연결 방법", "Gemini MCP 서버 연결", "Windows PC 원격 제어 AI", "Gemini 커넥터 401"]
 ---
 
 > **English:** [Connect cokacremote Desktop to Gemini Web](/cokacremote-gemini-connector-en/)
@@ -91,7 +91,7 @@ PC의 실제 결과가 돌아오면 연결이 된 것입니다. 그다음에야 
 - cokacremote Desktop과 터널을 켜 두세요. 요청이 갑자기 실패하면 앱부터 확인하고, 터널 URL이 바뀌었는지 보세요. URL이 바뀌었으면 Gemini에서 기존 커스텀 커넥터를 제거하고 새 URL로 다시 추가해야 합니다.
 - 더 이상 필요 없으면 Gemini 설정에서 커넥터를 해제하고, 인증 키가 공유된 적이 있으면 교체하세요.
 
-## 문제 해결
+## Gemini 커스텀 커넥터 연결 안 될 때 (401·+Custom 없음)
 
 - **+ Custom 옵션이 없음:** 커스텀 앱은 계정별로 다릅니다. 컴퓨터 웹 Gemini에서 개인 Google 계정으로 **Customize > Connectors**와 **설정 > 연결된 앱**을 모두 확인하세요. 옵션이 없으면 아직 계정에 기능이 열리지 않은 것입니다.
 - **연결 후 401/unauthorized:** OAuth 승인이 끝나지 않은 것입니다. 다시 연결해 cokacremote 인증 키 페이지까지 완료하세요. 인증 키를 채팅에 붙여넣지 마세요.
