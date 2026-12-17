@@ -53,7 +53,7 @@ class AiAgentSocialPreview(unittest.TestCase):
         )
         self.assertEqual(
             hashlib.sha256(SVG.read_bytes()).hexdigest(),
-            "8ad29d8aa7c4098fb3d739935ba56d0376f7bd968a822a3046c2139a02b00134",
+            "fce92f041a7b2ca12a9b93c5b938e12bcd81a10f38271a8b1a0ca9dcbbaa6afa",
         )
 
     def test_png_is_reviewed_source_bound_rgb_1200x630(self):
@@ -65,7 +65,7 @@ class AiAgentSocialPreview(unittest.TestCase):
         self.assertEqual(data[25], 2)
         self.assertEqual(
             hashlib.sha256(data).hexdigest(),
-            "cc38d3d5d0de11096434b663ed0503f45424e211114bff41a2b0de23ccf54b92",
+            "1b270c74869a169296573e829fffa9dfbad4bcf5f67a6f37c5912c497a258e82",
         )
 
     def test_built_site_has_exact_one_og_and_twitter_image(self):

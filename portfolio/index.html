@@ -10,44 +10,41 @@ lang: en
 <div class="folio-container">
   <header class="folio-hero">
     <div class="folio-hero-main">
-      <p class="folio-kicker">DevTestudinidae · Selected work &amp; engineering records</p>
       <h1>Bird atlases, astronomy models, and practical web tools</h1>
-      <p class="folio-lede">Independent software built across biodiversity data, interactive science education, local AI orchestration, and Korean everyday utilities—documented with implementation trade-offs and source-linked public records.</p>
+      <p class="folio-lede">Independent software across biodiversity data, interactive science education, local AI orchestration, and Korean everyday utilities—documented with engineering trade-offs and source-linked public records.</p>
       <div class="folio-cta-group">
-        <a href="#selected-work" class="folio-primary-cta">Selected projects <span aria-hidden="true">↓</span></a>
-        <a href="#external-records" class="folio-text-cta">External records <span aria-hidden="true">↗</span></a>
-        <a class="folio-text-cta folio-contact-cta" href="mailto:{{ site.author.email | escape }}">Email the developer <span aria-hidden="true">↗</span></a>
+        <a href="#selected-work" class="folio-primary-cta">Selected projects</a>
+        <a href="#external-records" class="folio-text-cta">External records</a>
+        <a class="folio-text-cta folio-contact-cta" href="mailto:{{ site.author.email | escape }}">Email the developer</a>
       </div>
     </div>
     <div class="folio-hero-media" aria-label="Real product screenshots from independent projects">
       <a class="folio-hero-tile folio-hero-tile-large" href="/portfolio/space-atlas/">
         <span class="folio-tile-frame"><img src="/assets/images/portfolio/space-atlas-desktop.jpg" width="1440" height="900" alt="Actual Space Atlas interactive 3D solar system homepage and planet inspector"></span>
-        <span class="folio-tile-meta"><span class="folio-tile-name"><span class="folio-tile-index">Fig. 01</span> Space Atlas</span><span class="folio-tile-role">Interactive astronomy <span aria-hidden="true">↗</span></span></span>
+        <span class="folio-tile-meta"><span class="folio-tile-name">Space Atlas</span><span class="folio-tile-role">Interactive astronomy</span></span>
       </a>
       <a class="folio-hero-tile folio-hero-tile-small" href="/portfolio/koreaves/">
         <span class="folio-tile-frame"><img src="/assets/images/portfolio/koreaves-desktop.jpg" width="1440" height="900" alt="Actual KoreAves evidence atlas screenshot"></span>
-        <span class="folio-tile-meta"><span class="folio-tile-name"><span class="folio-tile-index">Fig. 02</span> KoreAves</span><span class="folio-tile-role">Biodiversity atlas <span aria-hidden="true">↗</span></span></span>
+        <span class="folio-tile-meta"><span class="folio-tile-name">KoreAves</span><span class="folio-tile-role">Biodiversity atlas</span></span>
       </a>
       <a class="folio-hero-tile folio-hero-tile-last" href="/portfolio/ai-agent-systems/">
         <span class="folio-tile-frame folio-tile-frame-diagram"><img src="/assets/images/portfolio/agent-architecture.svg" width="1200" height="750" alt="Schematic of five independently scoped project workers coordinated by a local Session Supervisor"></span>
-        <span class="folio-tile-meta"><span class="folio-tile-name"><span class="folio-tile-index">Fig. 03</span> AI Agent Systems</span><span class="folio-tile-role">Local orchestration <span aria-hidden="true">↗</span></span></span>
+        <span class="folio-tile-meta"><span class="folio-tile-name">AI Agent Systems</span><span class="folio-tile-role">Local orchestration</span></span>
       </a>
     </div>
   </header>
   <section class="folio-section" id="selected-work" aria-labelledby="selected-heading">
     <div class="folio-section-heading">
-      <p class="folio-kicker">01 · Selected work</p>
-      <h2 id="selected-heading">Independent projects, examined closely</h2>
-      <p>Each case study covers the core problem, engineering trade-offs, documented stack and open questions.</p>
+      <h2 id="selected-heading">Selected projects</h2>
+      <p>Each case study documents the problem, implementation choices, stack where public, and remaining open questions.</p>
     </div>
     {% assign sorted_projects = site.projects | sort: 'order' %}
     <div class="folio-projects">{% for project in sorted_projects %}
       <article class="folio-project-card {% if forloop.first %}folio-project-featured{% endif %}">
-        <span class="folio-project-number" aria-label="Project number">0{{ forloop.index }}</span>
         <a class="folio-project-image" href="{{ project.url }}"><img src="{{ project.portfolio_image | default: project.image | relative_url }}" alt="{{ project.image_alt | escape }}" width="1440" height="900" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"></a>
         <div class="folio-project-card-body">
           <div class="folio-project-card-topline"><span>{{ project.field | escape }}</span><span>{{ project.status | escape }}</span></div>
-          <h3><a href="{{ project.url }}">{{ project.name | escape }} <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="{{ project.url }}">{{ project.name | escape }}</a></h3>
           <p>{{ project.summary | escape }}</p>
           {% if project.stack and project.stack.size > 0 %}<p class="folio-project-stack">{% for tech in project.stack limit: 4 %}<span>{{ tech | escape }}</span>{% endfor %}</p>{% endif %}
           <a class="folio-project-detail" href="{{ project.url }}" aria-label="Read {{ project.name | escape }} case study">Read case study <span aria-hidden="true">→</span></a>
@@ -57,53 +54,49 @@ lang: en
   </section>
   <section class="folio-section folio-search-proof" id="measured-search" aria-labelledby="measured-search-heading">
     <div class="folio-section-heading">
-      <p class="folio-kicker">First-party measurement · Oct 15–Nov 20, 2026</p>
       <h2 id="measured-search-heading">Organic search discovery</h2>
-      <p>Finalized Search Console web clicks on this GitHub Pages property. Separate project domains are not included.</p>
+      <p>Finalized Google Search Console web clicks on this GitHub Pages property from Oct 15 to Nov 20, 2026. Separate project domains are excluded.</p>
     </div>
     <div class="folio-search-results">
       <div class="folio-search-tally">
         <strong>300</strong>
         <span>Google Search clicks · 37 days</span>
-        <p>3,601 impressions <span aria-hidden="true">·</span> 8.33% search CTR</p>
+        <p>3,601 impressions · 8.33% search CTR</p>
       </div>
       <div class="folio-search-ranking">
         <h3>Top pages in the same period</h3>
         <dl>
-          <div><dt><a href="/scratchLottery/">Scratch Lottery simulator <span aria-hidden="true">↗</span></a></dt><dd>120 <small>clicks</small></dd></div>
-          <div><dt><a href="/epson-waste-ink-pad-reset-without-key/">Epson printer guide <span aria-hidden="true">↗</span></a></dt><dd>88 <small>clicks</small></dd></div>
-          <div><dt><a href="/richChecker/">RichChecker experiment <span aria-hidden="true">↗</span></a></dt><dd>73 <small>clicks</small></dd></div>
+          <div><dt><a href="/scratchLottery/">Scratch Lottery simulator</a></dt><dd>120 <small>clicks</small></dd></div>
+          <div><dt><a href="/epson-waste-ink-pad-reset-without-key/">Epson printer guide</a></dt><dd>88 <small>clicks</small></dd></div>
+          <div><dt><a href="/richChecker/">RichChecker experiment</a></dt><dd>73 <small>clicks</small></dd></div>
         </dl>
       </div>
     </div>
     <p class="folio-search-limits">Source: first-party Google Search Console, finalized Web results. Overall clicks are property-level; page counts use separate aggregation and must not be summed into the total. A click is not a unique visitor or completed task.</p>
     <p class="folio-search-limits">Separate product-use data (ScratchLottery GA4, Nov 1–22, 2026, Asia/Seoul): 125 simulator-homepage page-view events, 72 tool-start events, 2,454 completed-scratch events and 1,803 fast-simulation events. One session can repeat these actions; fast-simulation events include budget-mode runs. Automated traffic is not fully excluded. These are not extra Search Console clicks, unique people or paid transactions. <a href="/scratch-lottery-simulation/">How the events are counted</a> · <a href="/scratch-lottery-simulation-ko/" lang="ko" hreflang="ko">한국어 설명</a>.</p>
-    <div class="folio-section-end"><a href="/independent-tools-google-search-results-en/">How the results were measured <span aria-hidden="true">↗</span></a> <a href="/independent-tools-google-search-results-ko/" hreflang="ko" lang="ko">한국어 측정 기록 <span aria-hidden="true">↗</span></a></div>
+    <div class="folio-section-end"><a href="/independent-tools-google-search-results-en/">How the results were measured</a> <a href="/independent-tools-google-search-results-ko/" hreflang="ko" lang="ko">한국어 측정 기록</a></div>
   </section>
   <section class="folio-section folio-stack-focus" aria-labelledby="stack-heading">
     <div class="folio-section-heading">
-      <p class="folio-kicker">02 · Stack &amp; approach</p>
-      <h2 id="stack-heading">Methods in context</h2>
+      <h2 id="stack-heading">Stack in context</h2>
       <p>Tools paired with the specific project decisions they support.</p>
     </div>
     <div class="folio-stack-rows">
       {% for focus in site.data.stack_focus %}{% assign focus_project = site.projects | where: 'slug', focus.project | first %}{% if focus_project %}
-      <div class="folio-stack-row"><span class="folio-stack-row-num">0{{ forloop.index }}</span><div><h3><a href="{{ focus_project.url }}">{{ focus.label | escape }} <span aria-hidden="true">↗</span></a></h3><p>{{ focus.context | escape }}</p><a class="folio-stack-project-link" href="{{ focus_project.url }}">In {{ focus_project.name | escape }}</a></div><ul class="folio-stack-tools">{% for tool in focus_project.stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul></div>
+      <div class="folio-stack-row"><div><h3><a href="{{ focus_project.url }}">{{ focus.label | escape }}</a></h3><p>{{ focus.context | escape }}</p><a class="folio-stack-project-link" href="{{ focus_project.url }}">In {{ focus_project.name | escape }}</a></div><ul class="folio-stack-tools">{% for tool in focus_project.stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul></div>
       {% endif %}{% endfor %}
     </div>
   </section>
   <section class="folio-section folio-recognition-preview" id="external-records" aria-labelledby="external-records-heading">
     <div class="folio-section-heading">
-      <p class="folio-kicker">03 · Recognition &amp; publications</p>
       <h2 id="external-records-heading">External publications &amp; listings</h2>
       <p>Published contributions, one third-party feature and two selected resource listings, each linked to the original source. The full archive keeps these record types distinct.</p>
     </div>
     <ol class="folio-evidence-list">{% include portfolio-evidence.html type="publication" %}{% include portfolio-evidence.html type="coverage" ids="trendhunter-scratch-lottery-2025" %}{% include portfolio-evidence.html type="listing" ids="ncase-space-atlas-programs,webapps-spoonie-listing" %}</ol>
-    <div class="folio-section-end"><a href="/portfolio/recognition/">Browse all external records and resource listings <span aria-hidden="true">↗</span></a> <a href="/portfolio/recognition/ko/" hreflang="ko" lang="ko">한국어 자료 목록 보기 <span aria-hidden="true">↗</span></a></div>
+    <div class="folio-section-end"><a href="/portfolio/recognition/">Browse all external records and resource listings</a> <a href="/portfolio/recognition/ko/" hreflang="ko" lang="ko">한국어 자료 목록 보기</a></div>
   </section>
   <section class="folio-section folio-writing" aria-labelledby="writing-heading">
     <div class="folio-section-heading">
-      <p class="folio-kicker">04 · Notes from the field</p>
       <h2 id="writing-heading">Engineering notes</h2>
       <p>Long-form write-ups on implementation trade-offs, QA findings and verification boundaries.</p>
     </div>
@@ -157,13 +150,13 @@ lang: en
         <span class="folio-writing-arrow">Read story →</span>
       </a>
     </div>
-    <div class="folio-section-end"><a class="folio-context-case-link" data-case-id="jekyll_eu_consent_revocation" href="/jekyll-eu-consent-revocation-en/">Read the related privacy engineering note: making an earlier ad-consent choice accessible again <span aria-hidden="true">↗</span></a>
+    <div class="folio-section-end"><a class="folio-context-case-link" data-case-id="jekyll_eu_consent_revocation" href="/jekyll-eu-consent-revocation-en/">Read the related privacy engineering note: making an earlier ad-consent choice accessible again</a>
       <span aria-hidden="true">·</span>
-      <a href="/scratch-lottery-closed-games-tracker-en/">ScratchLottery: preserving claim history after games close <span aria-hidden="true">↗</span></a>
+      <a href="/scratch-lottery-closed-games-tracker-en/">ScratchLottery: preserving claim history after games close</a>
       <span aria-hidden="true">·</span>
-      <a href="/scratch-lottery-closed-games-tracker-ko/" lang="ko" hreflang="ko">한국어 기술 사례 <span aria-hidden="true">↗</span></a>
+      <a href="/scratch-lottery-closed-games-tracker-ko/" lang="ko" hreflang="ko">한국어 기술 사례</a>
       <span aria-hidden="true">·</span>
-      <a href="/freshexpire-source-first-food-lookup-ko/" lang="ko" hreflang="ko">먹어도? 식품 사전 개발 기록 <span aria-hidden="true">↗</span></a>
+      <a href="/freshexpire-source-first-food-lookup-ko/" lang="ko" hreflang="ko">먹어도? 식품 사전 개발 기록</a>
     </div>
     <script data-dev-context-case-tracking>
       (function () {
@@ -183,5 +176,5 @@ lang: en
       })();
     </script>
   </section>
-  <div class="folio-bottom-note"><span>Working principle</span><p>Build clearly. Share sources. Make the next version easier to improve.</p><a href="/about/">About the developer ↗</a></div>
+  <div class="folio-bottom-note"><a href="/about/">About DevTestudinidae →</a></div>
 </div>
