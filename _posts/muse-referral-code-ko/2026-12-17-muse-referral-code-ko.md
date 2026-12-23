@@ -1,6 +1,6 @@
 ---
-title: "Muse 초대코드 입력 방법 H1FHS9 | 가입 48시간 내 토큰 10억 받는 법"
-description: "Muse 초대코드 어디서 입력하나요? 가입 후 48시간 안에 앱 설정 또는 웹 설정 > 일반 > 사용량에서 H1FHS9를 입력하면 토큰 10억 개를 추가로 받습니다. 입력 위치와 순서를 정리했습니다."
+title: "Muse 초대코드 입력 방법 MMCJ1Y | 가입 48시간 내 토큰 10억 받는 법"
+description: "Muse 초대코드 어디서 입력하나요? 가입 후 48시간 안에 앱 설정 또는 웹 설정 > 일반 > 사용량에서 MMCJ1Y를 입력하면 토큰 10억 개를 추가로 받습니다. 입력 위치와 순서를 정리했습니다."
 date: 2026-12-17
 tags: ["Muse", "초대코드", "AI 에이전트", "토큰"]
 permalink: /muse-invite-code-ko/
@@ -12,28 +12,28 @@ image: /assets/img/muse-invite-code/hero.webp
 image_width: 1200
 image_height: 630
 seo:
-  title: "Muse 초대코드 입력 방법 H1FHS9 — 토큰 10억 받는 법"
-  description: "Muse 초대코드 입력 위치: 앱 설정 또는 웹 설정 > 일반 > 사용량. 가입 48시간 내 H1FHS9 입력 시 토큰 10억 개 추가 지급."
-  keywords: ["Muse 초대코드", "Muse 초대코드 입력 방법", "Muse 초대코드 어디서 입력", "H1FHS9", "토큰 10억", "Muse 무료 토큰"]
+  title: "Muse 초대코드 입력 방법 MMCJ1Y — 토큰 10억 받는 법"
+  description: "Muse 초대코드 입력 위치: 앱 설정 또는 웹 설정 > 일반 > 사용량. 가입 48시간 내 MMCJ1Y 입력 시 토큰 10억 개 추가 지급."
+  keywords: ["Muse 초대코드", "Muse 초대코드 입력 방법", "Muse 초대코드 어디서 입력", "MMCJ1Y", "토큰 10억", "Muse 무료 토큰"]
 ---
 
-> **English:** [Muse invite code H1FHS9](/muse-invite-code-en/)
+> **English:** [Muse invite code MMCJ1Y](/muse-invite-code-en/)
 
 <figure>
-  <img src="/assets/img/muse-invite-code/hero.webp" alt="토큰 10억 개 추가 지급 Muse 초대코드 H1FHS9" width="1200" height="630" loading="lazy" style="width:100%;height:auto;">
+  <img src="/assets/img/muse-invite-code/hero.webp" alt="토큰 10억 개 추가 지급 Muse 초대코드 MMCJ1Y" width="1200" height="630" loading="lazy" style="width:100%;height:auto;">
 </figure>
 
 Muse에 가입한 뒤 아래 초대코드를 입력하면 **토큰 10억 개를 추가로 지급**받습니다.
 
-<pre><code id="muse-invite-code">H1FHS9</code></pre>
-<button type="button" data-copy-code="H1FHS9" onclick="navigator.clipboard.writeText(this.dataset.copyCode);this.textContent='H1FHS9 복사됨'">코드 H1FHS9 복사하기</button>
+<pre><code id="muse-invite-code">MMCJ1Y</code></pre>
+<button type="button" data-copy-code="MMCJ1Y" onclick="navigator.clipboard.writeText(this.dataset.copyCode);this.textContent='MMCJ1Y 복사됨'">코드 MMCJ1Y 복사하기</button>
 
 ## Muse 초대코드 어디서 입력하나요? 토큰 10억 받는 방법
 
 1. [muse.ai/join](https://muse.ai/join)에서 Muse에 가입합니다.
 2. 가입 후 48시간 안에 iPhone·Android Muse 앱에서 **설정**을 엽니다. 웹에서는 **설정 > 일반 > 사용량**으로 이동합니다.
 3. 설정 화면에서 **초대코드 입력란**을 찾습니다.
-4. **`H1FHS9`**를 공백 없이 그대로 붙여넣고 확인을 누릅니다.
+4. **`MMCJ1Y`**를 공백 없이 그대로 붙여넣고 확인을 누릅니다.
 5. 결과 화면에서 토큰이 지급됐는지 확인합니다.
 
 코드는 **가입 후 48시간 안에** 입력해야 합니다. 가입 링크를 여는 것만으로는 지급되지 않으니, 초대코드 입력란에 코드를 직접 입력하고 결과 화면을 확인하세요.
