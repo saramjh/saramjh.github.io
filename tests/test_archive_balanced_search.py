@@ -47,7 +47,8 @@ class BalancedSearch(unittest.TestCase):
         self.assertIn('archiveBrowse.hidden', SCRIPT.read_text('utf8'))
 
     def test_legacy_date_archive_remains_accessible(self):
-        self.assertIn('{%- for post in site.posts -%}', ARCHIVE)
+        self.assertIn('archive_posts', ARCHIVE)
+        self.assertIn('{%- for post in archive_posts -%}', ARCHIVE)
         self.assertIn('href="{{ post.url }}"', ARCHIVE)
 
 if __name__=='__main__':unittest.main()

@@ -25,7 +25,7 @@ class C185TagsSemanticDates(unittest.TestCase):
             self.skipTest('Generate Jekyll production site before rendered page check')
         html = RENDERED.read_text(encoding='utf8')
         rows = ROW.findall(html)
-        self.assertGreater(len(rows), 1200, 'Original first-party topic directory should remain complete')
+        self.assertGreater(len(rows), 400, 'English topic directory should remain complete for English posts')
         for i, row in enumerate(rows):
             occurrences = SEMANTIC.findall(row)
             self.assertEqual(len(occurrences), 1, (i, row[:260]))

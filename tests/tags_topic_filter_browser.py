@@ -32,7 +32,7 @@ with sync_playwright() as playwright:
         assert page.locator("#tag-topic-links .tag-item:visible").count() == expected_link_count
         assert reveal.is_hidden()
         # The complete source is still present, while the new native summary
-        # keeps the 634 article groups folded on an empty-query first visit.
+        # keeps the article groups folded on an empty-query first visit.
         details = page.locator("#tag-topic-article-details")
         assert details.count() == 1 and not details.evaluate("node => node.open")
         assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == 0
@@ -45,12 +45,11 @@ with sync_playwright() as playwright:
         details.locator("summary").click()
         assert not details.evaluate("node => node.open")
         assert page.locator("#tag-topic-post-groups .tag-topic-group:visible").count() == 0
-        # The root HTML language is English; original Korean/English titles
-        # inside mixed-language groups must carry their own source language.
+        # Language-separated lists: the English tags page lists English
+        # posts only, and their titles carry their own source language.
         ko = page.locator('#tag-topic-post-groups article.post-item a[href$="-ko/"]')
         en = page.locator('#tag-topic-post-groups article.post-item a[href$="-en/"]')
-        assert ko.count() >= 100 and en.count() >= 100
-        assert ko.evaluate_all("nodes => nodes.every(node => node.lang === 'ko')")
+        assert ko.count() == 0 and en.count() >= 100
         assert en.evaluate_all("nodes => nodes.every(node => node.lang === 'en')")
 
         field.fill("__unmatched_topic_928736")
