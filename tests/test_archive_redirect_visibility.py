@@ -24,7 +24,8 @@ class ArchiveRedirectVisibilityTest(unittest.TestCase):
         self.assertNotIn('site.posts | where:', SEARCH)
 
     def test_browse_excludes_redirect_without_removing_posts(self):
-        self.assertIn('{%- for post in site.posts -%}', ARCHIVE)
+        self.assertIn("{%- assign archive_posts = site.posts | where_exp: 'post'", ARCHIVE)
+        self.assertIn('{%- for post in archive_posts -%}', ARCHIVE)
         self.assertIn("{%- unless post.layout == 'redirect' -%}", ARCHIVE)
         self.assertIn('href="{{ post.url }}"', ARCHIVE)
         self.assertLess(ARCHIVE.index("{%- unless post.layout == 'redirect' -%}"), ARCHIVE.index('href="{{ post.url }}"'))
