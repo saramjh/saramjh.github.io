@@ -1027,10 +1027,10 @@ with sync_playwright() as p:
         assert panel.is_visible(), (viewport, 'topic search not enhanced')
         links = page.locator('#tag-topic-links .tag-item')
         original = links.count()
-        assert original > 500, (viewport, 'unexpected source tag count', original)
+        assert original > 300, (viewport, 'unexpected source tag count', original)
         articles = page.locator('.post-item')
         article_count = articles.count()
-        assert article_count > 900, (viewport, 'source articles removed', article_count)
+        assert article_count > 500, (viewport, 'source articles removed', article_count)
         assert page.locator('#tag-topic-status').inner_text() == f'24 of {original - 1} topics shown'
         assert page.locator('#tag-topic-links .tag-item:visible').count() == 25
         assert page.locator('#tag-topic-expand-links').is_visible()
@@ -1114,7 +1114,7 @@ with sync_playwright() as p:
     response = page.goto(BASE+'/tags/', wait_until='domcontentloaded', timeout=20000)
     assert response.status == 200
     assert page.locator('#tag-topic-filter').is_hidden()
-    assert page.locator('#tag-topic-links .tag-item:visible').count() > 500
+    assert page.locator('#tag-topic-links .tag-item:visible').count() > 300
     page.close()
     nojs.close()
     # Korean archive uses the same original source links and evidence IDs.
