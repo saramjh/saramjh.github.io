@@ -32,7 +32,8 @@ class EvidenceSearchIndex(unittest.TestCase):
     def test_search_page_describes_both_source_types_without_changing_post_archive(self):
         self.assertIn('Search projects, articles and verified external records', ARCHIVE)
         self.assertIn('aria-label="Search projects, articles and verified external records"', ARCHIVE)
-        self.assertIn('{%- for post in site.posts -%}', ARCHIVE)
+        self.assertIn("{%- assign archive_posts = site.posts | where_exp: 'post'", ARCHIVE)
+        self.assertIn('{%- for post in archive_posts -%}', ARCHIVE)
         self.assertIn('id="search-results"', ARCHIVE)
 
 
