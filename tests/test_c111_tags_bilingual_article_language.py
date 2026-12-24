@@ -46,7 +46,8 @@ class TagsBilingualPostLanguageC111(unittest.TestCase):
         tags=(ROOT/'tags.html').read_text('utf8')
         home=(ROOT/'_layouts/home.html').read_text('utf8')
         archive=(ROOT/'archive.html').read_text('utf8')
-        self.assertIn('{%- for post in site.tags[name] -%}',tags)
+        self.assertIn("{%- assign tag_posts = site.tags[name] | where_exp: 'post'",tags)
+        self.assertIn('{%- for post in tag_posts -%}',tags)
         source='href="{{ post.url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}'
         for template in (tags,home,archive):self.assertIn(source,template)
         self.assertIn('class="tag-topic-group"',tags)

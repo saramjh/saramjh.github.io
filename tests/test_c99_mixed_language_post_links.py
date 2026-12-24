@@ -1,4 +1,4 @@
-"""Bilingual post links must advertise the written language in mixed EN lists."""
+"""Post links must advertise the written language in language-separated lists."""
 import json
 import os
 import unittest
@@ -52,7 +52,7 @@ class MixedLanguagePostLinkContract(unittest.TestCase):
                 self.assertEqual(parser.document_lang, "en-US")
                 ko = [x for x in parser.matches if x["href"].endswith("-ko/")]
                 en = [x for x in parser.matches if x["href"].endswith("-en/")]
-                self.assertGreaterEqual(len(ko), threshold)
+                self.assertEqual(len(ko), 0)
                 self.assertGreaterEqual(len(en), threshold)
                 self.assertTrue(all(x["lang"] == "ko" for x in ko), ko[:5])
                 self.assertTrue(all(x["lang"] == "en" for x in en), en[:5])

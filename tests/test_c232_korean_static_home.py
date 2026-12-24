@@ -72,7 +72,8 @@ class KoreanHomeC232(unittest.TestCase):
             "프로젝트와 개발 기록",
         ):
             self.assertIn(required, ko)
-        self.assertIn("home_posts = site.posts | where: 'lang', 'ko'", layout)
+        self.assertIn("post.lang == 'ko' or post.lang == 'ko-KR'", layout)
+        self.assertIn("post.lang == 'en' or post.lang == 'en-US'", layout)
         self.assertIn("href=\"/ko/\" hreflang=\"ko\"", layout)
         self.assertIn("href=\"/\" hreflang=\"en-US\"", layout)
         self.assertIn("이전 글 더 보기", layout)
@@ -132,8 +133,8 @@ class KoreanHomeC232(unittest.TestCase):
                     self.assertIn('aria-label="주 탐색"', body)
                     self.assertIn(">홈</a>", body)
                 else:
-                    self.assertGreaterEqual(sum(locale == "ko" for _, locale in p.post_links), 40)
-                    self.assertGreaterEqual(sum(locale == "en" for _, locale in p.post_links), 40)
+                    self.assertEqual(sum(locale == "ko" for _, locale in p.post_links), 0)
+                    self.assertTrue(all(locale == "en" for _, locale in p.post_links))
                     self.assertIn(">Projects &amp; Services<", body)
                     self.assertIn("<summary>Show older posts</summary>", body)
                     self.assertIn("Explore South Korean birds and their records.", body)

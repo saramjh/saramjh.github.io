@@ -72,6 +72,7 @@ class KoreanPrimaryNavigation(unittest.TestCase):
                 expected_urls = EXPECTED_URLS.copy()
                 if lang == "ko":
                     expected_urls[2] = "/ko/archive/"
+                    expected_urls[3] = "/ko/tags/"
                 self.assertEqual([item["href"] for item in parser.links[:5]], expected_urls)
                 self.assertEqual([item["text"] for item in parser.links[:5]], labels)
 
