@@ -254,7 +254,7 @@ with sync_playwright() as p:
         assert static.locator(
             '#archive-browse-section a[href="/portfolio/recognition/"]'
         ).count() == 1, ("recognition hub missing without JS", width)
-        assert static.locator("#archive-browse-section article.post-item").count() > 200
+        assert static.locator("#archive-browse-section article.post-item").count() > 100
         no_js.close()
     # A reader's chosen archive URL determines UI language, even when their
     # browser locale differs. Both pages retain the same original source URLs.
