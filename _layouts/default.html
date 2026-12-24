@@ -49,7 +49,7 @@ layout: compress
           {% if page.tags and page.tags != empty %}
           <span class="article-meta-sep" aria-hidden="true">·</span>
           <span class="article-tag-list">
-            {% for tag in page.tags limit: 3 %}{% assign tag_id = tag | replace: ' ', '-' %}<a class="article-tag-link" href="/tags/#{{ tag_id | url_encode }}">{{ tag | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+            {% for tag in page.tags limit: 3 %}{% assign tag_id = tag | replace: ' ', '-' %}<a class="article-tag-link" href="{% if is_korean %}/ko/tags/{% else %}/tags/{% endif %}#{{ tag_id | url_encode }}">{{ tag | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
           </span>
           {% endif %}
         </div>
@@ -89,6 +89,18 @@ layout: compress
         <p class="rail-label">{% if page.alternate_lang == 'ko' or page.alternate_lang == 'ko-KR' %}한국어 버전{% else %}English edition{% endif %}</p>
         <p class="rail-note">{% if page.alternate_lang == 'ko' or page.alternate_lang == 'ko-KR' %}이 글은 한국어로도 읽을 수 있습니다.{% else %}This engineering note is also available in English.{% endif %}</p>
         <a class="rail-link" href="{{ page.alternate_url }}" hreflang="{{ page.alternate_lang }}" lang="{{ page.alternate_lang }}">{% if page.alternate_lang == 'ko' or page.alternate_lang == 'ko-KR' %}한국어로 읽기 →{% else %}Read in English →{% endif %}</a>
+      </div>
+      {% elsif is_korean %}
+      <div class="rail-block rail-edition">
+        <p class="rail-label">English edition</p>
+        <p class="rail-note">This note is available in Korean only. Browse the English articles instead.</p>
+        <a class="rail-link" href="/" hreflang="en-US" lang="en">Read in English →</a>
+      </div>
+      {% else %}
+      <div class="rail-block rail-edition">
+        <p class="rail-label">한국어 버전</p>
+        <p class="rail-note">이 글은 영어로만 있습니다. 한국어 글 목록을 살펴보세요.</p>
+        <a class="rail-link" href="/ko/" hreflang="ko" lang="ko">한국어로 읽기 →</a>
       </div>
       {% endif %}
       <nav class="rail-block article-toc" id="article-toc" aria-label="{% if is_korean %}목차{% else %}On this page{% endif %}" hidden>

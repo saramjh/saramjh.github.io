@@ -51,7 +51,8 @@ comments: false
     {%- endfor -%}
   </section>
   <p><a href="{{ '/portfolio/recognition/' | relative_url }}">Browse verified external records</a></p>
-{%- for post in site.posts -%}
+{%- assign archive_posts = site.posts | where_exp: 'post', "post.lang == 'en' or post.lang == 'en-US'" -%}
+{%- for post in archive_posts -%}
   {%- unless post.layout == 'redirect' -%}
   {%- capture current_year -%}{{ post.date | date: "%Y" }}{%- endcapture -%}
   {%- unless current_year == previous_year -%}

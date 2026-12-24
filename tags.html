@@ -1,10 +1,15 @@
 ---
 title: Tags
+lang: en-US
+alternate_lang: ko
+alternate_url: /ko/tags/
 permalink: /tags/
 layout: page
 ads: false
 description: "Browse DevTestudinidae articles grouped by topic tags."
 ---
+
+<p class="archive-language-switch"><a href="/ko/tags/" lang="ko" hreflang="ko">한국어로 보기</a></p>
 
 <div class="tag-topic-filter" id="tag-topic-filter" hidden>
   <label id="tag-topic-label" for="tag-topic-query">Find a topic</label>
@@ -16,8 +21,11 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
   <a class="tag-item" href="#">all</a>
   {%- for tag in site.tags -%}
     {%- capture name -%}{{ tag | first }}{%- endcapture -%}
+    {%- assign tag_posts = site.tags[name] | where_exp: 'post', "post.lang == 'en' or post.lang == 'en-US'" -%}
+    {%- if tag_posts.size > 0 -%}
     {%- assign tag_id = name | replace: ' ', '-' -%}
     <a class="tag-item" href="#{{ tag_id | url_encode }}">{{ name }}</a>
+    {%- endif -%}
   {%- endfor -%}
 </div>
 <button type="button" class="tag-topic-show-all" id="tag-topic-expand-links" hidden>Show all topics</button>
@@ -27,10 +35,12 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
   <div id="tag-topic-post-groups">
 {%- for tag in site.tags -%}
   {%- capture name -%}{{ tag | first }}{%- endcapture -%}
+  {%- assign tag_posts = site.tags[name] | where_exp: 'post', "post.lang == 'en' or post.lang == 'en-US'" -%}
+  {%- if tag_posts.size > 0 -%}
   {%- assign tag_id = name | replace: ' ', '-' -%}
   <section class="tag-topic-group">
     <h2 id="{{ tag_id | escape }}" tabindex="-1">{{ name | upcase }}</h2>
-    {%- for post in site.tags[name] -%}
+    {%- for post in tag_posts -%}
       <article class="post-item">
         <time class="post-item-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
         <h3 class="post-item-title">
@@ -39,6 +49,7 @@ description: "Browse DevTestudinidae articles grouped by topic tags."
       </article>
     {%- endfor -%}
   </section>
+  {%- endif -%}
 {%- endfor -%}
   </div>
 </details>

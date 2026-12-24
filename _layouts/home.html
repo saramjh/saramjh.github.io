@@ -11,9 +11,10 @@ home: true
     </div>
     {%- assign recent_visible_limit = 20 -%}
     {%- assign older_posts_start = recent_visible_limit | plus: 1 -%}
-    {%- assign home_posts = site.posts -%}
-    {%- if page.lang == 'ko' -%}
-    {%- assign home_posts = site.posts | where: 'lang', 'ko' -%}
+    {%- if page.lang == 'ko' or page.lang == 'ko-KR' -%}
+    {%- assign home_posts = site.posts | where_exp: 'post', "post.lang == 'ko' or post.lang == 'ko-KR'" -%}
+    {%- else -%}
+    {%- assign home_posts = site.posts | where_exp: 'post', "post.lang == 'en' or post.lang == 'en-US'" -%}
     {%- endif -%}
     {%- for post in home_posts limit: site.number_of_posts -%}
     {%- if forloop.index == older_posts_start -%}

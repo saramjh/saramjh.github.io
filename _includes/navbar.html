@@ -177,6 +177,7 @@
               {%- assign menu_text = menu.title_ko | default: menu.title -%}
               {%- if page.url == '/ko/' and menu.url == '/' -%}{%- assign menu_url = '/ko/' -%}{%- endif -%}
               {%- if menu.url == '/archive/' -%}{%- assign menu_url = '/ko/archive/' -%}{%- endif -%}
+              {%- if menu.url == '/tags/' -%}{%- assign menu_url = '/ko/tags/' -%}{%- endif -%}
             {%- endif -%}
             {%- if url == menu_url -%}
               <a class="menu-link active" href="{{ menu_url }}">{{ menu_text | escape }}</a>
@@ -198,7 +199,7 @@
           <a class="menu-link {% if url == '/' %}active{% endif %}" href="/">home</a>
           <a class="menu-link {% if url == '/about/' %}active{% endif %}" href="/about">about</a>
         {%- endif -%}
-        <a class="menu-link rss" href="/feed.xml">
+        <a class="menu-link rss" href="{% if menu_lang == 'ko' or menu_lang == 'ko-KR' %}/ko/feed.xml{% else %}/en/feed.xml{% endif %}">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="17"

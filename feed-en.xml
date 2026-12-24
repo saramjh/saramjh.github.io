@@ -1,0 +1,28 @@
+---
+layout: none
+lang: en-US
+permalink: /en/feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }} - English articles</title>
+    <description>{{ site.description | strip_newlines | xml_escape }}</description>
+    <link>{{ site.url }}</link>
+    <atom:link href="{{ site.url }}/en/feed.xml" rel="self" type="application/rss+xml" />
+    <language>en-US</language>
+    {%- assign feed_posts = site.posts | where_exp: 'post', "post.lang == 'en' or post.lang == 'en-US'" -%}
+    {%- for post in feed_posts limit: 20 -%}
+    {%- unless post.layout == 'redirect' -%}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <description>{{ post.excerpt | strip_html | strip_newlines | xml_escape }}</description>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <link>{{ site.url }}{{ post.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+    </item>
+    {%- endunless -%}
+    {%- endfor -%}
+  </channel>
+</rss>
